@@ -1,44 +1,34 @@
-# Mốc học — 06/11/2026
+# Mốc học — 24/11/2026 (Khởi tạo giai đoạn Cuối kỳ)
 
-**Trạng thái:** đã thi xong giữa kỳ, kết quả tốt theo người học; đợt ôn giữa kỳ đã kết thúc. Người học đánh giá cấu trúc học hiện tại rất tốt. [Ghi nhận sau giữa kỳ](DANH_GIA_SAU_GIUA_KY.md).
+**Trạng thái hiện tại:** Đã hoàn tất xây dựng và kiểm chứng bộ tài liệu ôn tập **Cuối kỳ** (giữ nguyên 100% tài liệu & output Giữa kỳ). Đợt học tương tác Cuối kỳ **chưa bắt đầu** (`0/18 chặng = 0%`). Giảng viên chưa giới hạn bỏ phần nào; người học còn **hơn 1 tháng** mới thi (quỹ học 2–3 giờ/ngày).
 
-**Dùng lại cho cuối kỳ:** theo người học, khả năng cao cuối kỳ cũng có kiến thức giữa kỳ; giữ nguyên toàn bộ output kiến thức. Chưa chốt phạm vi/lịch ôn cuối kỳ. Giữ các mốc và câu chưa trả lời bên dưới, không suy thành thạo hay tự tiếp bài.
+- **Bài tiếp theo khi bắt đầu học:** **Chặng 1 — Ch3 mở rộng: TCP Điều khiển tắc nghẽn** (`AIMD`, `cwnd`, `ssthresh`, `min(rwnd, cwnd)`, Slow Start / Congestion Avoidance / Fast Recovery & FSM, T3 tr.96–102) — **CHƯA GIẢNG**.
+- **Câu đang chờ trả lời (Cuối kỳ):** Không có.
+- **Tiến độ Cuối kỳ theo chặng (chưa phải mức thành thạo):**
+  - **Ch3 mở rộng (Chặng 1–2):** `0/2 = 0%` (T3 tr.95–109; TCP điều khiển tắc nghẽn là `[TRỌNG TÂM CK]`).
+  - **Chương 4 — Tầng mạng (Chặng 3–10):** `0/8 = 0%` (T4 172 trang; trọng tâm Subnet/CIDR, Phân mảnh IP, LPM, DHCP, NAT, Dijkstra, RIP vs OSPF).
+  - **Chương 5 — Tầng liên kết & LAN (Chặng 11–16):** `0/6 = 0%` (T5 90 trang; trọng tâm Parity 2D/CRC, CSMA/CD & ALOHA, ARP/MAC, MAC/IP qua Router vs Switch, Switch tự học, Collision/Broadcast Domain, lệnh mạng).
+  - **Luyện đề & phần mở rộng (Chặng 17–18):** `0/2 = 0%` (4 đề CK 161 lượt câu + ôn truy hồi Ch1–Ch3 giao thoa + phần B/C: QUIC, VC, BGP, SDN, SNMP, VLAN).
 
-## Mốc ôn giữ lại từ 03/11/2026
+## Bộ tài liệu Cuối kỳ mới (đã rà soát độc lập bằng subagent)
 
-Các lịch gợi ý trước thi dưới đây là lịch sử, không còn là việc sắp làm; không suy ra đã thực hiện. Các kết quả học và câu chưa trả lời vẫn giữ nguyên.
+- [Lộ trình & thứ tự ôn Cuối kỳ](output/LO_TRINH_ON_NMMMT_CUOI_KY.md): ma trận đủ 161 lượt câu (4 đề `CK22`, `CK-DE1`, `CK-DE2`, `CK-C1` kèm tách chú thích phần cũ `CK-C1`), 18 chặng bám trang PDF, nhịp 12 ngày lõi + 6 ngày luyện đề và danh sách lỗi nguồn.
+- [Tổng hợp lý thuyết & bẫy đề Cuối kỳ](output/TONG_HOP_KIEN_THUC_VA_BAY_DE_CUOI_KY.md): tóm tắt trực diện Ch3 mở rộng, Ch4, Ch5, lệnh mạng thực hành và 21 bẫy đề thi.
+- [Công thức & quy trình giải Cuối kỳ](output/CONG_THUC_VA_QUY_TRINH_GIAI_CUOI_KY.md): 15 công thức có điều kiện + 11 quy trình giải từng bước có ví dụ tự soạn đã kiểm chứng.
+- [Ngân hàng 40 bài tập luyện phản xạ Cuối kỳ](output/NGAN_HANG_BAI_TAP_CUOI_KY.md): 40 câu tự soạn theo 10 dạng đề CK, tách riêng đề tự luyện và lời giải chi tiết từng bước.
 
-**Tự kiểm U ngày03/11:** câu tự soạn stop-and-wait đã trả lời đúng kết quả16,67%; đã chữa phép tính (truyền8ms, chu kỳ48ms). User chưa trình bày cách tính; không suy thành thạo, không đổi9/9chặng Ch3. Không còn câu U đang chờ.
+## Mốc Giữa kỳ giữ lại để ôn truy hồi phần giao thoa (~15% đề CK)
 
-**Đề D19/E01:** đã cung cấp key tự giải30câu, kiểm đủ6ảnh và rà độc lập ngày03/11; chưa có bài làm của user, chưa chấm/đổi tiến độ. C4 hỏi không thuộcTCP/IP→A; C9A(100,120,120),C12A(4,203333ms),C20D(tuần tự),C21C(checksumB53D).
+Đã thi xong giữa kỳ ngày 03/11/2026 với kết quả tốt theo người học ([đánh giá sau giữa kỳ](DANH_GIA_SAU_GIUA_KY.md)). Giữ nguyên trạng thái chưa suy thành thạo và các câu chưa trả lời cũ từ mốc 06/11/2026:
+- **Ch1:** đã tổng ôn; bộ 20 câu 01/11 đúng 19/19 câu đã chọn (C13 chưa chọn/đã giải thích); giữ điểm yếu gỡ/đóng gói ở router & tự trình bày phép tính.
+- **Ch2:** 8/8 chặng cơ sở = 100% (không phải thành thạo); bộ 80 câu đã chữa C1–20 (C17 đánh dấu ôn lại), C21–30 chưa đưa.
+- **Ch3 cơ sở (đến T3 tr.94):** 9/9 chặng = 100% (không phải thành thạo); EstimatedRTT C1–3 đúng 2/3, DevRTT/TimeoutInterval C4–5 chưa làm; D19/E01 và E02/D20 đã có key tự giải nhưng chưa có bài làm của người học; đề mẫu cô 15 câu đúng 10/14 câu đã làm.
+- **Điểm yếu GK cần truy hồi khi ôn CK:** HTTP nhiều object/304/ghép URL, UDP Length, MSS/header, ACK với app đọc, `rwnd` và hai chiều Seq/ACK.
 
-**Lịch thi đã xác nhận:** NMMMT ngày 03/11/2026, 9h30–11h. Ngày 02/11 rảnh cả ngày; ôn chính sau 12h30, buổi sáng chỉ ôn nhẹ tùy chọn. Việc lên lịch không thay đổi tiến độ học bên dưới.
+## Liên kết mở theo nhu cầu
 
-Lịch gợi ý 02/11, **chưa thực hiện**: 13h–13h45 ôn trọng tâm; nghỉ 15 phút; 14h–15h05 làm D25 C1–30; 19h–19h55 chữa đề và bù kiến thức chưa kiểm. Tổng 3 giờ gồm nghỉ; chia block lớn theo yêu cầu, có làm đề riêng.
+- Nhật ký chương: [Ch1](memory/chuong-1.md) · [Ch2](memory/chuong-2.md) · [Ch3](memory/chuong-3.md) · [Ch4](memory/chuong-4.md) · [Ch5](memory/chuong-5.md)
+- Tra nhanh Giữa kỳ: [Tổng hợp 3 chương đầu](output/TONG_HOP_KIEN_THUC_NMMMT_3_CHUONG.md) · [Bảng giao thức](output/TINH_NANG_CAC_GIAO_THUC_NMMMT.md) · [EstimatedRTT/DevRTT](output/ESTIMATED_RTT.md) · [Thứ tự học GK](output/THU_TU_HOC_NMMMT.md)
+- [Nguồn và lịch sử](memory/nguon-va-lich-su.md): danh sách nguồn GK & CK, SHA256, quyết định phạm vi và lịch sử kiểm kê.
 
-Gợi ý sáng03/11 trước thi9h30 (**chưa chốt/chưa thực hiện**, theo câu hỏi cókhoảng2giờ): tính giờdi chuyểnthựctếtrước/nhắmtới khoảng9h hoặc theo thôngbáothi. Khối45phútCh2ưu tiênHTTPnhiềuobject/persistent–pipeline/cache304,cổngvàC17cúpháp-ngữnghĩa;nghỉ10phút;khối35phút tựnhớ/tínhlỗicũCh1+TCP(đơnvị,trễtừnglink,MSS/UDPLength,rwnd,haichiềuSeq);30phútđệmcòn lạikhôngmặcđịnhđủđilại,rútônnếucần. Khônglàmđềdài/mởchủđềmới/ônlạisơđồFINdài;chưacóbằngchứngD25đãlàm. Đãcósubagentràđộclậpkhungônsáng;khôngđặtnhắclịch/đổitiếnđộ.
-
-**Đã bổ sung tính DevRTT/TimeoutInterval vào [file riêng](output/ESTIMATED_RTT.md) theo yêu cầu ngày02/11**, có2lần tínhmẫu/quyướcrõE_cũtheoRFCbổsung vàso sánhE_mới. Slide11khôngnêurõcũ/mới,khônggánquyướccủaví dụchocô. C4–5trongfilechưađưa/chưatrảlời;userchưa xácnhậnđọc/hiểu,khôngđặtcâuhỏimớitrongchat. EstimatedRTTC1–3đãchữa2/3đúng(C1=84,C2=85,2;C3bỏmẫutruyền lạiđãsửa/chưaxácnhậnhiểu);phânbiệtE/timerđãgiảithích. TCPcơsởđãônxong/FIN10/10;giữ9/9chặng,khôngsuythànhthạo. Congestionngoàithi. Ch2C17đánhdấu/C21–30chưađưa;Ch1C13đãgiảithích/chưachọn.
-
-- **Chương 3: 9/9 chặng = 100% nội dung đã học/tự kiểm/chữa**, bước14–22; không phải thành thạo. Phạmvi cơsởhếtT3cũtr94;congestion/QUICngoàithi. EstimatedRTTbước24tựkiểm/chữa2/3đúng,cầngiữđiểmbỏmẫutruyền lại;DevRTT/TimeoutIntervalđãcóbàihọc/ví dụtrongfile,userchưalàmtựkiểm. Khôngtínhthêmchặngcơsở.
-- **Đề mẫu cô15câu:**10đúng/14đãlàm theo ý hỏiC12A; sai2,6,10,11 đãchữa. C2A/C10B/C12A được user xác nhận; C12cólỗitênởD, C15chưa chọn/ngoài phạmvi hiện hành. [Báo cáo và lỗ hổng](output/CHUA_DE_MAU_CO_20261030.md); khônggộpvào172câu.
-- **Điểm cần ôn:** HTTP nhiềuobject/304/ghépURL,UDP Length; MSS/header,ACK vớiappđọc,rwnd vàhai chiềuSeqACK. Đã bổ sung IMAPTCP143/tênMessage,FTPcontrol/data vàbảngcổng; không tự coi phần mới đã thành thạo.
-- **Chương 2: 8/8 chặng cơ sở = 100%**, bước6–13, không phải thành thạo. Bộ80: C1–20 đã trả lời/chữa, nhiều ý còn thiếu/đã sửa; C17 được đánh dấu ôn lại, chưa xác nhận hiểu. C21–30 chưa đưa; không tự chấm đạt toàn bộ C11–20.
-- **Chương 1:** đã tổng ôn/làm8câu trước; bộ20câu ngày01/11 đúng19/19câu đã chọn,C13 chưa chọn/đã giải thích. Chưa có cách tính tự trình bày, chưa xác nhận nắm gỡ/đóng gói ở router; không suy thành thạo toàn chương. Giữ điểm yếu cũ để kiểm tra vận dụng sau.
-
-Phần trăm tính theo các chặng nội dung có trọng số bằng nhau đã học/tự kiểm/chữa, **không phải mức thành thạo**. Chi tiết câu trả lời và điểm cần củng cố được giữ trong nhật ký chương.
-
-## Chỉ mở phần liên quan
-
-- [Tính năng các giao thức](output/TINH_NANG_CAC_GIAO_THUC_NMMMT.md): bảng HTTP/FTP/mail/DNS/Telnet, TCP–UDP, RDT, GBN–SR và các điểm dễ nhầm; tạo theo yêu cầu03/11, không đổi tiến độ.
-
-- E02/D20 đã được cung cấp key tự giải, chưa có bằng chứng user làm cả đề. Đang làm rõ C19 (timeout không xác định nguyên nhân lỗi) và C9 (gói đến/chấp nhận/buffer, quy ước ACK); chi tiết ở nhật ký Ch3, không đổi tiến độ.
-
-- [Tổng hợp kiến thức ba chương](output/TONG_HOP_KIEN_THUC_NMMMT_3_CHUONG.md): mỗi mục1–2câu, có công thức/điều kiện và phạm vi TCP đếntr94; tài liệu tra nhanh, không phải xác nhận thành thạo. Đã ghi bản Obsidian theo yêu cầu vào [MMT.md](<D:/The Great Root/Obsidian/my-notes/content/Ôn thi/MMT.md>).
-- [Chương 1](memory/chuong-1.md): lịch sử học, kết quả tổng ôn và chỗ cần sửa.
-- [Chương 2](memory/chuong-2.md): mốc tạm dừng, kết quả C1–10, lưu ý chấm và lịch sử từng chủ đề.
-- [Chương 3](memory/chuong-3.md): mốc ôn, kết quả bước14–22, TCP/flow/connection, SR/GBN/RDT/checksum và IP/port.
-- [Thứ tự học](output/THU_TU_HOC_NMMMT.md): tra bước đang học và trang lý thuyết tương ứng.
-- [Nguồn và lịch sử](memory/nguon-va-lich-su.md): phạm vi đề, kiểm kê, review và bản lưu tiến độ cũ; chỉ đọc khi cần đối chiếu.
-
-Quy tắc đọc và cập nhật: [AGENTS.md](AGENTS.md). Đây là nơi duy nhất ghi mốc hiện tại; các mốc trong nhật ký là lịch sử tại thời điểm ghi.
+Quy tắc đọc và cập nhật: [AGENTS.md](AGENTS.md). Đây là nơi duy nhất ghi mốc hiện tại; các mốc trong nhật ký chương là lịch sử tại thời điểm ghi.

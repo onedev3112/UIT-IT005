@@ -3,7 +3,26 @@
 Chỉ tra cứu khi cần kiểm nguồn, phạm vi hoặc lịch sử; không đọc toàn bộ khi tiếp bài.
 Quy tắc hiện hành ở [AGENTS.md](../AGENTS.md), trạng thái hiện tại ở [memory.md](../memory.md).
 
-## Nguồn đang dùng
+## Cập nhật đợt ôn Cuối kỳ — 24/11/2026
+
+- **Tài liệu lý thuyết mới & phần mở rộng chưa thi GK:**
+  - `T3-CK`: phần còn lại của [Chương 3 — Tầng vận chuyển](<../Lý thuyết/[BHT CNPM] NMMMT_Chương 3_Tầng vận chuyển.pdf>), **trang PDF 95–109** (TCP điều khiển tắc nghẽn tr.96–102; QUIC/HTTP3 tr.104–108; tổng kết tr.109).
+  - `T4 / LT4`: [Chương 4 — Tầng mạng](<../Lý thuyết/[BHT CNPM] NMMMT_Chương 4_Tầng mạng.pdf>), **172 trang**, SHA256 `56fd980f0918...` (chi tiết đầy đủ tại `tmp/study_audit/ck_manifest.json`).
+  - `T5 / LT5`: [Chương 5 — Tầng liên kết](<../Lý thuyết/[BHT CNPM] NMMMT_Chương 5_Tầng liên kết.pdf>), **90 trang**, SHA256 `1c070570b6dc...`.
+- **Nguồn đề Cuối kỳ (4 PDF trong `Cuối kỳ/`, tổng 161 lượt câu — đều chỉ có câu hỏi, không có trang đáp án riêng):**
+  - `CK22`: [[BHTCNPM] NMMMT 2022-2023 CK1.pdf](<../Cuối kỳ/[BHTCNPM] NMMMT 2022-2023 CK1.pdf>) — 40 câu, 6 trang scan.
+  - `CK-DE1`: [[BHTCNPM] NMMMT LostTime CK1 DE1.pdf](<../Cuối kỳ/[BHTCNPM] NMMMT LostTime CK1 DE1.pdf>) — 40 câu (câu 20 in nhầm "Câu 40"), 8 trang text+hình.
+  - `CK-DE2`: [[BHTCNPM] NMMMT LostTime CK1 DE2.pdf](<../Cuối kỳ/[BHTCNPM] NMMMT LostTime CK1 DE2.pdf>) — 40 câu, 8 trang scan.
+  - `CK-C1`: [[BHTCNPM] NMMMT LostTime CK DeC1.pdf](<../Cuối kỳ/[BHTCNPM] NMMMT LostTime CK DeC1.pdf>) — 41 câu (gồm 5 câu vật lý/cáp cũ + 1 câu 7 tầng OSI + Câu 41 tự luận Dijkstra 11 nút; trang 2 có 3 câu tô đỏ sẵn nhưng C8 tô sai, không dùng làm căn cứ).
+- **Quyết định người học xác nhận ngày 24/11/2026:** Đưa cả 4 đề CK (`161 lượt câu`) vào thống kê chung kèm ghi chú tách riêng phần cũ của `CK-C1`; giảng viên chưa giới hạn bỏ mục nào ở Ch4–Ch5; còn **hơn 1 tháng** mới thi (quỹ học 2–3 giờ/ngày).
+- **Bộ 4 tài liệu Cuối kỳ tạo mới trong `output/` (giữ nguyên 100% file Giữa kỳ):**
+  - [LO_TRINH_ON_NMMMT_CUOI_KY.md](../output/LO_TRINH_ON_NMMMT_CUOI_KY.md) — ma trận 161 lượt câu, 18 chặng học, lịch 12 ngày lõi + 6 ngày luyện đề + giai đoạn mở rộng, lỗi slide/đề.
+  - [TONG_HOP_KIEN_THUC_VA_BAY_DE_CUOI_KY.md](../output/TONG_HOP_KIEN_THUC_VA_BAY_DE_CUOI_KY.md) — tóm tắt Ch3 mở rộng, Ch4, Ch5, lệnh mạng & 21 bẫy đề thi.
+  - [CONG_THUC_VA_QUY_TRINH_GIAI_CUOI_KY.md](../output/CONG_THUC_VA_QUY_TRINH_GIAI_CUOI_KY.md) — 15 công thức có điều kiện và 11 quy trình giải từng bước có ví dụ tự soạn kiểm chứng bằng Python.
+  - [NGAN_HANG_BAI_TAP_CUOI_KY.md](../output/NGAN_HANG_BAI_TAP_CUOI_KY.md) — 40 câu tự soạn theo 10 dạng đề tách riêng đề luyện và lời giải chi tiết.
+- **Kiểm chứng độc lập:** Subagent rà soát độc lập đã kiểm tra toàn bộ 4 file mới đối chiếu `T3/T4/T5.txt`, `CK_C1/DE1.txt`, ảnh scan và tự tính lại 11 ví dụ + 40/40 câu hỏi; đã sửa đủ 4 điểm (đổi mới kịch bản 2 Switch Câu 34–35, làm mới bảng LPM ví dụ, gắn rõ nhãn bổ sung cho `min(rwnd, cwnd)` và bảng Hub/Bridge/Domain) cùng 5 tinh chỉnh nhỏ. Script `tmp/study_audit/verify_ck_final.py` kiểm tra tự động đạt 100%.
+
+## Nguồn đang dùng (giai đoạn Giữa kỳ — giữ nguyên)
 
 Danh sách này xác định đúng các PDF người dùng đã chọn; quy tắc sử dụng ở AGENTS.md. T1/T2/T3 là nguồn kiến thức chính. Chỉ năm PDF E01/E02/E03/E08/E10 làm căn cứ đề thi; các nguồn bị loại còn xuất hiện trong lịch sử không được dùng lại.
 

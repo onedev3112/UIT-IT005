@@ -1,0 +1,1137 @@
+{
+  "CK22": [
+    {
+      "q": 1,
+      "group": "Ch3_GK",
+      "topic": "TCP_handshake",
+      "legacy": false,
+      "note": "SYN khoi tao ket noi TCP"
+    },
+    {
+      "q": 2,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop A muon 5 bit chia subnet"
+    },
+    {
+      "q": 3,
+      "group": "Ch2_GK",
+      "topic": "App_requirements",
+      "legacy": false,
+      "note": "Ung dung nhay thoi gian"
+    },
+    {
+      "q": 4,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Tim Network ID 172.16.8.159/26"
+    },
+    {
+      "q": 5,
+      "group": "Ch2_GK",
+      "topic": "HTTP_cache_status",
+      "legacy": false,
+      "note": "If-Modified-Since -> 304"
+    },
+    {
+      "q": 6,
+      "group": "Ch5",
+      "topic": "Multiple_access_ALOHA",
+      "legacy": false,
+      "note": "Pure ALOHA vs Slotted ALOHA"
+    },
+    {
+      "q": 7,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "Switch A->A' flood"
+    },
+    {
+      "q": 8,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop C voi /26 -> 4 subnet, 62 host (trung CK_DE1 C22)"
+    },
+    {
+      "q": 9,
+      "group": "Ch4",
+      "topic": "NAT",
+      "legacy": false,
+      "note": "Bang NAT (sua so lieu so voi DE1 C18: 5002->10.0.0.1)"
+    },
+    {
+      "q": 10,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Kiem tra cung subnet /29"
+    },
+    {
+      "q": 11,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Chon SM gom 4 host X,Y,Z,U cung subnet"
+    },
+    {
+      "q": 12,
+      "group": "Ch4",
+      "topic": "LPM_forwarding",
+      "legacy": false,
+      "note": "Longest Prefix Matching 4 dong (trung/bien the DE1 C5)"
+    },
+    {
+      "q": 13,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Bang forwarding u->z Dijkstra"
+    },
+    {
+      "q": 14,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Chi phi duong di ngan nhat u->z Dijkstra"
+    },
+    {
+      "q": 15,
+      "group": "Ch2_GK",
+      "topic": "App_protocols_layers",
+      "legacy": false,
+      "note": "Telnet/POP3/SSH/SMTP thuoc Application"
+    },
+    {
+      "q": 16,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Chon subnet hop le cho 10 server (tranh NetID/Broadcast)"
+    },
+    {
+      "q": 17,
+      "group": "Ch4",
+      "topic": "Routing_OSPF_RIP",
+      "legacy": false,
+      "note": "OSPF tinh theo trong so canh"
+    },
+    {
+      "q": 18,
+      "group": "Ch4",
+      "topic": "Routing_OSPF_RIP",
+      "legacy": false,
+      "note": "RIP tinh theo hop count"
+    },
+    {
+      "q": 19,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Thao tac KHONG co trong TCP congestion control"
+    },
+    {
+      "q": 20,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "2 Switch S1-S2, B->E cap nhat bang MAC S1"
+    },
+    {
+      "q": 21,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "2 Switch S1-S2, B->E chuyen tiep toi node nao"
+    },
+    {
+      "q": 22,
+      "group": "Ch5",
+      "topic": "ARP_MAC",
+      "legacy": false,
+      "note": "Doc bang ARP A gui B cung subnet -> broadcast ARP request"
+    },
+    {
+      "q": 23,
+      "group": "Ch3_GK",
+      "topic": "TCP_demux_conn",
+      "legacy": false,
+      "note": "2 tien trinh TCP P1, P2 cung ket noi P3"
+    },
+    {
+      "q": 24,
+      "group": "Ch4",
+      "topic": "DHCP",
+      "legacy": false,
+      "note": "Bay tang cua DHCP (DHCP thuoc Application du hoc o Ch4)"
+    },
+    {
+      "q": 25,
+      "group": "Ch5",
+      "topic": "Error_CRC",
+      "legacy": false,
+      "note": "Kha nang phat hien loi CRC (luu y loi ghi 'gom r bit' trong de)"
+    },
+    {
+      "q": 26,
+      "group": "Ch5",
+      "topic": "Error_CRC",
+      "legacy": false,
+      "note": "Cong thuc R = remainder[D*2^r / G]"
+    },
+    {
+      "q": 27,
+      "group": "Ch3_GK",
+      "topic": "TCP_Seq_ACK",
+      "legacy": false,
+      "note": "Seq=92, payload=8 -> ACK=100"
+    },
+    {
+      "q": 28,
+      "group": "Ch1_GK",
+      "topic": "Delay_trans_prop",
+      "legacy": false,
+      "note": "Tre truyen 10Mb/4Mbps (loi dich 'hai chieu' thay vi end-to-end)"
+    },
+    {
+      "q": 29,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "Phan manh nguoc tim MTU tu manh 3 (MTU=1500 -> Khac)"
+    },
+    {
+      "q": 30,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "Phan manh nguoc tinh tong payload (4200B)"
+    },
+    {
+      "q": 31,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "Dieu kien xay ra phan manh IP (> MTU)"
+    },
+    {
+      "q": 32,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Host KHONG cung subnet voi 217.65.82.153/29 (bien the DE1 C1)"
+    },
+    {
+      "q": 33,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "So do Router+Switch: B->D tai diem (4)"
+    },
+    {
+      "q": 34,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "Thay Router bang Switch: B->D tai diem (4)"
+    },
+    {
+      "q": 35,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Broadcast cua 192.168.12.0/27"
+    },
+    {
+      "q": 36,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "Payload 1200B, offset 0/69/138 -> kich thuoc 3 manh"
+    },
+    {
+      "q": 37,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Chuyen trang thai FSM TCP congestion control"
+    },
+    {
+      "q": 38,
+      "group": "Ch5",
+      "topic": "Ethernet_frame",
+      "legacy": false,
+      "note": "Ethernet phat hien loi frame -> huy bo frame"
+    },
+    {
+      "q": 39,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "So do A-R-B (T5 tr.48): MAC dich khi A gui B"
+    },
+    {
+      "q": 40,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "So do A-R-B (T5 tr.51): MAC nguon cua Router gui B"
+    }
+  ],
+  "CK_DE1": [
+    {
+      "q": 1,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Host cung subnet voi 217.65.82.153/29"
+    },
+    {
+      "q": 2,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Broadcast cua 223.112.15.143/21"
+    },
+    {
+      "q": 3,
+      "group": "Ch5",
+      "topic": "ARP_MAC",
+      "legacy": false,
+      "note": "Chuc nang giao thuc ARP"
+    },
+    {
+      "q": 4,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Dai IP host cua 172.16.10.0/23 dang nhi phan"
+    },
+    {
+      "q": 5,
+      "group": "Ch4",
+      "topic": "LPM_forwarding",
+      "legacy": false,
+      "note": "Longest Prefix Matching 4 dong"
+    },
+    {
+      "q": 6,
+      "group": "Ch5",
+      "topic": "Error_Parity2D",
+      "legacy": false,
+      "note": "Parity bit 2 chieu 10 bytes tim vi tri bit loi"
+    },
+    {
+      "q": 7,
+      "group": "Ch4",
+      "topic": "IP_addressing_general",
+      "legacy": false,
+      "note": "Kich thuoc IPv4/IPv6/MAC va so host SM /19 (bay quen -2)"
+    },
+    {
+      "q": 8,
+      "group": "Ch1_GK",
+      "topic": "Delay_trans_prop",
+      "legacy": false,
+      "note": "Tac nhan chinh gay tre truyen thong du lieu"
+    },
+    {
+      "q": 9,
+      "group": "Ch4",
+      "topic": "DHCP",
+      "legacy": false,
+      "note": "Phat bieu sai ve DHCP (khong thuoc tang Network)"
+    },
+    {
+      "q": 10,
+      "group": "Ch3_GK",
+      "topic": "TCP_Seq_ACK",
+      "legacy": false,
+      "note": "Y nghia ACK=100 trong SYNACK"
+    },
+    {
+      "q": 11,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Chia /24 thanh 8 subnet -> bay '32 host' (thuc te 30)"
+    },
+    {
+      "q": 12,
+      "group": "Ch4",
+      "topic": "DHCP",
+      "legacy": false,
+      "note": "Thong tin DHCP cung cap ngoai IP"
+    },
+    {
+      "q": 13,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop B voi SM 255.255.240.0 -> 16 usable subnets"
+    },
+    {
+      "q": 14,
+      "group": "Ch5",
+      "topic": "Collision_Broadcast_Domain",
+      "legacy": false,
+      "note": "Dem Broadcast/Collision Domain (loi in 'C. 4; D. 77; 9')"
+    },
+    {
+      "q": 15,
+      "group": "Ch3_GK",
+      "topic": "TCP_handshake",
+      "legacy": false,
+      "note": "3-way handshake TCP (SYN bit = 1)"
+    },
+    {
+      "q": 16,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "Bang MAC switch, PC1->PC3 chua co -> flood tru cong 4"
+    },
+    {
+      "q": 17,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "IP host hop le cua 143.169.64.0/19 (bay .95.0 hop le!)"
+    },
+    {
+      "q": 18,
+      "group": "Ch4",
+      "topic": "NAT",
+      "legacy": false,
+      "note": "Bang NAT (5002 -> 10.0.0.3)"
+    },
+    {
+      "q": 19,
+      "group": "Net_Cmd",
+      "topic": "Network_commands",
+      "legacy": false,
+      "note": "Ghep cong dung ipconfig/ping/tracert/arp"
+    },
+    {
+      "q": 20,
+      "group": "Ch2_GK",
+      "topic": "HTTP_wireshark",
+      "legacy": false,
+      "note": "Doc Wireshark HTTP GET + Basic Auth (in nham so 'Cau 40')"
+    },
+    {
+      "q": 21,
+      "group": "Ch5",
+      "topic": "Error_Parity2D",
+      "legacy": false,
+      "note": "Phat hien VA sua loi 1 bit don -> Parity 2 chieu"
+    },
+    {
+      "q": 22,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop C voi /26 -> 4 subnet, 62 host"
+    },
+    {
+      "q": 23,
+      "group": "Ch5",
+      "topic": "Error_general",
+      "legacy": false,
+      "note": "Phat hien loi trong goi tin -> Checksum"
+    },
+    {
+      "q": 24,
+      "group": "Ch5",
+      "topic": "Multiple_access_CSMACD",
+      "legacy": false,
+      "note": "CSMA/CD sau dung do -> Binary exponential backoff"
+    },
+    {
+      "q": 25,
+      "group": "Ch4",
+      "topic": "Routing_table_cmd",
+      "legacy": false,
+      "note": "Doc ket xuat route print tim IP may X"
+    },
+    {
+      "q": 26,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Goi tin nao thuoc mang 205.16.32.0/21"
+    },
+    {
+      "q": 27,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "MTU=2000B, IP 6000B -> 4 manh (bay 1976B chia het 8 -> manh 3 flag=1)"
+    },
+    {
+      "q": 28,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Do thi TCP Reno: thoi diem 3 dup ACKs (t=26RTT)"
+    },
+    {
+      "q": 29,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Do thi TCP Reno: ssthresh tai t=24 (=13)"
+    },
+    {
+      "q": 30,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Do thi TCP Reno: xac dinh cac giai doan Slow Start"
+    },
+    {
+      "q": 31,
+      "group": "Ch1_GK",
+      "topic": "Delay_trans_prop",
+      "legacy": false,
+      "note": "Store-and-forward: thoi gian 'bit dau tien' den B (800ms)"
+    },
+    {
+      "q": 32,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Dijkstra khoi tao buoc 0"
+    },
+    {
+      "q": 33,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Dijkstra cay duong di ngan nhat tu u"
+    },
+    {
+      "q": 34,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Dijkstra bang forwarding tai u"
+    },
+    {
+      "q": 35,
+      "group": "Ch4",
+      "topic": "IP_classful",
+      "legacy": false,
+      "note": "Nhan dien IP lop A"
+    },
+    {
+      "q": 36,
+      "group": "Ch5",
+      "topic": "Error_CRC",
+      "legacy": false,
+      "note": "Kiem tra CRC ben nhan voi G=10011 (chia XOR du 0)"
+    },
+    {
+      "q": 37,
+      "group": "Ch5",
+      "topic": "ARP_MAC",
+      "legacy": false,
+      "note": "Switch xu ly ARP request broadcast -> flood tru cong nhan"
+    },
+    {
+      "q": 38,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "C->D cung LAN qua switch tai vi tri (5): MAC C->D"
+    },
+    {
+      "q": 39,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "Loi de: ghi 'A gui D' tai vi tri (3) (thuc te vi tri 3 la nhanh B)"
+    },
+    {
+      "q": 40,
+      "group": "Ch4",
+      "topic": "IP_private_public",
+      "legacy": false,
+      "note": "IP private khong dinh tuyen truc tiep tren Internet"
+    }
+  ],
+  "CK_DE2": [
+    {
+      "q": 1,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Chon Default Gateway cung subnet 192.168.1.153/28"
+    },
+    {
+      "q": 2,
+      "group": "Ch5",
+      "topic": "Link_services",
+      "legacy": false,
+      "note": "Layer OSI co phat hien va sua loi -> Data Link"
+    },
+    {
+      "q": 3,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "Switch hoc tu MAC nguon va cong vao"
+    },
+    {
+      "q": 4,
+      "group": "Ch5",
+      "topic": "Multiple_access_CSMACD",
+      "legacy": false,
+      "note": "Sap xep 6 buoc thuat toan CSMA/CD"
+    },
+    {
+      "q": 5,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Tim Network ID 172.23.30.20/20"
+    },
+    {
+      "q": 6,
+      "group": "Ch4",
+      "topic": "Routing_OSPF_RIP",
+      "legacy": false,
+      "note": "Ghep dung RIP - distance vector"
+    },
+    {
+      "q": 7,
+      "group": "Ch5",
+      "topic": "Multiple_access_CSMACD",
+      "legacy": false,
+      "note": "LAN dung CSMA/CD"
+    },
+    {
+      "q": 8,
+      "group": "Ch2_GK",
+      "topic": "HTTP_port",
+      "legacy": false,
+      "note": "URL :5000 -> port khong mac dinh"
+    },
+    {
+      "q": 9,
+      "group": "Ch2_GK",
+      "topic": "HTTP_cookie",
+      "legacy": false,
+      "note": "Them hang vao gio -> Cookies"
+    },
+    {
+      "q": 10,
+      "group": "Net_Cmd",
+      "topic": "Network_commands",
+      "legacy": false,
+      "note": "Doc ket xuat ipconfig tim IPv4 va MAC"
+    },
+    {
+      "q": 11,
+      "group": "Ch3_GK",
+      "topic": "TCP_flow_control",
+      "legacy": false,
+      "note": "Truong dieu khien luong TCP -> Receive window"
+    },
+    {
+      "q": 12,
+      "group": "Ch4",
+      "topic": "NAT",
+      "legacy": false,
+      "note": "NAT chieu di tai vi tri 2 (WAN): doi IP nguon"
+    },
+    {
+      "q": 13,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Thiet ke IP cho 3 LAN (255,250,155 host) + 2 link -> /21"
+    },
+    {
+      "q": 14,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "LAN 255 thiet bi -> chon 172.16.0.0/16 (bay /24 va 172.32)"
+    },
+    {
+      "q": 15,
+      "group": "Ch4",
+      "topic": "DHCP",
+      "legacy": false,
+      "note": "DHCP KHONG cap Physical Address (MAC)"
+    },
+    {
+      "q": 16,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop C chia 4 subnet -> 255.255.255.192"
+    },
+    {
+      "q": 17,
+      "group": "Ch2_GK",
+      "topic": "DNS_RR",
+      "legacy": false,
+      "note": "DNS RR Type=A -> Name la ten host"
+    },
+    {
+      "q": 18,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "RWnd vs CWnd -> lay gia tri nho hon"
+    },
+    {
+      "q": 19,
+      "group": "Ch1_GK",
+      "topic": "Delay_trans_prop",
+      "legacy": false,
+      "note": "Loi de: 10^9 Bytes/100Mbps = 80s nhung dap an tinh 10.025s (quen x8)"
+    },
+    {
+      "q": 20,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "2 Switch tu hoc: sau t=1 H<->F them F,8 vao Sw1"
+    },
+    {
+      "q": 21,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "2 Switch tu hoc: sau t=2 J<->H Sw1 loc noi bo -> Sw2 giu nguyen"
+    },
+    {
+      "q": 22,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "2 Switch tu hoc: tai t=4 A->B, Sw2 da hoc B -> chuyen rieng B"
+    },
+    {
+      "q": 23,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Dijkstra khoi tao buoc 0"
+    },
+    {
+      "q": 24,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Dijkstra cay duong di ngan nhat tu u"
+    },
+    {
+      "q": 25,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Dijkstra bang forwarding tai u"
+    },
+    {
+      "q": 26,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Do thi TCP Reno: thoi diem 3 dup ACKs (t=13RTT)"
+    },
+    {
+      "q": 27,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Do thi TCP Reno: ssthresh tai t=20 (=5)"
+    },
+    {
+      "q": 28,
+      "group": "Ch3_CK",
+      "topic": "TCP_congestion",
+      "legacy": false,
+      "note": "Do thi TCP Reno: segment thu 25 gui tai RTT thu may (=8)"
+    },
+    {
+      "q": 29,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Chia 172.23.150.0/23 thanh 3 subnet bang nhau (max 123 host -> /25)"
+    },
+    {
+      "q": 30,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "So host toi da moi subnet /25 (=126)"
+    },
+    {
+      "q": 31,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "IP hop le thuoc 1 trong cac subnet da chia"
+    },
+    {
+      "q": 32,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "Phan manh nguoc tim MTU tu manh 3 (MTU=1500 -> Khac)"
+    },
+    {
+      "q": 33,
+      "group": "Ch4",
+      "topic": "IP_fragmentation",
+      "legacy": false,
+      "note": "Phan manh nguoc tinh payload (4180B)"
+    },
+    {
+      "q": 34,
+      "group": "Ch5",
+      "topic": "Error_CRC",
+      "legacy": false,
+      "note": "Tinh CRC R voi G=1001, D=10011101"
+    },
+    {
+      "q": 35,
+      "group": "Ch5",
+      "topic": "ARP_MAC",
+      "legacy": false,
+      "note": "MAC dich broadcast cua ARP request (FF-FF-FF-FF-FF-FF)"
+    },
+    {
+      "q": 36,
+      "group": "Ch2_GK",
+      "topic": "HTTP_cache_status",
+      "legacy": false,
+      "note": "200, 304, 404, 502 -> 2 lan xem trang thanh cong"
+    },
+    {
+      "q": 37,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "So do A-R-B: IP/MAC tu Router den B"
+    },
+    {
+      "q": 38,
+      "group": "Ch5",
+      "topic": "MAC_IP_encap",
+      "legacy": false,
+      "note": "So do A-R-B: B phan hoi A -> MAC nguon A nhan duoc la cua Router"
+    },
+    {
+      "q": 39,
+      "group": "Ch4",
+      "topic": "IP_addressing_general",
+      "legacy": false,
+      "note": "Dem so IP can cho mang (8 IP, khong tinh Switch)"
+    },
+    {
+      "q": 40,
+      "group": "Ch5",
+      "topic": "Error_Parity2D",
+      "legacy": false,
+      "note": "Parity bit 2 chieu 3x5 tim vi tri bit loi"
+    }
+  ],
+  "CK_C1": [
+    {
+      "q": 1,
+      "group": "Ch5",
+      "topic": "Collision_Broadcast_Domain",
+      "legacy": false,
+      "note": "Thiet bi ngan cach collision domain (chon 3)"
+    },
+    {
+      "q": 2,
+      "group": "Ch5",
+      "topic": "Multiple_access_CSMACD",
+      "legacy": false,
+      "note": "Cong nghe LAN dung CSMA/CD -> Ethernet"
+    },
+    {
+      "q": 3,
+      "group": "Net_Cmd",
+      "topic": "Network_commands",
+      "legacy": false,
+      "note": "Lenh xem IP (chon 2: ifconfig, ipconfig)"
+    },
+    {
+      "q": 4,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Cap IP cung subnet voi SM 255.255.192.0"
+    },
+    {
+      "q": 5,
+      "group": "Ch4",
+      "topic": "Network_overview",
+      "legacy": false,
+      "note": "Router lam viec o Layer 3 OSI"
+    },
+    {
+      "q": 6,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "172.17.100.0/22 -> so subnet (bay quy uoc cu 62 vs moi 64) va 1022 host"
+    },
+    {
+      "q": 7,
+      "group": "Ch5",
+      "topic": "Collision_Broadcast_Domain",
+      "legacy": false,
+      "note": "Thiet bi kiem soat broadcast -> Router (trung C17)"
+    },
+    {
+      "q": 8,
+      "group": "Ch4",
+      "topic": "Network_overview",
+      "legacy": false,
+      "note": "Phat bieu sai ve tang network (luu y file PDF to do sai o d!)"
+    },
+    {
+      "q": 9,
+      "group": "Ch4",
+      "topic": "IPv4_header",
+      "legacy": false,
+      "note": "Header IP chua Source & Destination address"
+    },
+    {
+      "q": 10,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop B chia >=15 subnet, >=1500 host -> /21 (255.255.248.0)"
+    },
+    {
+      "q": 11,
+      "group": "Legacy_C1",
+      "topic": "Legacy_Physical_Cable",
+      "legacy": true,
+      "note": "Noi truc tiep 2 PC dung cap UTP cheo (crossover)"
+    },
+    {
+      "q": 12,
+      "group": "Ch4",
+      "topic": "Routing_table_cmd",
+      "legacy": false,
+      "note": "Lenh route add tren GW2 (Linux/Unix cu)"
+    },
+    {
+      "q": 13,
+      "group": "Ch5",
+      "topic": "ARP_MAC",
+      "legacy": false,
+      "note": "Dia chi tang Data Link = MAC, vat ly (chon 2)"
+    },
+    {
+      "q": 14,
+      "group": "Ch4",
+      "topic": "IP_addressing_general",
+      "legacy": false,
+      "note": "Dinh nghia dia chi IP"
+    },
+    {
+      "q": 15,
+      "group": "Ch4",
+      "topic": "IP_classful",
+      "legacy": false,
+      "note": "Broadcast mang lop B (trung C33; bay 149.6.255.255.255 du octet)"
+    },
+    {
+      "q": 16,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "IP dung cho host voi SM 255.255.255.224 (/27)"
+    },
+    {
+      "q": 17,
+      "group": "Ch5",
+      "topic": "Collision_Broadcast_Domain",
+      "legacy": false,
+      "note": "Trung hoan toan C7"
+    },
+    {
+      "q": 18,
+      "group": "Ch5",
+      "topic": "Switch_learning",
+      "legacy": false,
+      "note": "Switch chuyen du lieu dua tren Destination MAC"
+    },
+    {
+      "q": 19,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Lop nao cho phep muon 15 bit chia subnet (Lop A)"
+    },
+    {
+      "q": 20,
+      "group": "Ch5",
+      "topic": "ARP_MAC",
+      "legacy": false,
+      "note": "Do dai dia chi MAC = 48 bits"
+    },
+    {
+      "q": 21,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "IP khong cung subnet voi SM 255.255.224.0"
+    },
+    {
+      "q": 22,
+      "group": "Ch5",
+      "topic": "Collision_Broadcast_Domain",
+      "legacy": false,
+      "note": "Tang so luong, giam kich thuoc Collision Domain"
+    },
+    {
+      "q": 23,
+      "group": "Ch4",
+      "topic": "IP_classful",
+      "legacy": false,
+      "note": "Dia chi nhi phan thuoc lop A (bit dau = 0)"
+    },
+    {
+      "q": 24,
+      "group": "Ch5",
+      "topic": "Multiple_access_general",
+      "legacy": false,
+      "note": "CDMA viet tat cua gi"
+    },
+    {
+      "q": 25,
+      "group": "Legacy_C1",
+      "topic": "Legacy_Physical_Cable",
+      "legacy": true,
+      "note": "Dau noi cap Ethernet (RJ-45, AUI, BNC)"
+    },
+    {
+      "q": 26,
+      "group": "Ch4",
+      "topic": "IP_addressing_general",
+      "legacy": false,
+      "note": "Router dung Network address tim duong"
+    },
+    {
+      "q": 27,
+      "group": "Ch4",
+      "topic": "DHCP",
+      "legacy": false,
+      "note": "Giao thuc cap phat dong IP -> DHCP"
+    },
+    {
+      "q": 28,
+      "group": "Ch2_GK",
+      "topic": "App_protocols_layers",
+      "legacy": false,
+      "note": "HTTPS dung port 443"
+    },
+    {
+      "q": 29,
+      "group": "Ch2_GK",
+      "topic": "App_protocols_layers",
+      "legacy": false,
+      "note": "Dich vu chuyen file -> FTP"
+    },
+    {
+      "q": 30,
+      "group": "Ch4",
+      "topic": "Routing_OSPF_RIP",
+      "legacy": false,
+      "note": "RIP dung Distance Vector"
+    },
+    {
+      "q": 31,
+      "group": "Ch4",
+      "topic": "Subnet_CIDR",
+      "legacy": false,
+      "note": "Mang con lop A can >=255 host -> 255.255.254.0 (/23)"
+    },
+    {
+      "q": 32,
+      "group": "Ch3_GK",
+      "topic": "UDP_vs_TCP",
+      "legacy": false,
+      "note": "Uu diem UDP so voi TCP"
+    },
+    {
+      "q": 33,
+      "group": "Ch4",
+      "topic": "IP_classful",
+      "legacy": false,
+      "note": "Trung hoan toan C15"
+    },
+    {
+      "q": 34,
+      "group": "Ch5",
+      "topic": "Ethernet_frame",
+      "legacy": false,
+      "note": "Don vi du lieu chuan Ethernet -> Frame"
+    },
+    {
+      "q": 35,
+      "group": "Legacy_C1",
+      "topic": "Legacy_General_Wireless",
+      "legacy": true,
+      "note": "Dinh nghia Wifi"
+    },
+    {
+      "q": 36,
+      "group": "Ch1_GK",
+      "topic": "OSI_Layers",
+      "legacy": true,
+      "note": "Thu tu 7 tang mo hinh tham chieu OSI"
+    },
+    {
+      "q": 37,
+      "group": "Legacy_C1",
+      "topic": "Legacy_Physical_Cable",
+      "legacy": true,
+      "note": "Y nghia chu T trong 10Base-T (Twisted Pair)"
+    },
+    {
+      "q": 38,
+      "group": "Ch5",
+      "topic": "Link_services",
+      "legacy": false,
+      "note": "Truyen dong thoi 2 chieu -> Full-duplex"
+    },
+    {
+      "q": 39,
+      "group": "Legacy_C1",
+      "topic": "Legacy_Physical_Cable",
+      "legacy": true,
+      "note": "Dau noi RJ-45 dung trong 10BASE-T"
+    },
+    {
+      "q": 40,
+      "group": "Ch3_GK",
+      "topic": "Transport_services",
+      "legacy": false,
+      "note": "Chuc nang tang Transport (chon 2)"
+    },
+    {
+      "q": 41,
+      "group": "Ch4",
+      "topic": "Routing_Dijkstra",
+      "legacy": false,
+      "note": "Tu luan/bang: chi phi duong di ngan nhat tu D tren do thi 11 nut"
+    }
+  ]
+}
