@@ -8,6 +8,7 @@
   const THEME_KEY = 'it005_uit_theme_v1';
   let courseData = null;
   let questionsData = null;
+  let slidesData = null;
   let progress = null;
   let currentTab = 'dashboard';
 
@@ -75,6 +76,9 @@
   }
 
   function switchTab(tab) {
+    if (currentTab === 'visuals' && tab !== 'visuals' && window.IT005Visuals) {
+      window.IT005Visuals.onTabLeave();
+    }
     currentTab = tab;
     document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
     const target = document.getElementById('view-' + tab);
@@ -86,8 +90,20 @@
 
     if (tab === 'dashboard') renderDashboard();
     if (tab === 'lessons') window.IT005Lessons.renderDetail();
+    if (tab === 'visuals' && window.IT005Visuals) window.IT005Visuals.render();
+    if (tab === 'slides' && window.IT005Slides) window.IT005Slides.onTabActivate();
     if (tab === 'quiz') window.IT005Quiz.render();
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function openSlide(deckId, pageNum) {
+    switchTab('slides');
+    if (window.IT005Slides) window.IT005Slides.openDeck(deckId, pageNum || 1);
+  }
+
+  function openSim(simId) {
+    switchTab('visuals');
+    if (window.IT005Visuals) window.IT005Visuals.openSim(simId);
   }
 
   function goToPractice(opts) {
@@ -186,8 +202,14 @@
           <button type="button" class="btn btn-primary" id="btnContinueLearn">
             ▶ Học tiếp: Bài ${lastLesson.order}
           </button>
+          <button type="button" class="btn btn-soft" id="btnQuickVisuals">
+            🔬 Mô phỏng động (8)
+          </button>
+          <button type="button" class="btn btn-soft" id="btnQuickSlides">
+            📑 Xem Slide PDF (12)
+          </button>
           <button type="button" class="btn btn-danger" id="btnReviewWrong" ${wrongIds.length ? '' : 'disabled'}>
-            🔁 Ôn câu từng sai (${wrongIds.length})
+            🔁 Ôn câu sai (${wrongIds.length})
           </button>
           <button type="button" class="btn btn-soft" id="btnQuickExam">
             ⏱️ Thi thử 40 câu
@@ -245,6 +267,8 @@
       switchTab('lessons');
       window.IT005Lessons.openLesson(lastLesson.id, 'all');
     });
+    host.querySelector('#btnQuickVisuals').addEventListener('click', () => switchTab('visuals'));
+    host.querySelector('#btnQuickSlides').addEventListener('click', () => switchTab('slides'));
     host.querySelector('#btnReviewWrong').addEventListener('click', () => {
       goToPractice({ chapter: 'all', type: 'all', source: 'all', onlyWrong: true });
     });
@@ -280,7 +304,8 @@
       syncModal.hidden = false;
     };
     document.getElementById('openSyncBtn').addEventListener('click', openSync);
-    document.getElementById('mobileSyncBtn').addEventListener('click', openSync);
+    const mobSync = document.getElementById('mobileSyncBtn');
+    if (mobSync) mobSync.addEventListener('click', openSync);
     document.getElementById('closeSyncBtn').addEventListener('click', () => { syncModal.hidden = true; });
     syncModal.addEventListener('click', (e) => { if (e.target === syncModal) syncModal.hidden = true; });
 
@@ -310,15 +335,19 @@
     progress = window.IT005Sync.loadProgress();
 
     try {
-      const [cRes, qRes] = await Promise.all([
+      const [cRes, qRes, sRes] = await Promise.all([
         fetch('./data/course.json'),
-        fetch('./data/questions.json')
+        fetch('./data/questions.json'),
+        fetch('./data/slides.json')
       ]);
-      if (!cRes.ok || !qRes.ok) throw new Error('HTTP ' + cRes.status + '/' + qRes.status);
+      if (!cRes.ok || !qRes.ok || !sRes.ok) throw new Error('HTTP ' + cRes.status + '/' + qRes.status + '/' + sRes.status);
       courseData = await cRes.json();
       questionsData = await qRes.json();
+      slidesData = await sRes.json();
 
       window.IT005Lessons.init(courseData);
+      if (window.IT005Slides) window.IT005Slides.init(courseData, slidesData);
+      if (window.IT005Visuals) window.IT005Visuals.init(courseData);
       window.IT005Quiz.init(courseData, questionsData);
       renderDashboard();
       switchTab('dashboard');
@@ -346,6 +375,8 @@
     renderMath,
     renderDashboard,
     switchTab,
+    openSlide,
+    openSim,
     goToPractice,
     openLightbox,
     toast

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'it005-uit-pwa-v1';
+const CACHE_NAME = 'it005-uit-pwa-v2';
 
 const APP_SHELL = [
   './',
@@ -7,12 +7,17 @@ const APP_SHELL = [
   './assets/css/app.css',
   './assets/js/sync.js',
   './assets/js/lessons.js',
+  './assets/js/slides.js',
+  './assets/js/visuals-ch123.js',
+  './assets/js/visuals-ch45.js',
+  './assets/js/visuals.js',
   './assets/js/quiz.js',
   './assets/js/app.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './data/course.json',
   './data/questions.json',
+  './data/slides.json',
   './assets/img/ch4-mindmap.png',
   './assets/img/ch5-mindmap.png',
   './assets/img/ck05-sr-q14.png',

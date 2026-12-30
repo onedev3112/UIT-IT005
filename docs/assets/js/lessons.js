@@ -12,6 +12,22 @@
   let searchQuery = '';
   let initialized = false;
 
+  const LESSON_LINKS = {
+    L01: { slide: { deckId: 'T1', page: 46, label: 'Slide T1 tr.46' }, sim: { id: 'ch1-transfer', label: 'Mô phỏng Truyền file & Store-and-Forward' } },
+    L02: { slide: { deckId: 'T2', page: 4, label: 'Slide T2 tr.4' }, sim: { id: 'ch2-http-dns', label: 'Mô phỏng HTTP & DNS' } },
+    L03: { slide: { deckId: 'T2', page: 19, label: 'Slide T2 tr.19' }, sim: { id: 'ch2-http-dns', label: 'Mô phỏng HTTP Non-Persistent vs Persistent' } },
+    L04: { slide: { deckId: 'T2', page: 46, label: 'Slide T2 tr.46' }, sim: { id: 'ch2-http-dns', label: 'Mô phỏng DNS Iterative vs Recursive' } },
+    L05: { slide: { deckId: 'T3', page: 8, label: 'Slide T3 tr.8' }, sim: { id: 'ch3-gbn-sr', label: 'Mô phỏng Go-Back-N vs Selective Repeat' } },
+    L06: { slide: { deckId: 'T3', page: 75, label: 'Slide T3 tr.75' }, sim: { id: 'ch3-tcp-reno', label: 'Mô phỏng TCP Handshake & TCP Reno' } },
+    L07: { slide: { deckId: 'T4', page: 5, label: 'Slide T4 tr.5' }, sim: { id: 'ch4-frag-nat', label: 'Mô phỏng Phân mảnh IPv4 & NAT' } },
+    L08: { slide: { deckId: 'LMS4_SUBNET', page: 1, label: 'Slide LMS4 Subnet' }, sim: { id: 'ch4-frag-nat', label: 'Mô phỏng Phân mảnh IPv4' } },
+    L09: { slide: { deckId: 'T4', page: 59, label: 'Slide T4 tr.59' }, sim: { id: 'ch4-frag-nat', label: 'Mô phỏng Chuyển đổi NAT (LAN↔WAN)' } },
+    L10: { slide: { deckId: 'T4', page: 91, label: 'Slide T4 tr.91' }, sim: { id: 'ch4-dijkstra', label: 'Mô phỏng Thuật toán Dijkstra từng bước' } },
+    L11: { slide: { deckId: 'T5', page: 12, label: 'Slide T5 tr.12' }, sim: { id: 'ch5-csma', label: 'Mô phỏng CSMA/CD vs CSMA/CA' } },
+    L12: { slide: { deckId: 'T5', page: 44, label: 'Slide T5 tr.44' }, sim: { id: 'ch5-mac-ip-switch', label: 'Mô phỏng Truy vết MAC/IP & Switch tự học' } },
+    L13: { slide: { deckId: 'T4', page: 54, label: 'Xem Thư viện Slide' }, sim: { id: 'ch5-mac-ip-switch', label: 'Mở Phòng Mô phỏng (8 quy trình)' } }
+  };
+
   function foldVi(str) {
     return String(str || '')
       .toLowerCase()
@@ -169,6 +185,7 @@
 
     const embedUrl = `https://www.youtube-nocookie.com/embed/${lesson.videoId}?rel=0`;
     const watchUrl = `https://www.youtube.com/watch?v=${lesson.videoId}&list=PLR_lAgRntVcPuIvmWH2ygocb0zJJTkA-n`;
+    const lLink = LESSON_LINKS[lesson.id] || null;
 
     const priorityBadge =
       lesson.priority === 'TRỌNG TÂM CK'
@@ -213,6 +230,12 @@
             <button type="button" class="btn ${watched ? 'btn-success' : 'btn-primary'}" id="btnToggleWatched">
               ${watched ? '✅ Đã học xong bài này' : '☑️ Đánh dấu đã xem'}
             </button>
+            ${
+              lLink
+                ? `<button type="button" class="btn btn-soft" id="btnOpenLessonSlide">📑 ${escapeHtml(lLink.slide.label)}</button>
+                   <button type="button" class="btn btn-soft" id="btnOpenLessonSim">🔬 Mô phỏng</button>`
+                : ''
+            }
             <button type="button" class="btn btn-soft" id="btnPracticeChapter">
               📝 Luyện đề ${ch ? ch.short : ''}
             </button>
@@ -304,6 +327,13 @@
     host.querySelector('#btnPracticeChapter').addEventListener('click', () => {
       window.IT005App.goToPractice({ chapter: lesson.chapterId });
     });
+
+    if (lLink) {
+      const btnSl = host.querySelector('#btnOpenLessonSlide');
+      if (btnSl) btnSl.addEventListener('click', () => window.IT005App.openSlide(lLink.slide.deckId, lLink.slide.page));
+      const btnSm = host.querySelector('#btnOpenLessonSim');
+      if (btnSm) btnSm.addEventListener('click', () => window.IT005App.openSim(lLink.sim.id));
+    }
 
     if (prevLesson) {
       host.querySelector('#btnPrevLesson').addEventListener('click', () => {

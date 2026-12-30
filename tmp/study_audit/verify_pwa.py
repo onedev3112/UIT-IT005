@@ -101,8 +101,26 @@ def main() -> int:
 
     course = json.loads((DOCS / "data" / "course.json").read_text(encoding="utf-8"))
     qdata = json.loads((DOCS / "data" / "questions.json").read_text(encoding="utf-8"))
+    slides = json.loads((DOCS / "data" / "slides.json").read_text(encoding="utf-8"))
     manifest = json.loads((DOCS / "manifest.json").read_text(encoding="utf-8"))
     sw_text = (DOCS / "sw.js").read_text(encoding="utf-8")
+
+    # 0. Slides deck checks
+    decks = slides.get("decks", [])
+    if slides.get("totalDecks") != len(decks) or len(decks) < 12:
+        errors.append(f"slides.json unexpected deck count: {len(decks)}")
+    seen_dids = set()
+    for d in decks:
+        did = d.get("id")
+        if not did or did in seen_dids:
+            errors.append(f"Duplicate or missing slide deck ID: {did}")
+        seen_dids.add(did)
+        pdf_path = DOCS / d.get("file", "")
+        if not pdf_path.is_file():
+            errors.append(f"Slide PDF missing on disk: {d.get('file')}")
+        for bm in d.get("bookmarks", []):
+            if not (1 <= bm.get("page", 0) <= d.get("pages", 0)):
+                errors.append(f"Slide {did} bookmark page out of range: {bm}")
 
     # 1. Chapters & Lessons checks
     chapters = course.get("chapters", [])

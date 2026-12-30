@@ -1,0 +1,414 @@
+{
+  "version": "2026-12-30",
+  "totalDecks": 12,
+  "decks": [
+    {
+      "id": "T1",
+      "code": "T1",
+      "chapterId": "ch1",
+      "title": "Chương 1 — Giới thiệu, Hiệu năng & Mô hình 5 tầng",
+      "shortTitle": "Ch1: Hiệu năng & 5 tầng",
+      "file": "assets/slides/T1-ch1.pdf",
+      "pages": 69,
+      "sizeMB": 9.68,
+      "scopeNote": "Ôn trọng tâm mục 1.4 (tr.46–56) và 1.5 (tr.57–69); bỏ qua 1.1–1.3.",
+      "lessonIds": [
+        "L01"
+      ],
+      "bookmarks": [
+        {
+          "label": "1.4 Độ trễ & Mất gói",
+          "page": 46
+        },
+        {
+          "label": "4 thành phần độ trễ",
+          "page": 48
+        },
+        {
+          "label": "Thông lượng (Throughput)",
+          "page": 54
+        },
+        {
+          "label": "1.5 Chồng giao thức 5 tầng",
+          "page": 58
+        },
+        {
+          "label": "Đóng gói (Encapsulation)",
+          "page": 66
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "code": "T2",
+      "chapterId": "ch2",
+      "title": "Chương 2 — Tầng Ứng dụng (HTTP, Email, DNS)",
+      "shortTitle": "Ch2: Tầng Ứng dụng",
+      "file": "assets/slides/T2-ch2.pdf",
+      "pages": 105,
+      "sizeMB": 4.26,
+      "scopeNote": "Ôn 2.1–2.4 (tr.1–83); bỏ mục 2.5 Lập trình Socket.",
+      "lessonIds": [
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "bookmarks": [
+        {
+          "label": "2.1 Nguyên lý ứng dụng",
+          "page": 4
+        },
+        {
+          "label": "Yêu cầu dịch vụ TCP/UDP",
+          "page": 13
+        },
+        {
+          "label": "2.2 Web & HTTP",
+          "page": 19
+        },
+        {
+          "label": "Non-persistent vs Persistent",
+          "page": 22
+        },
+        {
+          "label": "Cookie & Web Cache",
+          "page": 32
+        },
+        {
+          "label": "2.3 Email (SMTP/POP3/IMAP)",
+          "page": 46
+        },
+        {
+          "label": "2.4 DNS & Bản ghi",
+          "page": 62
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "code": "T3",
+      "chapterId": "ch3",
+      "title": "Chương 3 — Tầng Vận chuyển (UDP, RDT, TCP, Tắc nghẽn)",
+      "shortTitle": "Ch3: Tầng Vận chuyển",
+      "file": "assets/slides/T3-ch3.pdf",
+      "pages": 109,
+      "sizeMB": 10.61,
+      "scopeNote": "Thi hết 3.1–3.6 (tr.1–102); bỏ QUIC/HTTP3 (tr.104–108).",
+      "lessonIds": [
+        "L05",
+        "L06"
+      ],
+      "bookmarks": [
+        {
+          "label": "3.2 Mux / Demux",
+          "page": 8
+        },
+        {
+          "label": "3.3 UDP & Checksum",
+          "page": 19
+        },
+        {
+          "label": "3.4 RDT, GBN & SR",
+          "page": 27
+        },
+        {
+          "label": "3.5 TCP Cơ sở & Seq/ACK",
+          "page": 75
+        },
+        {
+          "label": "TCP Flow Control & Handshake",
+          "page": 88
+        },
+        {
+          "label": "3.6 TCP Điều khiển tắc nghẽn",
+          "page": 96
+        }
+      ]
+    },
+    {
+      "id": "T3-TCP-2023",
+      "code": "T3-TCP-2023",
+      "chapterId": "ch3",
+      "title": "Chương 3 (Bổ sung 2023) — TCP RTT, DevRTT & Timeout",
+      "shortTitle": "Ch3: TCP RTT & Timeout",
+      "file": "assets/slides/T3-tcp-rtt.pdf",
+      "pages": 16,
+      "sizeMB": 2.87,
+      "scopeNote": "Bổ sung công thức EstimatedRTT, DevRTT và TimeoutInterval.",
+      "lessonIds": [
+        "L06"
+      ],
+      "bookmarks": [
+        {
+          "label": "Cấu trúc TCP Segment",
+          "page": 1
+        },
+        {
+          "label": "EstimatedRTT & DevRTT",
+          "page": 9
+        },
+        {
+          "label": "TimeoutInterval",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "code": "T4",
+      "chapterId": "ch4",
+      "title": "Chương 4 — Tầng Mạng (Router, IPv4, Subnet, NAT, Routing, ICMP)",
+      "shortTitle": "Ch4: Tầng Mạng (đầy đủ)",
+      "file": "assets/slides/T4-ch4.pdf",
+      "pages": 172,
+      "sizeMB": 9.87,
+      "scopeNote": "TRỌNG TÂM CK: 4.1–4.5; bỏ VC, Switching fabric/WFQ chi tiết, SDN, SNMP, BGP chi tiết.",
+      "lessonIds": [
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ],
+      "bookmarks": [
+        {
+          "label": "4.1 Routing vs Forwarding",
+          "page": 5
+        },
+        {
+          "label": "4.2 Longest Prefix Matching",
+          "page": 15
+        },
+        {
+          "label": "4.3 IPv4 & Phân mảnh",
+          "page": 44
+        },
+        {
+          "label": "Subnetting & CIDR",
+          "page": 54
+        },
+        {
+          "label": "DHCP & NAT",
+          "page": 59
+        },
+        {
+          "label": "IPv6 cơ bản",
+          "page": 76
+        },
+        {
+          "label": "4.4 Dijkstra (LS)",
+          "page": 91
+        },
+        {
+          "label": "Distance Vector & OSPF/RIP",
+          "page": 100
+        },
+        {
+          "label": "4.5 ICMP",
+          "page": 114
+        }
+      ]
+    },
+    {
+      "id": "LMS4_SUBNET",
+      "code": "LMS4_SUBNET",
+      "chapterId": "ch4",
+      "title": "LMS Chương 4 — Hướng dẫn Chia mạng con (Subnetting)",
+      "shortTitle": "Ch4 LMS: Lý thuyết Subnet",
+      "file": "assets/slides/LMS4-subnet.pdf",
+      "pages": 14,
+      "sizeMB": 1.19,
+      "scopeNote": "Tài liệu LMS chuẩn UIT về chia subnet đều và VLSM.",
+      "lessonIds": [
+        "L08"
+      ],
+      "bookmarks": [
+        {
+          "label": "Khái niệm Subnet",
+          "page": 1
+        },
+        {
+          "label": "Công thức mượn bit",
+          "page": 5
+        },
+        {
+          "label": "Ví dụ chia mạng con",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "LMS4_SUBNET_BT",
+      "code": "LMS4_SUBNET_BT",
+      "chapterId": "ch4",
+      "title": "LMS Chương 4 — Ví dụ & Bài tập Chia mạng con",
+      "shortTitle": "Ch4 LMS: Bài tập Subnet",
+      "file": "assets/slides/LMS4-subnet-bt.pdf",
+      "pages": 12,
+      "sizeMB": 1.47,
+      "scopeNote": "Bài tập thực hành chia Subnet và kiểm tra cùng/khác mạng.",
+      "lessonIds": [
+        "L08"
+      ],
+      "bookmarks": [
+        {
+          "label": "Bài tập mẫu 1",
+          "page": 1
+        },
+        {
+          "label": "Bài tập VLSM",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "code": "T5",
+      "chapterId": "ch5",
+      "title": "Chương 5 — Tầng Liên kết & Mạng cục bộ (đầy đủ 119 tr.)",
+      "shortTitle": "Ch5: Tầng Liên kết (đầy đủ)",
+      "file": "assets/slides/T5-ch5.pdf",
+      "pages": 119,
+      "sizeMB": 7.66,
+      "scopeNote": "TRỌNG TÂM CK: 5.2–5.4; bỏ 5.5, DOCSIS và cáp vật lý cũ.",
+      "lessonIds": [
+        "L11",
+        "L12"
+      ],
+      "bookmarks": [
+        {
+          "label": "5.2 Parity 2D, Checksum, CRC",
+          "page": 12
+        },
+        {
+          "label": "5.3 Đa truy cập & CSMA/CD",
+          "page": 18
+        },
+        {
+          "label": "5.4 Địa chỉ MAC & ARP",
+          "page": 41
+        },
+        {
+          "label": "Ethernet Frame",
+          "page": 55
+        },
+        {
+          "label": "Switch tự học",
+          "page": 65
+        },
+        {
+          "label": "VLAN 802.1Q",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "LMS5_1",
+      "code": "LMS5_1",
+      "chapterId": "ch5",
+      "title": "LMS 5.1 — Tầng Liên kết: Giới thiệu",
+      "shortTitle": "Ch5 LMS 5.1: Giới thiệu",
+      "file": "assets/slides/LMS5-1-gioi-thieu.pdf",
+      "pages": 9,
+      "sizeMB": 2.12,
+      "scopeNote": "Dịch vụ tầng Liên kết và nơi triển khai (NIC).",
+      "lessonIds": [
+        "L11"
+      ],
+      "bookmarks": [
+        {
+          "label": "Tổng quan Link Layer",
+          "page": 1
+        },
+        {
+          "label": "NIC & Frame",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "LMS5_2",
+      "code": "LMS5_2",
+      "chapterId": "ch5",
+      "title": "LMS 5.2 — Phát hiện & Sửa lỗi (Parity 2D, Checksum, CRC)",
+      "shortTitle": "Ch5 LMS 5.2: Parity & CRC",
+      "file": "assets/slides/LMS5-2-loi.pdf",
+      "pages": 6,
+      "sizeMB": 1.2,
+      "scopeNote": "Trọng tâm tính CRC (XOR) và xác định tọa độ lỗi Parity 2D.",
+      "lessonIds": [
+        "L11"
+      ],
+      "bookmarks": [
+        {
+          "label": "Parity 1D & 2D",
+          "page": 2
+        },
+        {
+          "label": "Internet Checksum & CRC",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "LMS5_3",
+      "code": "LMS5_3",
+      "chapterId": "ch5",
+      "title": "LMS 5.3 — Giao thức Đa truy cập (ALOHA, CSMA/CD, CSMA/CA)",
+      "shortTitle": "Ch5 LMS 5.3: Đa truy cập",
+      "file": "assets/slides/LMS5-3-da-truy-cap.pdf",
+      "pages": 19,
+      "sizeMB": 3.88,
+      "scopeNote": "Phân biệt 3 nhóm đa truy cập; trọng tâm CSMA/CD & CSMA/CA.",
+      "lessonIds": [
+        "L11"
+      ],
+      "bookmarks": [
+        {
+          "label": "3 nhóm đa truy cập",
+          "page": 2
+        },
+        {
+          "label": "Slotted & Pure ALOHA",
+          "page": 8
+        },
+        {
+          "label": "CSMA & CSMA/CD",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "id": "LMS5_4",
+      "code": "LMS5_4",
+      "chapterId": "ch5",
+      "title": "LMS 5.4 — Mạng LAN (MAC, ARP, Ethernet, Switch, VLAN)",
+      "shortTitle": "Ch5 LMS 5.4: Mạng LAN",
+      "file": "assets/slides/LMS5-4-lan.pdf",
+      "pages": 33,
+      "sizeMB": 6.2,
+      "scopeNote": "Trọng tâm ARP, truy vết MAC/IP, Switch tự học & VLAN.",
+      "lessonIds": [
+        "L11",
+        "L12"
+      ],
+      "bookmarks": [
+        {
+          "label": "Địa chỉ MAC & ARP",
+          "page": 2
+        },
+        {
+          "label": "Ethernet Frame",
+          "page": 12
+        },
+        {
+          "label": "Switch tự học",
+          "page": 20
+        },
+        {
+          "label": "VLAN 802.1Q",
+          "page": 28
+        }
+      ]
+    }
+  ]
+}

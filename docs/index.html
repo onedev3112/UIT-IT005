@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <!-- PDF.js CDN for cross-device inline Slide PDF viewer (Desktop + iOS/Android) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
@@ -31,7 +33,9 @@
       <nav class="desktop-nav" aria-label="Điều hướng chính">
         <button class="nav-tab active" data-tab="dashboard" type="button">📊 Tổng quan</button>
         <button class="nav-tab" data-tab="lessons" type="button">🎬 Học theo bài</button>
-        <button class="nav-tab" data-tab="quiz" type="button">📝 Luyện đề &amp; Thi thử</button>
+        <button class="nav-tab" data-tab="visuals" type="button">🔬 Mô phỏng</button>
+        <button class="nav-tab" data-tab="slides" type="button">📑 Slide</button>
+        <button class="nav-tab" data-tab="quiz" type="button">📝 Luyện đề</button>
       </nav>
 
       <div class="topbar-actions">
@@ -82,7 +86,13 @@
       </div>
     </section>
 
-    <!-- 3. QUIZ & EXAM VIEW -->
+    <!-- 3. INTERACTIVE VISUAL SIMULATIONS VIEW -->
+    <section id="view-visuals" class="view-section" aria-label="Mô phỏng trực quan"></section>
+
+    <!-- 4. IN-APP SLIDE PDF VIEWER -->
+    <section id="view-slides" class="view-section" aria-label="Thư viện Slide PDF"></section>
+
+    <!-- 5. QUIZ & EXAM VIEW -->
     <section id="view-quiz" class="view-section" aria-label="Luyện đề và Thi thử"></section>
   </main>
 
@@ -96,13 +106,17 @@
       <span class="bt-ico">🎬</span>
       <span class="bt-lbl">Học bài</span>
     </button>
+    <button class="bottom-tab" data-tab="visuals" type="button">
+      <span class="bt-ico">🔬</span>
+      <span class="bt-lbl">Mô phỏng</span>
+    </button>
+    <button class="bottom-tab" data-tab="slides" type="button">
+      <span class="bt-ico">📑</span>
+      <span class="bt-lbl">Slide</span>
+    </button>
     <button class="bottom-tab" data-tab="quiz" type="button">
       <span class="bt-ico">📝</span>
       <span class="bt-lbl">Luyện đề</span>
-    </button>
-    <button class="bottom-tab" id="mobileSyncBtn" type="button">
-      <span class="bt-ico">☁️</span>
-      <span class="bt-lbl">Đồng bộ</span>
     </button>
   </nav>
 
@@ -131,6 +145,10 @@
 
   <script src="assets/js/sync.js"></script>
   <script src="assets/js/lessons.js"></script>
+  <script src="assets/js/slides.js"></script>
+  <script src="assets/js/visuals-ch123.js"></script>
+  <script src="assets/js/visuals-ch45.js"></script>
+  <script src="assets/js/visuals.js"></script>
   <script src="assets/js/quiz.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
