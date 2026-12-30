@@ -1,0 +1,2817 @@
+{
+  "version": "2026-12-30",
+  "total": 154,
+  "questions": [
+    {
+      "id": "Q001",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C28",
+      "topic": "Độ trễ truyền",
+      "prompt": "Trong một hệ thống chuyển mạch gói (packet switching), thời gian trễ đầu–cuối (end-to-end) để truyền một gói tin $10\\text{ Mb}$ trên một đường truyền có tốc độ $4\\text{ Mbps}$ (bỏ qua trễ lan truyền, xử lý, hàng đợi) là bao nhiêu?",
+      "options": [
+        "2 giây",
+        "5 giây",
+        "1 giây",
+        "2,5 giây"
+      ],
+      "answer": 3,
+      "explanation": "Áp dụng công thức trễ truyền $d_{\\text{trans}} = L/R = 10\\text{ Mb} / 4\\text{ Mbps} = 2{,}5\\text{ giây}$. <em>(Lưu ý: đề gốc dịch nhầm 'end-to-end' thành 'hai chiều', nhưng đáp số chuẩn là 2,5 giây một chiều.)</em>"
+    },
+    {
+      "id": "Q002",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C8",
+      "topic": "Các loại độ trễ",
+      "prompt": "Hai loại độ trễ nào dưới đây thường được xét là tác nhân chính gây ra trễ truyền tải dữ liệu qua đường truyền vật lý (khi bỏ qua xử lý và hàng đợi rảnh)?",
+      "options": [
+        "Trễ xử lý; trễ xếp hàng.",
+        "Trễ truyền (transmission); trễ lan truyền (propagation).",
+        "Trễ xử lý; trễ lan truyền.",
+        "Trễ truyền; trễ xếp hàng."
+      ],
+      "answer": 1,
+      "explanation": "Trong bài toán truyền gói trên liên kết, hai thành phần cơ bản quyết định thời gian đi qua dây là trễ truyền $L/R$ và trễ lan truyền $d/s$ (T1 tr.48–50)."
+    },
+    {
+      "id": "Q003",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C31",
+      "topic": "Store-and-forward",
+      "prompt": "Trong mạng chuyển mạch gói store-and-forward gồm <code>A — Router — B</code> (2 liên kết cùng tốc độ $R = 10\\text{ Mbps}$), gói tin dài $L = 1\\text{ MB}$ ($1\\text{ byte} = 8\\text{ bit}$). Bỏ qua trễ xử lý, hàng đợi và lan truyền, phải mất bao lâu để <strong>bit đầu tiên</strong> của gói tin từ máy A đến được máy B?",
+      "options": [
+        "100 ms",
+        "800 ms",
+        "1600 ms",
+        "200 ms"
+      ],
+      "answer": 1,
+      "explanation": "Đổi $L = 1\\text{ MB} = 8 \\times 10^6\\text{ bit}$, $R = 10 \\times 10^6\\text{ bit/s} \\implies d_{\\text{trans}} = 8/10 = 0{,}8\\text{ s} = 800\\text{ ms}$. Do store-and-forward, router phải nhận đủ gói (mất $800\\text{ ms}$) rồi mới đẩy ngay <em>bit đầu tiên</em> sang B (bỏ $d_{\\text{prop}}$ nên đến B ngay lúc $800\\text{ ms}$). <em>(Còn toàn bộ gói đến B mất $1600\\text{ ms}$.)</em>"
+    },
+    {
+      "id": "Q004",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.58–67)",
+      "topic": "Chồng giao thức 5 tầng",
+      "prompt": "Thứ tự đúng của đơn vị dữ liệu (PDU) từ tầng Ứng dụng xuống tầng Liên kết trong chồng giao thức Internet 5 tầng là:",
+      "options": [
+        "Message → Datagram → Segment → Frame",
+        "Message → Segment → Datagram → Frame",
+        "Segment → Message → Packet → Frame",
+        "Frame → Datagram → Segment → Message"
+      ],
+      "answer": 1,
+      "explanation": "Application (Message) → Transport (Segment) → Network (Datagram/Packet) → Link (Frame) → Physical (Bit) (T1 tr.62–66)."
+    },
+    {
+      "id": "Q005",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.67)",
+      "topic": "Thiết bị & phân tầng",
+      "prompt": "Trong mô hình chuyển tiếp cơ bản của Internet 5 tầng, <strong>Switch tầng 2</strong> và <strong>Router</strong> lần lượt xử lý tối đa đến tầng nào?",
+      "options": [
+        "Switch: tầng Vật lý; Router: tầng Liên kết",
+        "Switch: tầng Liên kết; Router: tầng Mạng",
+        "Switch: tầng Mạng; Router: tầng Vận chuyển",
+        "Cả hai đều xử lý đến tầng Mạng"
+      ],
+      "answer": 1,
+      "explanation": "Switch kiểm tra header tầng Liên kết (địa chỉ MAC trong Frame); Router kiểm tra header tầng Mạng (địa chỉ IP trong Datagram) (T1 tr.67; T5 tr.73)."
+    },
+    {
+      "id": "Q006",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.54–56)",
+      "topic": "Thông lượng nút thắt",
+      "prompt": "Một kết nối đi qua 3 liên kết nối tiếp có tốc độ lần lượt $R_1 = 20\\text{ Mbps}$, $R_2 = 8\\text{ Mbps}$, $R_3 = 50\\text{ Mbps}$. Có 2 luồng giống nhau chia sẻ đều liên kết $R_2$, các liên kết khác không cạnh tranh. Thông lượng tối đa của mỗi luồng là:",
+      "options": [
+        "8 Mbps",
+        "4 Mbps",
+        "20 Mbps",
+        "26 Mbps"
+      ],
+      "answer": 1,
+      "explanation": "Tại $R_2$, mỗi luồng nhận $8/2 = 4\\text{ Mbps}$. Thông lượng mỗi luồng $= \\min(20, 4, 50) = 4\\text{ Mbps}$ (T1 tr.55–56)."
+    },
+    {
+      "id": "Q007",
+      "chapterId": "ch1",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.50)",
+      "topic": "Cường độ lưu lượng & mất gói",
+      "prompt": "Khi cường độ lưu lượng $\\rho = La/R > 1$ được duy trì kéo dài tại một cổng ra của router có bộ đệm hữu hạn, hệ quả tất yếu là gì?",
+      "options": [
+        "Trễ lan truyền $d/s$ tăng lên vô hạn",
+        "Bộ đệm (hàng đợi) đầy dẫn tới mất gói (packet loss)",
+        "Tốc độ truyền $R$ tự động tăng gấp đôi",
+        "Trễ truyền $L/R$ giảm về 0"
+      ],
+      "answer": 1,
+      "explanation": "Khi tốc độ gói đến $La$ vượt khả năng phục vụ $R$ trong thời gian dài, hàng đợi hữu hạn bị tràn và gói đến sau bị hủy bỏ (T1 tr.50–51)."
+    },
+    {
+      "id": "Q008",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C1",
+      "topic": "Chức năng DNS",
+      "prompt": "Dịch vụ mạng DNS dùng để:",
+      "options": [
+        "Cấp địa chỉ IP cho các máy trạm",
+        "Phân giải tên miền và địa chỉ IP",
+        "Truyền file và dữ liệu",
+        "Gửi thư điện tử"
+      ],
+      "answer": 1,
+      "explanation": "DNS (Domain Name System) ánh xạ tên miền (hostname) sang địa chỉ IP, ngoài ra còn hỗ trợ bí danh (CNAME) và tìm mail server (MX) (T2 tr.62)."
+    },
+    {
+      "id": "Q009",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C3",
+      "topic": "Yêu cầu ứng dụng",
+      "prompt": "Trong các ứng dụng sau, ứng dụng nào có yêu cầu cao về <strong>độ nhạy thời gian</strong> (time-sensitive)?",
+      "options": [
+        "Audio/Video thời gian thực",
+        "Thư điện tử",
+        "Truyền tập tin",
+        "Truy cập web"
+      ],
+      "answer": 0,
+      "explanation": "Audio/Video thời gian thực (VoIP, gọi video) rất nhạy với độ trễ nhưng chấp nhận mất mát nhỏ; ngược lại email, web, FTP cần độ tin cậy tuyệt đối (T2 tr.12–13)."
+    },
+    {
+      "id": "Q010",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C5",
+      "topic": "HTTP Conditional GET",
+      "prompt": "Client gửi một thông điệp HTTP Request đến Server với trường <code>If-Modified-Since</code> trong Header. Giả sử đối tượng trên Server không có bất kỳ sự thay đổi nào kể từ thời điểm sau cùng client lấy đối tượng, Server sẽ trả về status code nào?",
+      "options": [
+        "404",
+        "301",
+        "304",
+        "200"
+      ],
+      "answer": 2,
+      "explanation": "Mã <code>304 Not Modified</code> báo bản cache ở client vẫn còn hợp lệ; phản hồi không mang body đối tượng (T2 tr.47)."
+    },
+    {
+      "id": "Q011",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C15",
+      "topic": "Giao thức tầng Ứng dụng",
+      "prompt": "Các giao thức sau thuộc lớp nào trong chồng giao thức Internet: <strong>Telnet, POP3, SSH, SMTP</strong>?",
+      "options": [
+        "Transport",
+        "Network",
+        "Application",
+        "Không câu nào đúng"
+      ],
+      "answer": 2,
+      "explanation": "Tất cả đều là giao thức tầng Ứng dụng (Application layer) chạy phía trên TCP (T2 tr.14–15, 53–60)."
+    },
+    {
+      "id": "Q012",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C20 / CK05 C30",
+      "topic": "Đọc HTTP Wireshark",
+      "prompt": "Cho nội dung bắt gói tin HTTP bằng Wireshark như hình dưới, phát biểu nào sau đây là <strong>ĐÚNG</strong>?",
+      "image": "assets/img/ck05-wireshark-q30.png",
+      "options": [
+        "Tên miền (Host) của server là <code>gaia.cs.umass.edu</code>",
+        "Client gửi kèm username và password để chứng thực (Basic Authorization)",
+        "Client yêu cầu tập tin có đường dẫn <code>/wireshark-labs/protected_pages/HTTP-wireshark-</code>",
+        "Tất cả đều đúng"
+      ],
+      "answer": 3,
+      "explanation": "Đọc trực tiếp gói tin: dòng GET cho thấy đường dẫn yêu cầu, dòng <code>Host: gaia.cs.umass.edu</code> chỉ tên miền server, và dòng <code>Authorization: Basic ... Credentials: wireshark-students:network</code> gửi kèm thông tin chứng thực."
+    },
+    {
+      "id": "Q013",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C8",
+      "topic": "URL & Port HTTP",
+      "prompt": "Truy cập một trang web với đường dẫn <code>http://www.uit.edu.vn:5000</code>. Phát biểu nào sau đây là <strong>ĐÚNG</strong>?",
+      "options": [
+        "Client sử dụng port mặc định của dịch vụ web",
+        "Server sử dụng port 5000 thay vì port mặc định 80 (client kết nối tới port do server chỉ định)",
+        "Server sử dụng port mặc định 80 của dịch vụ web",
+        "Trình duyệt sẽ tự động dùng giao thức UDP cổng 5000"
+      ],
+      "answer": 1,
+      "explanation": "Cổng mặc định của HTTP là TCP 80; khi URL chỉ rõ <code>:5000</code> nghĩa là dịch vụ web trên server lắng nghe ở cổng 5000 do server chỉ định và client kết nối đến cổng đó."
+    },
+    {
+      "id": "Q014",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C9",
+      "topic": "Cookie HTTP",
+      "prompt": "Trong một trang web thương mại điện tử, chức năng <em>'Thêm hàng vào giỏ'</em> thường sử dụng kỹ thuật nào sau đây để duy trì trạng thái trên nền HTTP stateless?",
+      "options": [
+        "Truyền tin cậy",
+        "Cookies",
+        "Thiết lập kết nối giữa client – server",
+        "Đóng gói (Encapsulation)"
+      ],
+      "answer": 1,
+      "explanation": "HTTP không lưu trạng thái (stateless); Cookies (<code>Set-Cookie</code> / <code>Cookie</code>) kết hợp CSDL phía server giúp gắn các yêu cầu của cùng một phiên người dùng (T2 tr.31–34)."
+    },
+    {
+      "id": "Q015",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C17",
+      "topic": "Bản ghi DNS Type=A",
+      "prompt": "Trong cơ sở dữ liệu DNS lưu trữ các bản ghi tài nguyên RR: <code>(name, value, type, ttl)</code>. Khi trường <code>Type = A</code> thì trường <code>Name</code> sẽ là:",
+      "options": [
+        "Tên mail server",
+        "Bí danh của một tên gốc (tên thực)",
+        "Tên host (hostname)",
+        "Cả 3 câu trên đều sai"
+      ],
+      "answer": 2,
+      "explanation": "Với bản ghi <code>Type = A</code>: <code>Name</code> là hostname và <code>Value</code> là địa chỉ IPv4 tương ứng (T2 tr.74)."
+    },
+    {
+      "id": "Q016",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C36",
+      "topic": "Mã trạng thái HTTP",
+      "prompt": "Alice thực hiện truy cập vào một trang web 4 lần và các mã trạng thái lần lượt nhận được là <code>200, 304, 404, 502</code>. Số lần Alice xem nội dung trang web thành công là:",
+      "options": [
+        "1 lần",
+        "4 lần",
+        "2 lần",
+        "3 lần"
+      ],
+      "answer": 2,
+      "explanation": "Mã <code>200 OK</code> trả nội dung mới; mã <code>304 Not Modified</code> cho phép trình duyệt hiển thị từ bản cache cục bộ $\\implies$ <strong>2 lần thành công</strong>. Còn <code>404</code> (không tìm thấy) và <code>502</code> (Bad Gateway) là lỗi."
+    },
+    {
+      "id": "Q017",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C35",
+      "topic": "Giao thức ứng dụng dùng UDP",
+      "prompt": "Giao thức tầng Ứng dụng nào sau đây chủ yếu sử dụng giao thức <strong>UDP</strong> ở tầng Vận chuyển?",
+      "options": [
+        "HTTP",
+        "SMTP",
+        "DNS",
+        "Telnet"
+      ],
+      "answer": 2,
+      "explanation": "DNS chủ yếu dùng UDP cổng 53 để truy vấn nhanh (cũng hỗ trợ TCP 53 khi cần); HTTP (80), SMTP (25) và Telnet (23) đều dùng TCP (T2 tr.15, 62)."
+    },
+    {
+      "id": "Q018",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.53–60)",
+      "topic": "Giao thức Email",
+      "prompt": "Trong kiến trúc thư điện tử Internet, giao thức nào dùng để <strong>chuyển thư giữa hai Mail Server</strong> và giao thức nào dùng để <strong>quản lý thư, thư mục trực tiếp trên server</strong>?",
+      "options": [
+        "POP3 và SMTP",
+        "SMTP (TCP 25) và IMAP (TCP 143)",
+        "IMAP (TCP 143) và POP3 (TCP 110)",
+        "HTTP (TCP 80) và FTP (TCP 21)"
+      ],
+      "answer": 1,
+      "explanation": "SMTP (TCP 25) đẩy thư từ UA lên server gửi và chuyển giữa các mail server; IMAP (TCP 143 — Internet Message Access Protocol) truy xuất và đồng bộ thư/thư mục trên server."
+    },
+    {
+      "id": "Q019",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.70–72)",
+      "topic": "DNS Iterative vs Recursive",
+      "prompt": "Khi Local DNS Server gửi truy vấn đến Root DNS Server, Root trả về địa chỉ của TLD DNS Server (<code>.com</code>) để Local DNS tự đi hỏi tiếp. Kiểu truy vấn ở chặng Local–Root này là:",
+      "options": [
+        "Recursive (Đệ quy)",
+        "Iterative (Lặp / tuần tự)",
+        "Persistent",
+        "Multicast"
+      ],
+      "answer": 1,
+      "explanation": "Trong truy vấn Iterative, server được hỏi không tự đi hỏi giùm mà trả về địa chỉ (referral) của server cấp dưới để bên hỏi tự truy vấn tiếp (T2 tr.70–71)."
+    },
+    {
+      "id": "Q020",
+      "chapterId": "ch2",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.20–24)",
+      "topic": "HTTP Persistent & RTT",
+      "prompt": "Một trang web gồm 1 file HTML và 4 ảnh nhỏ cùng server (chưa cache), bỏ qua thời gian truyền object, DNS và TLS. Dùng <strong>1 kết nối TCP mới, HTTP Persistent không pipelining</strong> với $\\text{RTT} = 20\\text{ ms}$. Tổng thời gian tải cả trang là:",
+      "options": [
+        "100 ms",
+        "120 ms",
+        "200 ms",
+        "40 ms"
+      ],
+      "answer": 1,
+      "explanation": "Tổng $1 + 4 = 5$ object. Mất $1\\text{ RTT}$ mở TCP + $5\\text{ RTT}$ tải tuần tự 5 object $= 6\\text{ RTT} = 6 \\times 20 = 120\\text{ ms}$ (T2 tr.22–24)."
+    },
+    {
+      "id": "Q021",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C24",
+      "topic": "Vai trò tầng Vận chuyển",
+      "prompt": "Lớp Vận chuyển (Transport) cung cấp truyền thông logic trực tiếp giữa các thành phần nào?",
+      "options": [
+        "Host",
+        "Tiến trình (Process)",
+        "Router",
+        "Card mạng (NIC)"
+      ],
+      "answer": 1,
+      "explanation": "Tầng Mạng cung cấp truyền thông host–host; tầng Vận chuyển cung cấp truyền thông logic <strong>process–process</strong> tại các đầu cuối (T3 tr.5)."
+    },
+    {
+      "id": "Q022",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C32",
+      "topic": "TCP Demultiplexing",
+      "prompt": "Một <strong>TCP socket</strong> (kết nối TCP) được xác định duy nhất bởi bộ 4 thông tin nào sau đây?",
+      "options": [
+        "Địa chỉ IP nguồn, địa chỉ IP đích, số port nguồn, số port đích",
+        "Địa chỉ MAC nguồn, địa chỉ MAC đích, số port nguồn, số port đích",
+        "Địa chỉ IP nguồn, địa chỉ IP đích, địa chỉ MAC nguồn, địa chỉ MAC đích",
+        "Chỉ cần địa chỉ IP đích và số port đích"
+      ],
+      "answer": 0,
+      "explanation": "TCP dùng bộ 4 <code>(Src IP, Src Port, Dst IP, Dst Port)</code> để demultiplexing; còn UDP chỉ dùng cặp 2 <code>(Dst IP, Dst Port)</code> (T3 tr.15–20)."
+    },
+    {
+      "id": "Q023",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C20",
+      "topic": "UDP Demultiplexing",
+      "prompt": "Hình dưới mô tả quá trình demultiplexing không kết nối (UDP). Phát biểu nào sau đây là <strong>SAI</strong>?",
+      "image": "assets/img/ck05-udp-demux-q20.png",
+      "options": [
+        "Segment từ P1 đến P4 có port nguồn là 6428",
+        "Segment từ P1 đến P4 có port đích là 6428",
+        "Segment từ P4 đến P1 có port nguồn là 5775",
+        "Segment từ P4 đến P1 có port đích là 6428"
+      ],
+      "answer": 1,
+      "explanation": "P1 gắn với port <code>6428</code>, P4 gắn với port <code>5775</code>. Do đó segment gửi từ P1 đến P4 có port nguồn <code>6428</code> và port đích <code>5775</code> (không phải 6428!) (T3 tr.16)."
+    },
+    {
+      "id": "Q024",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C8",
+      "topic": "UDP Checksum",
+      "prompt": "Trường <strong>UDP Checksum</strong> dùng để:",
+      "options": [
+        "Lưu kích thước của gói dữ liệu",
+        "Kiểm tra (phát hiện) lỗi bit trong gói dữ liệu tại bên nhận",
+        "Lưu địa chỉ IP nguồn và IP đích",
+        "Kiểm tra thứ tự của các gói dữ liệu tại bên nhận"
+      ],
+      "answer": 1,
+      "explanation": "Checksum cộng bù 1 dùng để phát hiện lỗi bit bị đảo khi truyền; nó không sửa lỗi và không kiểm tra thứ tự gói (T3 tr.30–34)."
+    },
+    {
+      "id": "Q025",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C34",
+      "topic": "Cơ chế Best-effort",
+      "prompt": "Giao thức nào sau đây <strong>KHÔNG</strong> làm việc theo cơ chế 'nỗ lực tốt nhất' (best-effort)?",
+      "options": [
+        "IP",
+        "TCP",
+        "UDP",
+        "Tất cả đều sai"
+      ],
+      "answer": 1,
+      "explanation": "IP và UDP đều hoạt động kiểu best-effort (không bảo đảm độ tin cậy/thứ tự). TCP cung cấp dịch vụ truyền tin cậy có ACK, số thứ tự và truyền lại (T3 tr.6–8)."
+    },
+    {
+      "id": "Q026",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C9",
+      "topic": "RDT 3.0 Timeout",
+      "prompt": "Trong giao thức <strong>rdt 3.0</strong>, chuyện gì sẽ xảy ra khi bên gửi không nhận được ACK của bên nhận đúng hạn?",
+      "options": [
+        "Bên gửi gửi ACK trùng lặp cho bên nhận để báo hiệu lỗi",
+        "Bên gửi phát hiện hết thời gian chờ (timeout) và gửi lại gói tin đang chờ",
+        "Bên gửi gửi NAK cho bên nhận",
+        "Bên gửi bỏ qua gói đó và gửi tiếp gói sau"
+      ],
+      "answer": 1,
+      "explanation": "rdt 3.0 bổ sung bộ định thời (timer) để xử lý mất gói dữ liệu hoặc mất ACK: hết timeout mà chưa có ACK hợp lệ thì phát lại gói hiện tại (T3 tr.58–60)."
+    },
+    {
+      "id": "Q027",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C14",
+      "topic": "Selective Repeat",
+      "prompt": "Xem hình mô tả hoạt động của <strong>Selective Repeat (SR)</strong> bên dưới. Sau khi <code>pkt2</code> bị timeout, bên gửi sẽ hành động như thế nào?",
+      "image": "assets/img/ck05-sr-q14.png",
+      "options": [
+        "Chỉ gửi lại pkt2",
+        "Gửi lại pkt0, pkt1, pkt2, pkt3",
+        "Gửi lại pkt1, pkt2, pkt3, pkt4",
+        "Gửi lại pkt2, pkt3, pkt4, pkt5"
+      ],
+      "answer": 0,
+      "explanation": "Selective Repeat dùng ACK riêng và timer riêng cho từng gói; khi <code>pkt2</code> timeout, bên gửi <strong>chỉ gửi lại duy nhất pkt2</strong> (khác Go-Back-N phải gửi lại từ pkt2 đến pkt5) (T3 tr.71–72)."
+    },
+    {
+      "id": "Q028",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C1 / CK-DE1 C15",
+      "topic": "Bắt tay 3 bước TCP",
+      "prompt": "Phát biểu nào sau đây là <strong>ĐÚNG</strong> về gói tin đầu tiên trong bắt tay 3 bước (3-way handshake) của TCP?",
+      "options": [
+        "Gói đầu tiên được gửi từ phía Server với cờ FIN = 1",
+        "Client gửi gói khởi tạo có cờ SYN = 1 tới Server",
+        "Số Seq của gói SYN đầu tiên luôn bắt buộc bằng 0",
+        "Gói đầu tiên chỉ có cờ ACK = 1"
+      ],
+      "answer": 1,
+      "explanation": "Client chủ động gửi segment có cờ <code>SYN = 1</code> kèm số thứ tự ban đầu ngẫu nhiên ISN (không bắt buộc bằng 0) (T3 tr.90–91)."
+    },
+    {
+      "id": "Q029",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C10",
+      "topic": "TCP ACK Number",
+      "prompt": "Khi thực thể TCP gửi một gói SYNACK segment với trường <code>Acknowledgement Number = 100</code>, điều này có nghĩa là gì?",
+      "options": [
+        "Gói dữ liệu nó gửi đi bắt đầu bằng byte thứ 100",
+        "Byte dữ liệu đầu tiên trong dòng dữ liệu nó gửi đi có số thứ tự 100",
+        "Nó đã gửi thành công 100 segment",
+        "Nó hy vọng nhận được byte dữ liệu tiếp theo từ bên kia có số thứ tự là 100"
+      ],
+      "answer": 3,
+      "explanation": "Trong TCP, <code>ACK number = n</code> xác nhận đã nhận liên tục đến $n-1$ từ bên kia và đang mong chờ byte tiếp theo mang số thứ tự $n$ (T3 tr.76–77)."
+    },
+    {
+      "id": "Q030",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C27",
+      "topic": "Tính TCP ACK",
+      "prompt": "Bên gửi gửi một TCP segment có <code>Sequence Number = 92</code> và phần payload (data) dài <code>8 bytes</code> (đến nối tiếp không lỗ hổng). Bên nhận sẽ trả lời với <code>Acknowledgement Number</code> bằng bao nhiêu?",
+      "options": [
+        "8",
+        "100",
+        "92",
+        "93"
+      ],
+      "answer": 1,
+      "explanation": "Segment chứa 8 byte đánh số $92 \\dots 99$, nên byte tiếp theo bên nhận chờ là $92 + 8 = 100$ (T3 tr.77–78)."
+    },
+    {
+      "id": "Q031",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C23",
+      "topic": "Nhiều kết nối TCP",
+      "prompt": "Giả sử trên một nút mạng, hai tiến trình P1 và P2 đều dùng TCP để trao đổi dữ liệu với tiến trình P3 trên nút mạng khác. Phát biểu nào sau đây là <strong>ĐÚNG</strong>?",
+      "options": [
+        "P1 và P2 không thể đồng thời gửi dữ liệu cho P3",
+        "P1 và P2 bắt buộc phải dùng số hiệu cổng nguồn giống nhau",
+        "Khi P1 ngắt kết nối, P2 vẫn trao đổi dữ liệu bình thường với P3",
+        "P1 và P2 dùng chung một cửa sổ kiểm soát tắc nghẽn duy nhất"
+      ],
+      "answer": 2,
+      "explanation": "P1 và P2 có cổng nguồn khác nhau nên tạo 2 kết nối TCP độc lập (bộ 4 khác nhau) với 2 socket kết nối riêng trên phía P3; đóng P1 không ảnh hưởng P2 (T3 tr.18–20)."
+    },
+    {
+      "id": "Q032",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C11 / CK05 C16",
+      "topic": "Điều khiển luồng TCP",
+      "prompt": "TCP sử dụng trường nào trong header để thực hiện <strong>điều khiển luồng (flow control)</strong> nhằm không làm tràn bộ đệm bên nhận?",
+      "options": [
+        "Receive window (rwnd)",
+        "ACK number",
+        "Sequence number",
+        "Congestion window (cwnd)"
+      ],
+      "answer": 0,
+      "explanation": "Bên nhận quảng bá dung lượng trống bộ đệm qua trường <code>Receive window (rwnd)</code> trong TCP header. (Lưu ý <code>cwnd</code> là biến nội bộ ở bên gửi, không nằm trong TCP header.) (T3 tr.85–88)."
+    },
+    {
+      "id": "Q033",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C17",
+      "topic": "Tính số segment theo rwnd",
+      "prompt": "Một PC tải file dung lượng lớn từ server qua TCP. Biết giá trị <code>rwnd</code> của bên nhận là <code>1000 bytes</code> và mỗi segment mang payload <code>100 bytes</code> (bỏ qua tắc nghẽn). Server có thể gửi tối đa bao nhiêu segment chưa được ACK cùng lúc?",
+      "options": [
+        "1 segment",
+        "10 segments",
+        "100 segments",
+        "1000 segments"
+      ],
+      "answer": 1,
+      "explanation": "Số segment tối đa $= 1000 / 100 = 10\\text{ segments}$ (T3 tr.88)."
+    },
+    {
+      "id": "Q034",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C4",
+      "topic": "Khái niệm Tắc nghẽn",
+      "prompt": "Khi quá nhiều nguồn gửi quá nhiều dữ liệu với tốc độ quá nhanh vượt quá khả năng xử lý của mạng, hiện tượng này được gọi là:",
+      "options": [
+        "Truyền không tin cậy",
+        "Điều khiển luồng",
+        "Độ trễ truyền",
+        "Tắc nghẽn (Congestion)"
+      ],
+      "answer": 3,
+      "explanation": "Đây là định nghĩa trực tiếp của tắc nghẽn mạng — khác với điều khiển luồng (chỉ giữa 1 bên gửi và 1 bên nhận) (T3 tr.96)."
+    },
+    {
+      "id": "Q035",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C18",
+      "topic": "Kết hợp rwnd và cwnd",
+      "prompt": "Trong quá trình truyền dữ liệu TCP, bên gửi sử dụng cả hai giá trị <code>rwnd</code> (Receive Window) và <code>cwnd</code> (Congestion Window). Nếu hai giá trị này khác nhau, bên gửi giới hạn dữ liệu đang gửi theo giá trị nào?",
+      "options": [
+        "Ưu tiên lấy giá trị cwnd",
+        "Ưu tiên lấy giá trị rwnd",
+        "Cộng hai giá trị lại",
+        "Lấy giá trị nhỏ hơn: $\\min(\\text{rwnd}, \\text{cwnd})$"
+      ],
+      "answer": 3,
+      "explanation": "Bên gửi phải vừa không làm tràn bộ đệm bên nhận (<code>rwnd</code>) vừa không gây tắc nghẽn mạng (<code>cwnd</code>) nên lấy $\\min(\\text{rwnd}, \\text{cwnd})$."
+    },
+    {
+      "id": "Q036",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C19",
+      "topic": "Cơ chế TCP Congestion Control",
+      "prompt": "Quá trình điều khiển tắc nghẽn trong TCP <strong>KHÔNG</strong> thực hiện thao tác nào dưới đây?",
+      "options": [
+        "Giảm kích thước cửa sổ kiểm soát tắc nghẽn khi có timeout",
+        "Giảm giá trị ngưỡng Slow Start (ssthresh) khi có timeout",
+        "Khởi tạo cửa sổ kiểm soát tắc nghẽn là 1 MSS",
+        "Giữ nguyên kích thước cửa sổ kiểm soát tắc nghẽn khi vượt qua ngưỡng Slow Start"
+      ],
+      "answer": 3,
+      "explanation": "Khi vượt qua ngưỡng <code>ssthresh</code>, TCP chuyển sang <strong>Congestion Avoidance</strong> và vẫn tiếp tục tăng tuyến tính <code>cwnd</code> thêm 1 MSS mỗi RTT, không giữ nguyên (T3 tr.98–100)."
+    },
+    {
+      "id": "Q037",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C37",
+      "topic": "FSM TCP Congestion Control",
+      "prompt": "Phát biểu nào sau đây là <strong>SAI</strong> về sơ đồ chuyển trạng thái điều khiển tắc nghẽn của TCP Reno?",
+      "options": [
+        "Trạng thái bắt đầu là Slow Start, với cwnd = 1 MSS và tăng gấp đôi sau mỗi RTT",
+        "Từ trạng thái Fast Recovery sẽ chuyển sang Slow Start khi xảy ra timeout",
+        "Từ trạng thái Congestion Avoidance sẽ chuyển sang Fast Recovery khi có new ACK",
+        "Từ trạng thái Slow Start sẽ chuyển sang Congestion Avoidance khi cwnd đạt/vượt ssthresh"
+      ],
+      "answer": 2,
+      "explanation": "Từ Congestion Avoidance khi nhận <code>new ACK</code> thì vẫn <strong>giữ ở Congestion Avoidance</strong> (tăng tuyến tính); chỉ chuyển sang Fast Recovery khi nhận <strong>3 duplicate ACKs</strong> (T3 tr.101–102)."
+    },
+    {
+      "id": "Q038",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C28",
+      "topic": "Đồ thị TCP Reno — 3 dup ACKs",
+      "prompt": "Quan sát biểu đồ hoạt động điều khiển tắc nghẽn của TCP Reno dưới đây (trục hoành là RTT bắt đầu từ 1). Thời điểm nào bên gửi nhận ra có sự tắc nghẽn do nhận được <strong>3 ACKs trùng</strong>?",
+      "image": "assets/img/ckde1-reno-q28.png",
+      "options": [
+        "t = 26 RTT",
+        "t = 4 RTT",
+        "t = 22 RTT",
+        "t = 28 RTT"
+      ],
+      "answer": 0,
+      "explanation": "Tại <code>t = 22</code> và <code>t = 28</code> đồ thị rơi thẳng về <code>1</code> là Timeout; tại <code>t = 4</code> chuyển từ Slow Start sang Congestion Avoidance; chỉ có tại đỉnh <code>t = 26</code> (<code>cwnd = 8</code>) đồ thị giảm xuống <code>7 = 8/2 + 3</code> $\\implies$ <strong>3 duplicate ACKs</strong>."
+    },
+    {
+      "id": "Q039",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C29",
+      "topic": "Đồ thị TCP Reno — ssthresh",
+      "prompt": "Vẫn biểu đồ TCP Reno ở câu trên, giá trị <strong><code>ssthresh</code> tại thời điểm <code>t = 24</code></strong> là bao nhiêu?",
+      "image": "assets/img/ckde1-reno-q28.png",
+      "options": [
+        "8",
+        "13",
+        "4",
+        "Đáp án khác"
+      ],
+      "answer": 1,
+      "explanation": "Sự kiện mất gói gần nhất trước <code>t = 24</code> là Timeout tại <code>t = 22</code> khi đỉnh <code>cwnd = 26</code> $\\implies \\text{ssthresh} = 26 / 2 = 13$."
+    },
+    {
+      "id": "Q040",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C30",
+      "topic": "Đồ thị TCP Reno — Slow Start",
+      "prompt": "Vẫn biểu đồ TCP Reno ở câu trên, hãy xác định các giai đoạn <strong>Slow Start</strong>:",
+      "image": "assets/img/ckde1-reno-q28.png",
+      "options": [
+        "Chỉ 1–4",
+        "Chỉ 23–26",
+        "Chỉ 29–31",
+        "Cả 3 khoảng: 1–4, 23–26 và 29–31"
+      ],
+      "answer": 3,
+      "explanation": "Cả ba khoảng <code>1–4</code> (<code>1→2→4→8</code>), <code>23–26</code> (<code>1→2→4→8</code>) và <code>29–31</code> (<code>1→2→4</code>) đều tăng gấp đôi mỗi RTT nên đều là Slow Start."
+    },
+    {
+      "id": "Q041",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C26–27",
+      "topic": "Đồ thị TCP Reno — Đề 2",
+      "prompt": "Quan sát biểu đồ TCP Reno bên dưới. Thời điểm phát hiện tắc nghẽn do <strong>3 ACKs trùng</strong> và giá trị <strong><code>ssthresh</code> tại <code>t = 20</code></strong> lần lượt là:",
+      "image": "assets/img/ckde2-reno-q26.png",
+      "options": [
+        "t = 34 RTT và ssthresh = 14",
+        "t = 13 RTT và ssthresh = 5",
+        "t = 4 RTT và ssthresh = 4",
+        "t = 39 RTT và ssthresh = 8"
+      ],
+      "answer": 1,
+      "explanation": "Tại đỉnh <code>t = 13</code> (<code>cwnd = 10</code>), đồ thị giảm xuống <code>8 = 10/2 + 3</code> (không rơi về 1) $\\implies$ <strong>3 dup ACKs tại t = 13 RTT</strong> và cập nhật $\\text{ssthresh} = 10/2 = 5$, giữ nguyên đến tận <code>t = 20</code> (và tới trước Timeout ở <code>t = 34</code>)."
+    },
+    {
+      "id": "Q042",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C28",
+      "topic": "Đồ thị TCP Reno — Đếm segment",
+      "prompt": "Vẫn biểu đồ TCP Reno bên dưới, giả sử mỗi RTT gửi đúng <code>cwnd</code> segment tính từ segment 1 ở <code>t = 1</code>. <strong>Segment thứ 25</strong> được gửi tại RTT thứ mấy?",
+      "image": "assets/img/ckde2-reno-q26.png",
+      "options": [
+        "RTT 8",
+        "RTT 31",
+        "RTT 25",
+        "RTT 10"
+      ],
+      "answer": 0,
+      "explanation": "Cộng dồn số segment từng RTT: <code>t=1..4</code>: $1+2+4+8 = 15$; <code>t=5..7</code>: $+1+2+4 = 22$; <code>t=8</code> gửi 5 segment (từ 23 đến 27) $\\implies$ segment thứ 25 gửi tại <strong>RTT 8</strong>."
+    },
+    {
+      "id": "Q043",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C38–40",
+      "topic": "Đồ thị TCP Reno — CK Tham khảo",
+      "prompt": "Quan sát biểu đồ TCP Reno dưới đây (CK Tham khảo). Giai đoạn <strong>Round 17–22</strong> thuộc pha nào và nguyên nhân giảm <code>cwnd</code> ngay sau <strong>Round 16</strong> là gì?",
+      "image": "assets/img/ck05-reno-q38.png",
+      "options": [
+        "Slow Start; do Timeout",
+        "Congestion Avoidance; do 3 ACK trùng",
+        "Fast Recovery; do Timeout",
+        "Congestion Avoidance; do 2 ACK trùng"
+      ],
+      "answer": 1,
+      "explanation": "Sau Round 16 (<code>cwnd = 42</code>), cửa sổ giảm xuống <code>24 = 42/2 + 3</code> (không rơi về 1) $\\implies$ do <strong>3 ACK trùng</strong>. Từ Round 17–22 đồ thị tăng tuyến tính $+1$ mỗi round (<code>24→29</code>) $\\implies$ <strong>Congestion Avoidance</strong>."
+    },
+    {
+      "id": "Q044",
+      "chapterId": "ch3",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3-TCP-2023 tr.10–11)",
+      "topic": "EstimatedRTT & TimeoutInterval",
+      "prompt": "Cho $\\text{EstimatedRTT}_{\\text{cũ}} = 80\\text{ ms}$, $\\text{SampleRTT}_{\\text{mới}} = 100\\text{ ms}$ và $\\alpha = 0{,}2$. Giá trị $\\text{EstimatedRTT}_{\\text{mới}}$ bằng bao nhiêu?",
+      "options": [
+        "90 ms",
+        "84 ms",
+        "96 ms",
+        "82 ms"
+      ],
+      "answer": 1,
+      "explanation": "$E_{\\text{mới}} = (1 - 0{,}2) \\times 80 + 0{,}2 \\times 100 = 64 + 20 = 84\\text{ ms}$ (T3-TCP-2023 tr.10)."
+    },
+    {
+      "id": "Q045",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C2",
+      "topic": "Subnet Mask lớp A",
+      "prompt": "Một mạng con lớp A mượn <strong>5 bit</strong> để chia subnet thì Subnet Mask tương ứng là:",
+      "options": [
+        "255.248.0.0",
+        "255.255.255.1",
+        "255.255.255.248",
+        "255.255.255.128"
+      ],
+      "answer": 0,
+      "explanation": "Lớp A mặc định <code>/8</code>; mượn thêm 5 bit thành <code>/13</code> $\\implies$ octet 2 là <code>11111000</code> $= 248 \\implies$ <strong>255.248.0.0</strong>."
+    },
+    {
+      "id": "Q046",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C4",
+      "topic": "Tìm Network ID",
+      "prompt": "Cho địa chỉ IP <code>172.16.8.159</code> và Subnet Mask <code>255.255.255.192</code>. Địa chỉ mạng (Network ID) của IP trên là:",
+      "options": [
+        "172.16.8.128",
+        "172.16.8.192",
+        "172.16.8.0",
+        "172.16.0.0"
+      ],
+      "answer": 0,
+      "explanation": "Mask <code>.192</code> ở octet 4 $\\implies \\Delta = 256 - 192 = 64$. Bội của 64 gần 159 nhất nhỏ hơn nó là $2 \\times 64 = 128 \\implies$ <strong>172.16.8.128</strong>."
+    },
+    {
+      "id": "Q047",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C8 / CK-DE1 C22",
+      "topic": "Chia lớp C /26",
+      "prompt": "Khi chia một mạng lớp C với Subnet Mask là <code>255.255.255.192</code>, số mạng con và số host tối đa của mỗi mạng con là:",
+      "options": [
+        "2 mạng con, 126 host",
+        "4 mạng con, 64 host",
+        "4 mạng con, 62 host",
+        "2 mạng con, 128 host"
+      ],
+      "answer": 2,
+      "explanation": "Lớp C (<code>/24</code>) sang <code>/26</code> mượn $s = 2$ bit $\\implies 2^2 = 4$ mạng con; còn $h = 6$ bit host $\\implies 2^6 - 2 = 62$ host hợp lệ mỗi mạng con."
+    },
+    {
+      "id": "Q048",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C9",
+      "topic": "Bảng chuyển đổi NAT",
+      "prompt": "Cho bảng chuyển đổi NAT của router như hình dưới. Khi nhận được gói tin trả về số <strong>[1]</strong> (<code>D: 138.76.29.7, 5002</code>) thì gói tin này sẽ được chuyển đến máy nào trong mạng LAN?",
+      "image": "assets/img/ck22-nat-q9.png",
+      "options": [
+        "10.0.0.2",
+        "10.0.1.3",
+        "10.0.0.3",
+        "10.0.0.1"
+      ],
+      "answer": 3,
+      "explanation": "Tra cột WAN trong bảng NAT của hình này: <code>138.76.29.7, 5002</code> ánh xạ sang <code>10.0.0.1, 3456</code> $\\implies$ gửi đến máy <strong>10.0.0.1</strong>. <em>(Chú ý: khác dòng bảng ở CK-DE1 C18!)</em>"
+    },
+    {
+      "id": "Q049",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C18",
+      "topic": "Bảng chuyển đổi NAT (biến thể)",
+      "prompt": "Cho bảng chuyển đổi NAT của router như hình dưới. Khi nhận được gói tin trả về số <strong>[1]</strong> (<code>D: 138.76.29.7, 5002</code>) thì gói tin số 1 sẽ đến máy nào trong hệ thống?",
+      "image": "assets/img/ckde1-nat-q18.png",
+      "options": [
+        "10.0.0.1",
+        "10.0.0.3",
+        "10.0.0.2",
+        "10.0.1.3"
+      ],
+      "answer": 1,
+      "explanation": "Tra trực tiếp bảng NAT trên hình: dòng <code>138.76.29.7, 5002</code> ánh xạ sang <code>10.0.0.3, 3456</code> $\\implies$ đến máy <strong>10.0.0.3</strong>."
+    },
+    {
+      "id": "Q050",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C12",
+      "topic": "NAT chiều đi (LAN → WAN)",
+      "prompt": "Cho sơ đồ và bảng NAT như hình. Host <code>10.0.1.15</code> gửi IP datagram đến <code>128.129.161.188</code>. Sau khi đi ra khỏi router sang phía WAN (vị trí số <strong>2</strong>), cặp IP nguồn (S) và IP đích (D) là:",
+      "image": "assets/img/ckde2-nat-q12.png",
+      "options": [
+        "S = 10.0.1.26, D = 128.129.161.188",
+        "S = 128.129.161.188, D = 10.0.1.26",
+        "S = 135.122.199.209, D = 128.129.161.188",
+        "S = 10.0.1.15, D = 128.129.161.188"
+      ],
+      "answer": 2,
+      "explanation": "Chiều đi LAN → WAN: Router NAT đổi IP nguồn LAN (<code>10.0.1.15</code>) sang IP WAN (<code>135.122.199.209</code>) và giữ nguyên IP đích (<code>128.129.161.188</code>) (T4 tr.72–73)."
+    },
+    {
+      "id": "Q051",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C10–11",
+      "topic": "Kiểm tra & gộp Subnet",
+      "prompt": "Các máy tính X (<code>192.168.1.6</code>), Y (<code>192.168.1.10</code>), Z (<code>192.168.1.14</code>) đều dùng Subnet Mask <code>255.255.255.248</code>. Nếu thêm máy U (<code>192.168.1.15</code>), cần chọn Subnet Mask nào phù hợp nhất (mạng con nhỏ nhất / tiết kiệm IP nhất) để <strong>cả 4 máy X, Y, Z, U đều là host hợp lệ và liên thông trong cùng 1 subnet</strong>?",
+      "options": [
+        "255.255.255.248",
+        "255.255.255.240",
+        "255.255.255.224",
+        "255.255.255.252"
+      ],
+      "answer": 2,
+      "explanation": "Nếu chọn <code>.240</code> (<code>/28</code>, dải <code>0..15</code>) thì <code>192.168.1.15</code> bị trùng làm <em>địa chỉ Broadcast</em> (không dùng cho host được!). Do đó phải nới lên <code>/27</code> = <strong>255.255.255.224</strong> (dải <code>0..31</code>, host <code>1..30</code> chứa đủ cả 4 máy 6, 10, 14, 15)."
+    },
+    {
+      "id": "Q052",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C12",
+      "topic": "Longest Prefix Matching",
+      "prompt": "Cho bảng forwarding 4 dòng sau đây. Gói tin có địa chỉ đích <code>11001000 00010111 00011000 11100000</code> sẽ được forward đến interface nào?",
+      "table": {
+        "headers": [
+          "Dãy địa chỉ đích (Prefix)",
+          "Link interface"
+        ],
+        "rows": [
+          [
+            "11001000 00010111 00010",
+            "0"
+          ],
+          [
+            "11001000 00010111 00011000",
+            "1"
+          ],
+          [
+            "11001000 00010111 00011",
+            "2"
+          ],
+          [
+            "Còn lại",
+            "3"
+          ]
+        ]
+      },
+      "options": [
+        "Interface 0",
+        "Interface 1",
+        "Interface 2",
+        "Interface 3"
+      ],
+      "answer": 1,
+      "explanation": "IP đích khớp cả dòng 1 (24 bit) và dòng 2 (21 bit). Theo quy tắc Longest Prefix Matching, chọn dòng dài hơn (24 bit) $\\implies$ <strong>Interface 1</strong> (T4 tr.27–30)."
+    },
+    {
+      "id": "Q053",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C5",
+      "topic": "Longest Prefix Matching (biến thể)",
+      "prompt": "Với cùng bảng forwarding 4 dòng bên dưới, nếu địa chỉ đích của gói tin là <code>11001000 00010111 00010000 11100000</code> thì gói tin được forward ra interface nào?",
+      "table": {
+        "headers": [
+          "Dãy địa chỉ đích (Prefix)",
+          "Link interface"
+        ],
+        "rows": [
+          [
+            "11001000 00010111 00010",
+            "0"
+          ],
+          [
+            "11001000 00010111 00011000",
+            "1"
+          ],
+          [
+            "11001000 00010111 00011",
+            "2"
+          ],
+          [
+            "Còn lại",
+            "3"
+          ]
+        ]
+      },
+      "options": [
+        "Interface 0",
+        "Interface 1",
+        "Interface 2",
+        "Interface 3"
+      ],
+      "answer": 0,
+      "explanation": "Bit thứ 21 của đích là <code>0</code> (<code>...00010</code>), khớp chính xác 21 bit đầu của dòng 0 (không khớp dòng 1 và 2 vì bit 21 của chúng là <code>1</code>) $\\implies$ <strong>Interface 0</strong>."
+    },
+    {
+      "id": "Q054",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C13–14",
+      "topic": "Dijkstra Link-State",
+      "prompt": "Cho đồ thị mạng như hình dưới. Theo giải thuật tìm đường đi ngắn nhất <strong>Dijkstra</strong> từ router <code>u</code> đến <code>z</code>, mục bảng forwarding <code>[đích | link]</code> tại <code>u</code> và chi phí đường đi ngắn nhất lần lượt là:",
+      "image": "assets/img/ck22-dijkstra-q13.png",
+      "options": [
+        "[z | (u,w)] và chi phí 17",
+        "[z | (u,v)] và chi phí 14",
+        "[z | (u,t)] và chi phí 12",
+        "[z | (u,v)] và chi phí 17"
+      ],
+      "answer": 1,
+      "explanation": "Đường ngắn nhất từ <code>u</code> đến <code>z</code> là $u \\to v\\,(3) \\to x\\,(3+3=6) \\to z\\,(6+8=14)$. Bước nhảy đầu tiên rời <code>u</code> là <code>(u, v)</code>, tổng chi phí = <strong>14</strong>."
+    },
+    {
+      "id": "Q055",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C16",
+      "topic": "Chọn Subnet cho 10 Server",
+      "prompt": "Một công ty cần đặt <strong>10 Server</strong> vào Server Farm. Subnet nào dưới đây là địa chỉ mạng hợp lệ và đủ kích thước sử dụng cho Server Farm?",
+      "options": [
+        "172.16.10.64/28",
+        "172.16.10.248/28",
+        "172.16.10.192/29",
+        "172.16.10.192/30"
+      ],
+      "answer": 0,
+      "explanation": "Cần $\\ge 10$ host $\\implies 2^4 - 2 = 14 \\ge 10 \\implies$ cần <code>/28</code> (bước nhảy $\\Delta = 16$). Loại C (<code>/29</code> chỉ có 6 host), D (<code>/30</code> chỉ có 2 host), và B vì $248$ không chia hết cho $16$ (không phải Network ID). <code>172.16.10.64/28</code> hợp lệ ($64 = 4 \\times 16$)."
+    },
+    {
+      "id": "Q056",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C17–18",
+      "topic": "So sánh OSPF và RIP",
+      "prompt": "Cho đồ thị hệ thống mạng như hình. Tuyến đường ngắn nhất từ <strong>A đến E</strong> khi các router chạy <strong>OSPF</strong> (theo trọng số cạnh) và khi chạy <strong>RIP</strong> (theo số hop) lần lượt là:",
+      "image": "assets/img/ck22-ospf-rip-q17.png",
+      "options": [
+        "OSPF: (A, C, D, E); RIP: (A, C, E)",
+        "OSPF: (A, B, D, E); RIP: (A, C, D, E)",
+        "OSPF: (A, C, E); RIP: (A, C, D, E)",
+        "Cả OSPF và RIP đều chọn (A, B, C, D, E)"
+      ],
+      "answer": 0,
+      "explanation": "<strong>OSPF</strong> tính tổng trọng số cạnh: <code>A–C–D–E</code> có chi phí $3+1+2 = 6$ (nhỏ nhất, vì <code>A–B–D–E=8</code>, <code>A–C–E=8</code>, <code>A–B–C–D–E=7</code>). <strong>RIP</strong> đếm số hop: <code>A–C–E</code> chỉ cần <strong>2 hop</strong> (ít nhất)."
+    },
+    {
+      "id": "Q057",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C24 / CK-DE1 C9",
+      "topic": "Tầng của giao thức DHCP",
+      "prompt": "Phát biểu nào sau đây là <strong>SAI</strong> về giao thức DHCP?",
+      "options": [
+        "Thông điệp DHCP Discover được gửi theo dạng Broadcast",
+        "DHCP là giao thức thuộc tầng Network",
+        "Thông điệp DHCP Request được gửi từ Client",
+        "DHCP cho phép cấp phát động địa chỉ IP"
+      ],
+      "answer": 1,
+      "explanation": "Dù dạy trong Chương 4, <strong>DHCP thuộc tầng Application</strong> (chạy trên UDP port 67/68), không phải tầng Network (T4 tr.61, 63)."
+    },
+    {
+      "id": "Q058",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C12 / CK-DE2 C15",
+      "topic": "Thông tin DHCP cung cấp",
+      "prompt": "Ngoài địa chỉ IP, DHCP server có thể cung cấp Subnet Mask, Default Gateway và địa chỉ DNS Server cho client. Thông tin nào sau đây DHCP <strong>KHÔNG</strong> cung cấp?",
+      "options": [
+        "Default Gateway",
+        "Tên và địa chỉ IP của DNS Server",
+        "Địa chỉ vật lý (Physical / MAC Address)",
+        "Subnet Mask"
+      ],
+      "answer": 2,
+      "explanation": "Địa chỉ MAC được nhà sản xuất ghi cứng trên card mạng (NIC), không phải do DHCP cấp phát (T4 tr.62)."
+    },
+    {
+      "id": "Q059",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C29–30",
+      "topic": "Phân mảnh IP ngược",
+      "prompt": "Một IP Datagram A (header 20 bytes) đi qua Router X bị phân mảnh. Mảnh thứ <strong>3</strong> có <code>length = 1260</code>, <code>fragment flag = 0</code>, <code>offset = 370</code>. <strong>MTU</strong> của kết nối và tổng kích thước phần <strong>payload</strong> của IP Datagram A lần lượt là:",
+      "options": [
+        "MTU = 1260 bytes; Payload = 4000 bytes",
+        "MTU = 1500 bytes; Payload = 4200 bytes",
+        "MTU = 1280 bytes; Payload = 3700 bytes",
+        "MTU = 1500 bytes; Payload = 3330 bytes"
+      ],
+      "answer": 1,
+      "explanation": "Mảnh 3 là mảnh cuối (<code>flag = 0</code>) nên trước nó có 2 mảnh đầy. Tổng payload trước mảnh 3 $= 370 \\times 8 = 2960\\text{ B} \\implies$ mỗi mảnh trước có payload $2960 / 2 = 1480\\text{ B} \\implies \\text{MTU} = 1480 + 20 = 1500\\text{ B}$. Tổng payload gốc $= 2960 + (1260 - 20) = 4200\\text{ B}$."
+    },
+    {
+      "id": "Q060",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C31",
+      "topic": "Điều kiện phân mảnh IP",
+      "prompt": "Quá trình phân mảnh gói tin IP (IP Fragmentation) diễn ra khi nào?",
+      "options": [
+        "Kích thước Header gói IP lớn hơn MTU đường truyền",
+        "Kích thước Header gói IP lớn hơn băng thông đường truyền",
+        "Kích thước gói tin IP lớn hơn băng thông đường truyền",
+        "Kích thước gói tin IP lớn hơn MTU của đường truyền"
+      ],
+      "answer": 3,
+      "explanation": "Phân mảnh xảy ra khi tổng kích thước IP datagram vượt quá MTU (Maximum Transmission Unit) của liên kết tầng 2 kế tiếp (T4 tr.50)."
+    },
+    {
+      "id": "Q061",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C36",
+      "topic": "Tính kích thước mảnh từ Offset",
+      "prompt": "Một gói tin IP có kích thước phần dữ liệu (payload) là <strong>1200 byte</strong> bị phân thành 3 mảnh có giá trị <code>Fragment Offset</code> lần lượt là <code>0, 69, 138</code>. Phần dữ liệu trong các mảnh này lần lượt là bao nhiêu byte?",
+      "options": [
+        "552, 552, 96",
+        "50, 50, 50",
+        "400, 400, 400",
+        "0, 69, 138"
+      ],
+      "answer": 0,
+      "explanation": "Payload mảnh 1 $= (69 - 0)\\times 8 = 552\\text{ B}$; mảnh 2 $= (138 - 69)\\times 8 = 552\\text{ B}$; mảnh 3 $= 1200 - 552 - 552 = 96\\text{ B}$."
+    },
+    {
+      "id": "Q062",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C27",
+      "topic": "Phân mảnh xuôi — Bẫy chia hết cho 8",
+      "prompt": "Router R có <code>MTU = 2000 bytes</code>. Một IP Datagram kích thước <code>6000 bytes</code> (header 20 bytes) được R phân mảnh. Phát biểu nào sau đây là <strong>ĐÚNG</strong>?",
+      "options": [
+        "Gói tin phân mảnh thứ 3 có cờ Fragment flag (MF) bằng 1",
+        "Gói tin phân mảnh thứ 3 có cờ Fragment flag (MF) bằng 0",
+        "IP Datagram lớn chỉ được phân mảnh thành đúng 3 gói tin",
+        "Tất cả các mảnh nhỏ đều có cờ Fragment flag bằng 1"
+      ],
+      "answer": 0,
+      "explanation": "Payload gốc $= 5980\\text{ B}$. Với $\\text{MTU}=2000$, $2000 - 20 = 1980$ <em>không chia hết cho 8</em> $\\implies P_{\\max} = \\lfloor 1980/8 \\rfloor \\times 8 = 1976\\text{ B}$. Ba mảnh đầu chỉ chứa $3 \\times 1976 = 5928 < 5980 \\implies$ cần tới <strong>4 mảnh</strong> (mảnh 4 mang 52 B), nên mảnh thứ 3 vẫn có <code>MF = 1</code>!"
+    },
+    {
+      "id": "Q063",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C1 / CK22 C32",
+      "topic": "Kiểm tra cùng Subnet /29",
+      "prompt": "Host nào dưới đây <strong>cùng Subnet</strong> với nút mạng có địa chỉ IP <code>217.65.82.153</code> và Subnet Mask <code>255.255.255.248</code>?",
+      "options": [
+        "217.65.82.152",
+        "217.65.82.160",
+        "217.65.82.156",
+        "217.65.82.151"
+      ],
+      "answer": 2,
+      "explanation": "Mask <code>.248</code> (<code>/29</code>) có $\\Delta = 8 \\implies$ subnet là <code>217.65.82.152/29</code>, dải host hợp lệ <code>.153 – .158</code>. <code>.152</code> là Network ID (không phải host), <code>.151</code> và <code>.160</code> khác subnet $\\implies$ chọn <strong>217.65.82.156</strong>."
+    },
+    {
+      "id": "Q064",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C2",
+      "topic": "Broadcast của /21",
+      "prompt": "Địa chỉ <strong>broadcast</strong> của mạng con chứa địa chỉ IP <code>223.112.15.143/21</code> là:",
+      "options": [
+        "223.112.15.254/21",
+        "223.112.8.0/21",
+        "223.112.8.255/21",
+        "223.112.15.255/21"
+      ],
+      "answer": 3,
+      "explanation": "<code>/21</code> biến thiên ở octet 3 với mask <code>248</code>, $\\Delta = 8$. Vì $8 \\le 15 < 16 \\implies$ Network ID <code>223.112.8.0/21</code>, Broadcast <code>223.112.(8+8-1).255</code> = <strong>223.112.15.255/21</strong>."
+    },
+    {
+      "id": "Q065",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C7",
+      "topic": "Tổng hợp kích thước IPv4/IPv6/MAC",
+      "prompt": "Thông tin nào sau đây <strong>KHÔNG ĐÚNG</strong>?",
+      "options": [
+        "Địa chỉ IPv6 được biểu diễn trong 16 bytes (128 bits)",
+        "Một subnet sử dụng Subnet Mask 255.255.224.0 có thể cấp phát đúng $2^{13}$ địa chỉ IP hợp lệ cho host",
+        "Vùng không gian địa chỉ MAC chứa tối đa $2^{48}$ địa chỉ",
+        "Địa chỉ IPv4 có độ dài 32 bit"
+      ],
+      "answer": 1,
+      "explanation": "Mask <code>255.255.224.0</code> (<code>/19</code>) có $h = 13$ bit host nên chỉ cấp phát được $2^{13} - 2$ địa chỉ hợp lệ cho host (phải trừ Network ID và Broadcast)."
+    },
+    {
+      "id": "Q066",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C11",
+      "topic": "Chia /24 thành 8 mạng con",
+      "prompt": "Cho mạng <code>192.168.100.0/24</code>. Chia mạng này thành <strong>8 mạng con bằng nhau</strong>. Phát biểu nào sau đây là <strong>SAI</strong>?",
+      "options": [
+        "Địa chỉ 192.168.100.64 là một địa chỉ mạng",
+        "Địa chỉ 192.168.100.31 là một địa chỉ broadcast",
+        "Subnet mask của mạng con là 255.255.255.224",
+        "Mỗi mạng con cấp phát được 32 host"
+      ],
+      "answer": 3,
+      "explanation": "Chia 8 mạng con mượn 3 bit thành <code>/27</code> (<code>.224</code>, $\\Delta = 32$). Mỗi mạng con có $32$ địa chỉ nhưng chỉ cấp được $32 - 2 = 30$ host hợp lệ (không phải 32)."
+    },
+    {
+      "id": "Q067",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C17",
+      "topic": "Bẫy địa chỉ .0 hợp lệ",
+      "prompt": "Địa chỉ IP nào sau đây là <strong>địa chỉ IP hợp lệ dành cho host</strong> thuộc mạng con <code>143.169.64.0</code> với Subnet Mask <code>255.255.224.0</code>?",
+      "options": [
+        "143.169.95.0/19",
+        "143.169.95.255/19",
+        "143.169.96.1/19",
+        "143.169.63.111/19"
+      ],
+      "answer": 0,
+      "explanation": "<code>/19</code> có $\\Delta = 32$ ở octet 3 $\\implies$ dải mạng từ <code>143.169.64.0</code> đến Broadcast <code>143.169.95.255</code>. Do đó <strong>143.169.95.0/19</strong> nằm trong khoảng host hợp lệ (<code>.64.1</code> – <code>.95.254</code>)!"
+    },
+    {
+      "id": "Q068",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C19",
+      "topic": "Lệnh mạng Windows",
+      "prompt": "Ghép công dụng tương ứng với 4 câu lệnh Windows sau: <code>1. ipconfig | 2. ping | 3. tracert | 4. arp</code> với: <em>(a) Kiểm tra kết nối giữa hai host; (b) Xem cấu hình địa chỉ IP của host; (c) Liệt kê danh sách các router từ nguồn tới đích; (d) Hiển thị bảng ánh xạ IP và MAC</em>.",
+      "options": [
+        "1.b, 2.a, 3.c, 4.d",
+        "1.a, 2.b, 3.c, 4.d",
+        "1.b, 2.c, 3.a, 4.d",
+        "1.a, 2.d, 3.c, 4.b"
+      ],
+      "answer": 0,
+      "explanation": "<code>ipconfig</code> (cấu hình IP), <code>ping</code> (kiểm tra kết nối ICMP), <code>tracert</code> (liệt kê các hop router), <code>arp</code> (bảng ánh xạ IP–MAC)."
+    },
+    {
+      "id": "Q069",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C25",
+      "topic": "Đọc bảng route print",
+      "prompt": "Cho kết xuất lệnh <code>route print</code> trên máy X như bảng sau. Địa chỉ IP của chính máy X là gì?",
+      "table": {
+        "headers": [
+          "Network Destination",
+          "Netmask",
+          "Gateway",
+          "Interface",
+          "Metric"
+        ],
+        "rows": [
+          [
+            "0.0.0.0",
+            "0.0.0.0",
+            "172.16.9.1",
+            "172.16.9.12",
+            "20"
+          ],
+          [
+            "127.0.0.0",
+            "255.0.0.0",
+            "127.0.0.1",
+            "127.0.0.1",
+            "1"
+          ],
+          [
+            "172.16.9.0",
+            "255.255.255.0",
+            "172.16.9.12",
+            "172.16.9.12",
+            "20"
+          ],
+          [
+            "172.16.9.12",
+            "255.255.255.255",
+            "127.0.0.1",
+            "127.0.0.1",
+            "20"
+          ]
+        ]
+      },
+      "options": [
+        "172.16.9.12",
+        "0.0.0.0",
+        "172.16.9.1",
+        "127.0.0.1"
+      ],
+      "answer": 0,
+      "explanation": "Cột <code>Interface</code> ở tuyến mặc định (<code>0.0.0.0</code>) và dòng host route <code>172.16.9.12/32 → 127.0.0.1</code> chỉ ra IP của máy X là <strong>172.16.9.12</strong> (còn <code>172.16.9.1</code> là Default Gateway)."
+    },
+    {
+      "id": "Q070",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C26",
+      "topic": "Chuyển tiếp gói vào mạng /21",
+      "prompt": "Một mạng A có địa chỉ <code>205.16.32.0</code> và Subnet Mask <code>255.255.248.0</code>. Gói tin có địa chỉ đích nào dưới đây sẽ được chuyển tiếp đến mạng A?",
+      "options": [
+        "205.16.42.56",
+        "205.16.37.44",
+        "205.17.33.76",
+        "205.16.45.60"
+      ],
+      "answer": 1,
+      "explanation": "Mask <code>.248</code> ở octet 3 $\\implies \\Delta = 8 \\implies$ mạng A chứa dải <code>205.16.32.0 – 205.16.39.255</code>. Chỉ <strong>205.16.37.44</strong> nằm trong dải này."
+    },
+    {
+      "id": "Q071",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C32–34",
+      "topic": "Dijkstra — Khởi tạo & Forwarding",
+      "prompt": "Cho đồ thị mạng như hình dưới. Chạy thuật toán Dijkstra từ đỉnh <code>u</code>: sau Bước 0 (khởi tạo), bộ giá trị <code>D(v), D(w), D(x), D(y), D(z)</code> và bảng forwarding tại <code>u</code> cho 5 đích <code>v, w, x, y, z</code> lần lượt là:",
+      "image": "assets/img/ckde1-dijkstra-q32.png",
+      "options": [
+        "8, 9, 1, ∞, ∞ và (u,x), (u,w), (u,x), (u,x), (u,x)",
+        "8, 9, 1, ∞, ∞ và (u,v), (u,w), (u,v), (u,v), (u,w)",
+        "∞, 8, 1, 9, ∞ và (u,v), (u,w), (u,x), (u,y), (u,z)",
+        "8, 1, ∞, ∞, 9 và (u,x), (u,x), (u,x), (u,x), (u,x)"
+      ],
+      "answer": 0,
+      "explanation": "Bước 0: kề trực tiếp <code>u</code> có <code>v(8), w(9), x(1)</code>; <code>y, z = ∞</code>. Chạy hết Dijkstra: <code>x=1 (u→x)</code>, <code>v=6 (u→x→v)</code>, <code>w=9 (u→w)</code>, <code>y=9 (u→x→y)</code>, <code>z=16 (u→x→y→z)</code> $\\implies$ chỉ duy nhất <code>w</code> đi link <code>(u,w)</code>, 4 đích còn lại đi qua <code>(u,x)</code>!"
+    },
+    {
+      "id": "Q072",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C40",
+      "topic": "Private IP vs Public IP",
+      "prompt": "Địa chỉ IP nào sau đây là <strong>Private IP</strong> (không được định tuyến trực tiếp trên Internet công cộng)?",
+      "options": [
+        "192.168.98.20",
+        "126.0.0.1",
+        "201.134.1.2",
+        "Tất cả đều là Public IP"
+      ],
+      "answer": 0,
+      "explanation": "<code>192.168.98.20</code> thuộc dải Private IP <code>192.168.0.0/16</code> (RFC 1918 / T4 tr.71)."
+    },
+    {
+      "id": "Q073",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C1",
+      "topic": "Chọn Default Gateway cùng Subnet",
+      "prompt": "Một PC có địa chỉ IP <code>192.168.1.153/28</code>. Địa chỉ IP nào sau đây có thể sử dụng làm <strong>Default Gateway</strong> cho PC này?",
+      "options": [
+        "192.168.1.129",
+        "192.168.1.160",
+        "192.168.1.145",
+        "192.168.1.1"
+      ],
+      "answer": 2,
+      "explanation": "<code>/28</code> có $\\Delta = 16$. Bội của 16 gần 153 là $9 \\times 16 = 144 \\implies$ subnet <code>192.168.1.144/28</code>, dải host <code>.145 – .158</code>. Default Gateway phải là host hợp lệ cùng subnet $\\implies$ <strong>192.168.1.145</strong>."
+    },
+    {
+      "id": "Q074",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C5",
+      "topic": "Network ID của /20",
+      "prompt": "Địa chỉ IP <code>172.23.30.20</code> với Subnet Mask <code>255.255.240.0</code> thuộc địa chỉ mạng nào sau đây?",
+      "options": [
+        "172.23.0.0/20",
+        "172.23.32.0/21",
+        "172.23.64.0/21",
+        "172.23.16.0/20"
+      ],
+      "answer": 3,
+      "explanation": "Mask <code>240</code> ở octet 3 là <code>/20</code>, $\\Delta = 16$. Vì $16 \\le 30 < 32 \\implies$ <strong>172.23.16.0/20</strong>."
+    },
+    {
+      "id": "Q075",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C14",
+      "topic": "Chọn mạng cho 255 thiết bị",
+      "prompt": "Lựa chọn mạng Private phù hợp đáp ứng mô hình mạng LAN có <strong>255 thiết bị</strong>:",
+      "options": [
+        "192.169.1.0/24",
+        "172.16.0.0/16",
+        "192.168.1.0/24",
+        "172.32.0.0/16"
+      ],
+      "answer": 1,
+      "explanation": "Mạng <code>/24</code> chỉ tối đa $254$ host ($< 255$, loại A và C). Còn <code>172.32.0.0/16</code> là Public IP (Private lớp B dừng ở <code>172.31</code>). Chỉ <strong>172.16.0.0/16</strong> vừa là Private vừa đủ 255 thiết bị."
+    },
+    {
+      "id": "Q076",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C23–25",
+      "topic": "Dijkstra — Đề 2",
+      "prompt": "Cho đồ thị router như hình. Chạy Dijkstra từ đỉnh <code>u</code>, bảng <strong>forwarding trong <code>u</code></strong> cho 5 đích <code>v, w, x, y, z</code> lần lượt là:",
+      "image": "assets/img/ckde2-dijkstra-q23.png",
+      "options": [
+        "(u,v), (u,w), (u,v), (u,v), (u,w)",
+        "(u,x), (u,w), (u,x), (u,x), (u,x)",
+        "(u,x), (u,w), (u,x), (u,x), (u,w)",
+        "(u,w), (u,w), (u,x), (u,w), (u,w)"
+      ],
+      "answer": 2,
+      "explanation": "Đường ngắn nhất từ <code>u</code>: <code>x=2 (u→x)</code>; <code>w=3 (u→w)</code>; <code>y=6 (u→x→y hoặc u→w→y)</code>; <code>v=7 (u→x→v)</code>; <code>z=7 (u→w→z)</code> (ngắn hơn <code>u→x→y→z=8</code>) $\\implies$ bảng forwarding đúng là <code>v:(u,x), w:(u,w), x:(u,x), y:(u,x), z:(u,w)</code>."
+    },
+    {
+      "id": "Q077",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C29–31",
+      "topic": "Chia 172.23.150.0/23 thành 3 subnet",
+      "prompt": "Cho địa chỉ <code>172.23.150.0/23</code> chia thành 3 mạng con bằng nhau A (28 host), B (18 host) và C (123 host) như hình. Subnet Mask mới, số host tối đa mỗi mạng con và IP hợp lệ trong số các lựa chọn là:",
+      "image": "assets/img/ckde2-subnet-q29.png",
+      "options": [
+        "255.255.255.128 | 126 host | 172.23.151.151",
+        "255.255.255.128 | 126 host | 172.23.150.128",
+        "255.255.255.240 | 62 host | 172.23.150.127",
+        "255.255.255.0 | 254 host | 172.23.152.1"
+      ],
+      "answer": 0,
+      "explanation": "Mạng lớn nhất cần 123 host $\\implies 2^7 - 2 = 126 \\ge 123 \\implies$ <code>/25</code> (<code>255.255.255.128</code>), chia được 4 mạng con: <code>150.0/25</code>, <code>150.128/25</code>, <code>151.0/25</code>, <code>151.128/25</code>. Loại <code>.150.128</code> (NetID), <code>.150.127</code> (Broadcast), <code>.152.1</code> (ngoài <code>/23</code>) $\\implies$ <strong>172.23.151.151</strong> hợp lệ."
+    },
+    {
+      "id": "Q078",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C39",
+      "topic": "Đếm số IP cho sơ đồ mạng",
+      "prompt": "Cho sơ đồ mạng gồm 4 Laptop, 1 Switch và 2 Router nối như hình dưới. Cần tối thiểu bao nhiêu <strong>địa chỉ IP</strong> để mạng này hoạt động?",
+      "image": "assets/img/ckde2-ipcount-q39.png",
+      "options": [
+        "12",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Đếm từng thiết bị/cổng tầng 3: <code>4 Laptop</code> (4 IP) + <code>Router0</code> (2 cổng = 2 IP) + <code>Router1</code> (2 cổng = 2 IP) = <strong>8 IP</strong>. Switch1 hoạt động ở tầng 2 nên không cần IP."
+    },
+    {
+      "id": "Q079",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C26 / C31",
+      "topic": "Subnet Mask hợp lệ & Lớp B 500 host",
+      "prompt": "Cho một mạng lớp B, bạn muốn chia mạng con sao cho mỗi subnet chứa đủ <strong>500 host</strong> (tiết kiệm IP / nhiều mạng con nhất). Subnet Mask dạng nhị phân cần dùng là:",
+      "options": [
+        "11111111.11111111.11111110.00000000 (/23)",
+        "11111111.11111111.11111111.00000000 (/24)",
+        "11111111.11111111.11111100.00000000 (/22)",
+        "11111111.11111111.11111111.11000000 (/26)"
+      ],
+      "answer": 0,
+      "explanation": "Cần chứa được 500 host: $2^8 - 2 = 254 < 500$; $2^9 - 2 = 510 \\ge 500 \\implies$ cần $h = 9$ bit host $\\implies$ prefix $32 - 9 = 23$ (23 bit <code>1</code> liên tiếp, tức <code>255.255.254.0</code>)."
+    },
+    {
+      "id": "Q080",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.77–78 + RFC 5952)",
+      "topic": "IPv6 cơ bản & Rút gọn địa chỉ",
+      "prompt": "Phát biểu nào sau đây là <strong>ĐÚNG</strong> về <strong>IPv6</strong>?",
+      "options": [
+        "Header IPv6 có kích thước cố định 40 byte, bỏ trường header checksum, không phân mảnh tại router trung gian và <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> rút gọn thành <code>2001:db8::1</code>",
+        "IPv6 dài 64 bit và bắt buộc router trung gian phân mảnh nếu vượt MTU",
+        "Trong một địa chỉ IPv6 rút gọn có thể dùng ký hiệu <code>::</code> bao nhiêu lần tùy ý",
+        "Header IPv6 dài tối thiểu 20 byte giống IPv4"
+      ],
+      "answer": 0,
+      "explanation": "IPv6 dùng địa chỉ 128-bit (16 byte), header cố định 40 byte, lược bỏ header checksum và phân mảnh ở router (T4 tr.77–78). Ký hiệu <code>::</code> chỉ được dùng tối đa 1 lần để tránh mơ hồ (RFC 5952)."
+    },
+    {
+      "id": "Q081",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.75–76)",
+      "topic": "ICMP & Traceroute",
+      "prompt": "Khi chạy lệnh <code>tracert / traceroute</code>, gói thăm dò gửi với <code>TTL = 2</code> đến router thứ 2 thì bị hủy và router này gửi về máy nguồn thông điệp ICMP nào?",
+      "options": [
+        "ICMP Type 0, Code 0 (Echo Reply)",
+        "ICMP Type 11, Code 0 (TTL Expired)",
+        "ICMP Type 8, Code 0 (Echo Request)",
+        "ICMP Type 3, Code 3 (Port Unreachable)"
+      ],
+      "answer": 1,
+      "explanation": "Router trung gian giảm TTL về 0 sẽ hủy gói và trả <code>ICMP Type 11, Code 0 (TTL expired)</code>. Chỉ khi đến máy đích mới trả <code>Type 3, Code 3 (Port unreachable)</code> để dừng (T4 tr.75–76)."
+    },
+    {
+      "id": "Q082",
+      "chapterId": "ch4",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.98–118)",
+      "topic": "Distance Vector & Bellman-Ford",
+      "prompt": "Trong thuật toán Distance Vector (Bellman-Ford), nút <code>x</code> có hai láng giềng <code>a</code> ($c_{x,a} = 3$) và <code>b</code> ($c_{x,b} = 2$). Biết $D_a(z) = 4$ và $D_b(z) = 6$. Giá trị ước lượng mới $D_x(z)$ và đặc trưng hội tụ của Distance Vector là:",
+      "options": [
+        "$D_x(z) = 7$ (qua a); hội tụ theo kiểu 'tin tốt đi nhanh, tin xấu đi chậm' (đếm đến vô cực)",
+        "$D_x(z) = 8$ (qua b); không bao giờ xảy ra vòng lặp định tuyến",
+        "$D_x(z) = 6$ (qua b); mọi router biết toàn bộ đồ thị mạng",
+        "$D_x(z) = 4$ (qua a); độ phức tạp thông điệp luôn là $O(n^2)$"
+      ],
+      "answer": 0,
+      "explanation": "$D_x(z) = \\min\\{3+4,\\; 2+6\\} = 7$ qua láng giềng <code>a</code>. Distance Vector chỉ trao đổi với hàng xóm nên dễ gặp bài toán đếm đến vô cực khi chi phí tăng mạnh (T4 tr.98, 116–118)."
+    },
+    {
+      "id": "Q083",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK05 C3 / CK-C1 C20",
+      "topic": "Địa chỉ MAC",
+      "prompt": "Phát biểu nào sau đây là <strong>ĐÚNG</strong> về địa chỉ MAC?",
+      "options": [
+        "Địa chỉ lớp 3 dài 32 bit dùng cho Router định tuyến",
+        "Địa chỉ lớp 4 dài 16 bit gắn với cổng dịch vụ",
+        "Địa chỉ lớp 2 dài 48 bit (6 byte) được gắn cứng vào Card mạng (NIC)",
+        "Địa chỉ do DHCP server tự động cấp phát mỗi khi máy khởi động"
+      ],
+      "answer": 2,
+      "explanation": "Địa chỉ MAC dài 48 bit (12 ký tự hex), nằm ở tầng 2 (Data Link), ghi cứng trong ROM của NIC để giao tiếp cục bộ trong LAN (T5 tr.41–43)."
+    },
+    {
+      "id": "Q084",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C3 / CK05 C6",
+      "topic": "Giao thức ARP",
+      "prompt": "Giao thức <strong>ARP (Address Resolution Protocol)</strong> dùng để:",
+      "options": [
+        "Truyền tải tập tin qua mạng",
+        "Phân giải tên miền sang địa chỉ IP",
+        "Phân giải địa chỉ IP sang địa chỉ MAC trong cùng mạng LAN",
+        "Cấp phát động địa chỉ IP cho máy tính"
+      ],
+      "answer": 2,
+      "explanation": "ARP ánh xạ địa chỉ IP tầng 3 sang địa chỉ MAC tầng 2 của nút nằm cùng mạng LAN (T5 tr.44)."
+    },
+    {
+      "id": "Q085",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C35",
+      "topic": "MAC đích của ARP Request",
+      "prompt": "Host A (<code>134.135.1.20</code>) muốn tìm địa chỉ MAC của Host B cùng mạng (<code>134.135.1.21</code>) bằng giao thức ARP. Trong lần đầu tiên, Host A gửi <strong>ARP Request</strong> với địa chỉ MAC đích là gì?",
+      "options": [
+        "FF-FF-FF-FF-FF-FF",
+        "134.135.1.255",
+        "255.255.255.255",
+        "11-11-11-11-11-11"
+      ],
+      "answer": 0,
+      "explanation": "ARP Request gửi broadcast tầng 2 nên MAC đích là <strong>FF-FF-FF-FF-FF-FF</strong> (T5 tr.45)."
+    },
+    {
+      "id": "Q086",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C22",
+      "topic": "Đọc bảng ARP cùng Subnet",
+      "prompt": "Host A có cấu hình <code>IP: 192.168.5.34</code>, <code>Mask: 255.255.255.0</code>, <code>Default Gateway: 192.168.5.1</code>. Bảng ARP của A hiện chỉ có <code>192.168.5.1 → 4c-e1-75-01-f5-05</code> và các mục broadcast. Khi A muốn gửi thông điệp đến Host B (<code>192.168.5.100</code>), điều gì xảy ra?",
+      "options": [
+        "Host A dùng MAC FF-FF-FF-FF-FF-FF làm MAC đích của gói dữ liệu gửi B",
+        "Host A hủy thông điệp vì không thấy B",
+        "Host A dùng MAC 4c-e1-75-01-f5-05 (Gateway) làm MAC đích",
+        "Host A gửi broadcast ARP Request để hỏi địa chỉ MAC của Host B"
+      ],
+      "answer": 3,
+      "explanation": "<code>192.168.5.34/24</code> và <code>192.168.5.100/24</code> <strong>cùng mạng con</strong> nên A không gửi qua Gateway mà broadcast <strong>ARP Request</strong> hỏi trực tiếp MAC của B (T5 tr.45)."
+    },
+    {
+      "id": "Q087",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C37",
+      "topic": "Switch xử lý ARP Request",
+      "prompt": "Node A gửi một gói <strong>ARP Request</strong> để tìm địa chỉ MAC của Router. Khi Switch kết nối với A nhận được ARP Request này, Switch sẽ làm gì?",
+      "options": [
+        "Chuyển tiếp ra tất cả các cổng trên Switch (kể cả cổng nhận vào)",
+        "Chỉ chuyển tiếp riêng đến Router",
+        "Chuyển tiếp (flood) ra tất cả các cổng trên Switch trừ cổng mà nó nhận vào",
+        "Hủy bỏ gói tin vì chưa có trong bảng MAC"
+      ],
+      "answer": 2,
+      "explanation": "ARP Request mang MAC đích broadcast <code>FF-FF-FF-FF-FF-FF</code> nên Switch luôn flood ra mọi cổng trừ cổng nhận vào (T5 tr.67–68)."
+    },
+    {
+      "id": "Q088",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C6",
+      "topic": "Pure ALOHA vs Slotted ALOHA",
+      "prompt": "Đặc điểm nào trong hoạt động của <strong>Pure ALOHA</strong> làm cho hiệu suất cực đại của nó (~18%) chỉ bằng một nửa so với <strong>Slotted ALOHA</strong> (~37%)?",
+      "options": [
+        "Không đồng bộ khe thời gian giữa các nút (có frame là truyền ngay, vùng đụng độ rộng gấp đôi)",
+        "Phải lắng nghe kênh trước khi gửi như CSMA",
+        "Chỉ gửi 1 gói tin trong mỗi chu kỳ đồng bộ",
+        "Chỉ cho phép 1 nút hoạt động tại một thời điểm"
+      ],
+      "answer": 0,
+      "explanation": "Vì Pure ALOHA không đồng bộ slot, frame gửi lúc $t_0$ có thể đụng độ với bất kỳ frame nào bắt đầu trong khoảng $[t_0-1, t_0+1]$ rộng gấp đôi (T5 tr.28)."
+    },
+    {
+      "id": "Q089",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C24",
+      "topic": "CSMA/CD Backoff",
+      "prompt": "Trong giao thức <strong>CSMA/CD</strong>, sau khi phát hiện đụng độ và hủy truyền, để tránh tiếp tục đụng độ do truyền lại đồng thời, các NIC sẽ làm gì?",
+      "options": [
+        "Lập tức truyền lại ngay không chờ đợi",
+        "Đợi cố định đúng 512 msec rồi lắng nghe đường truyền",
+        "Đợi một khoảng thời gian ngẫu nhiên tính theo thuật toán Binary Exponential Backoff rồi lắng nghe đường truyền",
+        "Ngắt kết nối mạng và chờ người dùng khởi động lại"
+      ],
+      "answer": 2,
+      "explanation": "Sau lần đụng độ thứ $m$, NIC chọn ngẫu nhiên $K \\in \\{0, \\dots, 2^m - 1\\}$, đợi $K \\times 512$ bit-time rồi quay lại bước nghe kênh (T5 tr.32)."
+    },
+    {
+      "id": "Q090",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C4",
+      "topic": "Thứ tự thuật toán CSMA/CD",
+      "prompt": "Sắp xếp 6 bước sau theo đúng thứ tự thuật toán <strong>CSMA/CD</strong> của Ethernet:<br>1. NIC nhận datagram từ tầng Network, tạo frame.<br>2. Nếu truyền xong toàn bộ frame không có đụng độ, hoàn thành.<br>3. Nếu dò kênh rỗi thì truyền; nếu bận thì đợi đến khi rỗi mới truyền.<br>4. NIC hủy truyền và phát tín hiệu tắc nghẽn (jam).<br>5. NIC phát hiện có phiên truyền khác trong khi đang truyền.<br>6. NIC thực hiện Binary Exponential Backoff.",
+      "options": [
+        "1, 5, 4, 2, 3, 6",
+        "1, 2, 3, 4, 5, 6",
+        "1, 4, 3, 2, 5, 6",
+        "1, 3, 2, 5, 4, 6"
+      ],
+      "answer": 3,
+      "explanation": "Thứ tự chuẩn T5 tr.32: Tạo frame (1) → Dò kênh (3) → Nếu không đụng độ thì xong (2) → Nếu phát hiện đụng độ (5) → Hủy & phát tín hiệu jam (4) → Backoff nhị phân rồi quay lại bước dò kênh (6)."
+    },
+    {
+      "id": "Q091",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C2 / CK-DE1 C21",
+      "topic": "Kỹ thuật phát hiện & sửa lỗi 1 bit",
+      "prompt": "Để <strong>vừa phát hiện vừa sửa lỗi</strong> một bit đơn ở tầng Data Link, kỹ thuật nào sau đây làm được?",
+      "options": [
+        "Cyclic Redundancy Check (CRC)",
+        "Internet Checksum",
+        "Bit Parity hai chiều (2D Parity)",
+        "Parity 1 chiều"
+      ],
+      "answer": 2,
+      "explanation": "Parity 2D xác định đúng giao điểm hàng lỗi và cột lỗi để tự đảo lại sửa 1 bit đơn. CRC, Checksum và Parity 1D chỉ phát hiện lỗi (T5 tr.13–15)."
+    },
+    {
+      "id": "Q092",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C6",
+      "topic": "Parity 2 chiều (5×16)",
+      "prompt": "Xác định vị trí bit bị lỗi của dữ liệu 10 bytes cùng bit <strong>Parity 2 chiều chẵn (even parity)</strong> dưới đây (hàng đánh từ 1 trên xuống, cột từ 1 trái sang):",
+      "table": {
+        "headers": [
+          "Hàng",
+          "Byte 1 (Cột 1–8)",
+          "Byte 2 (Cột 9–16)",
+          "Parity hàng"
+        ],
+        "rows": [
+          [
+            "Hàng 1",
+            "11011010",
+            "01001010",
+            "0"
+          ],
+          [
+            "Hàng 2",
+            "01011101",
+            "00101111",
+            "0"
+          ],
+          [
+            "Hàng 3",
+            "01100001",
+            "10101000",
+            "0"
+          ],
+          [
+            "Hàng 4",
+            "11010100",
+            "01111100",
+            "1"
+          ],
+          [
+            "Hàng 5",
+            "00100010",
+            "01110111",
+            "1"
+          ],
+          [
+            "Parity cột",
+            "00000000",
+            "11000110",
+            "0"
+          ]
+        ]
+      },
+      "options": [
+        "Không có lỗi",
+        "Hàng 5, cột 4",
+        "Hàng 4, cột 16",
+        "Hàng 5, cột 5"
+      ],
+      "answer": 1,
+      "explanation": "Đếm tổng bit 1 từng hàng (gồm parity cuối): H1=8, H2=10, H3=6, H4=10, <strong>H5=9 (lẻ!)</strong>. Đếm từng cột (gồm parity cuối): chỉ <strong>cột 4</strong> có tổng 3 bit 1 (lẻ) $\\implies$ lỗi tại <strong>Hàng 5, cột 4</strong>."
+    },
+    {
+      "id": "Q093",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C40",
+      "topic": "Parity 2 chiều (3×5)",
+      "prompt": "Khi kiểm tra <strong>Bit Parity 2 chiều chẵn</strong>, kết quả thu được như bảng sau. Giả sử có tối đa 1 lỗi, bit lỗi nằm ở vị trí nào?",
+      "table": {
+        "headers": [
+          "Hàng",
+          "C1 C2 C3 C4 C5",
+          "Parity hàng"
+        ],
+        "rows": [
+          [
+            "Hàng 1",
+            "1 0 1 0 1",
+            "1"
+          ],
+          [
+            "Hàng 2",
+            "1 0 1 1 0",
+            "0"
+          ],
+          [
+            "Hàng 3",
+            "0 1 1 1 0",
+            "1"
+          ],
+          [
+            "Parity cột",
+            "0 0 1 0 1",
+            "0"
+          ]
+        ]
+      },
+      "options": [
+        "Hàng 3 cột 2",
+        "Hàng 2 cột 2",
+        "Hàng 2 cột 5",
+        "Không có lỗi"
+      ],
+      "answer": 1,
+      "explanation": "Đếm tổng bit 1 từng hàng (gồm parity cuối): H1=4 (chẵn), <strong>H2=3 (lẻ!)</strong>, H3=4 (chẵn). Đếm từng cột (gồm parity cuối): C1=2, <strong>C2=1 (lẻ!)</strong>, C3=4, C4=2, C5=2 $\\implies$ bit lỗi tại <strong>Hàng 2, cột 2</strong>."
+    },
+    {
+      "id": "Q094",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C26",
+      "topic": "Công thức CRC",
+      "prompt": "Với đoạn dữ liệu $D$ và bộ sinh $G$ có độ dài $r + 1$ bit, công thức tính $r$ bit kiểm tra CRC ($R$) theo phép chia modulo 2 là:",
+      "options": [
+        "$R = \\text{remainder}\\!\\left[\\dfrac{D \\cdot 2^{r-1}}{G}\\right]$",
+        "$R = \\text{remainder}\\!\\left[\\dfrac{D \\cdot 2^{2r}}{G}\\right]$",
+        "$R = \\text{remainder}\\!\\left[\\dfrac{D \\cdot 2^{r+1}}{G}\\right]$",
+        "$R = \\text{remainder}\\!\\left[\\dfrac{D \\cdot 2^{r}}{G}\\right]$"
+      ],
+      "answer": 3,
+      "explanation": "Dịch trái $D$ đúng $r$ bit 0 (tức $D \\cdot 2^r$) rồi chia XOR cho $G$ lấy phần dư $R$ dài $r$ bit (T5 tr.16)."
+    },
+    {
+      "id": "Q095",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C34",
+      "topic": "Tính phần dư CRC",
+      "prompt": "Cho chuỗi sinh $G = \\texttt{1001}$ và chuỗi dữ liệu $D = \\texttt{10011101}$. Giá trị CRC bits ($R$) đính kèm theo $D$ là:",
+      "options": [
+        "001",
+        "101",
+        "111",
+        "100"
+      ],
+      "answer": 3,
+      "explanation": "$G$ dài 4 bit $\\implies r = 3 \\implies D \\cdot 2^3 = \\texttt{10011101000}$. Chia XOR cho <code>1001</code>: <code>1001⊕1001=0000</code>, còn <code>1101000</code> $\\to$ <code>1101⊕1001=0100</code> $\\to$ <code>1000⊕1001=0001</code> $\\to$ hạ hai số 0 cuối được phần dư $R = \\texttt{100}$."
+    },
+    {
+      "id": "Q096",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C36",
+      "topic": "Kiểm tra CRC tại bên nhận",
+      "prompt": "Xét hệ thống phát hiện lỗi CRC với đa thức sinh $G = \\texttt{10011}$. Bên máy nhận, chuỗi bit nào sau đây <strong>không phát hiện bit lỗi</strong>?",
+      "options": [
+        "101000100110",
+        "101000100010",
+        "101000100011",
+        "101000100111"
+      ],
+      "answer": 1,
+      "explanation": "Chia XOR trực tiếp (không thêm 0) từng chuỗi cho <code>10011</code>: duy nhất <strong>101000100010</strong> cho phần dư bằng <code>0000</code>."
+    },
+    {
+      "id": "Q097",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C38",
+      "topic": "Ethernet xử lý Frame lỗi",
+      "prompt": "Trong giao thức Ethernet, khi một node bên nhận kiểm tra CRC của Frame và phát hiện có lỗi bit, node này sẽ xử lý như thế nào?",
+      "options": [
+        "Đưa lên tầng Network",
+        "Gửi thông báo yêu cầu bên gửi truyền lại",
+        "Tự chỉnh sửa Frame",
+        "Hủy bỏ Frame"
+      ],
+      "answer": 3,
+      "explanation": "Ethernet là dịch vụ không tin cậy (không ACK/NAK); khi kiểm tra CRC phát hiện lỗi, NIC chỉ đơn giản <strong>hủy bỏ Frame</strong> (T5 tr.58–59)."
+    },
+    {
+      "id": "Q098",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C3 / CK05 C15",
+      "topic": "Cơ chế tự học của Switch",
+      "prompt": "Switch dựa vào thông tin nào để <strong>tự học (xây dựng bảng switching)</strong> và dựa vào thông tin nào để <strong>quyết định chuyển tiếp</strong> frame?",
+      "options": [
+        "Học từ MAC đích & cổng vào; chuyển tiếp theo MAC nguồn",
+        "Học từ MAC nguồn & cổng vào; chuyển tiếp theo MAC đích",
+        "Học từ IP nguồn & cổng vào; chuyển tiếp theo IP đích",
+        "Học từ MAC nguồn & cổng ra; chuyển tiếp theo MAC nguồn"
+      ],
+      "answer": 1,
+      "explanation": "Switch ghi <code>(MAC nguồn, cổng vào)</code> vào bảng MAC khi nhận frame, và tra <code>MAC đích</code> trong bảng để quyết định cổng ra (T5 tr.66–68)."
+    },
+    {
+      "id": "Q099",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C7 / CK-DE1 C16",
+      "topic": "Switch chuyển tiếp khi chưa biết MAC đích",
+      "prompt": "Cho mô hình mạng và bảng MAC của Switch như hình dưới (PC1 gắn cổng 4, PC3 gắn cổng 2; bảng chỉ mới có PC4 ở cổng 1 và PC2 ở cổng 3). Khi <strong>PC1 gửi một frame cho PC3</strong>, Switch sẽ làm gì?",
+      "image": "assets/img/ckde1-switch-q16.png",
+      "options": [
+        "Chỉ chuyển tiếp ra cổng 2",
+        "Bỏ frame đó",
+        "Chuyển tiếp ra tất cả các cổng (kể cả cổng 4)",
+        "Chuyển tiếp (flood) ra tất cả các cổng trừ cổng 4"
+      ],
+      "answer": 3,
+      "explanation": "Switch học <code>(PC1, cổng 4)</code>, tra bảng chưa thấy <code>MAC(PC3)</code> nên <strong>flood</strong> ra tất cả các cổng trừ cổng nhận vào (cổng 4) (T5 tr.67–68)."
+    },
+    {
+      "id": "Q100",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C20–21",
+      "topic": "Hai Switch nối tiếp — Cập nhật & Flood",
+      "prompt": "Cho mô hình 2 Switch S1–S2 và bảng MAC ban đầu như hình dưới (S1 có <code>B:2</code>; S2 có <code>E:8</code>). Khi <strong>B gửi 1 frame cho E</strong> (<code>B → E</code>), bảng MAC của S1 cập nhật thế nào và frame sẽ đến những node nào?",
+      "image": "assets/img/ck22-2switch-q20.png",
+      "options": [
+        "S1 thêm E; frame chỉ đến S1, S2, E",
+        "S1 không thêm MAC mới (đã có B); frame đến S1, S2, A, C, E",
+        "S1 thêm B và E; frame đến tất cả A, C, D, E, F",
+        "S1 xóa bảng; frame chỉ đến E"
+      ],
+      "answer": 1,
+      "explanation": "<code>B → E</code>: S1 đã có <code>B:2</code> (chưa có E nên <em>không</em> thêm E vì Switch chỉ học MAC nguồn!). S1 flood ra A, C và sang S2. S2 đã có <code>E:8</code> nên chỉ chuyển tiếp riêng cho E (không gửi D, F) $\\implies$ các node nhận frame là <strong>S1, S2, A, C, E</strong>."
+    },
+    {
+      "id": "Q101",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE2 C20–22",
+      "topic": "Hai Switch — Lọc nội bộ",
+      "prompt": "Cho 2 Switch nối tiếp như hình (bảng trống ở <code>t=0</code>). Các trao đổi hai chiều lần lượt: <code>t=1: H↔F</code>, <code>t=2: J↔H</code>, <code>t=3: K↔B</code>, <code>t=4: A↔B</code>. Ngay sau <strong><code>t=2</code></strong>, bảng MAC của <strong>Switch 2</strong> chứa gì, và ở <strong><code>t=4</code></strong> khi A gửi B thì Switch 2 làm gì?",
+      "image": "assets/img/ckde2-2switch-q20.png",
+      "options": [
+        "Sau t=2: Sw2 có (H,7,1), (F,6,1); tại t=4: Sw2 chuyển tiếp riêng cho B",
+        "Sau t=2: Sw2 có (H,7,2), (F,6,1), (J,7,2); tại t=4: Sw2 flood ra mọi cổng",
+        "Sau t=2: Sw2 có (H,7,1), (F,6,1), (J,7,2); tại t=4: Sw2 chuyển tiếp riêng cho B",
+        "Sau t=2: Sw2 chỉ có (F,6,1); tại t=4: Sw2 flood trừ cổng 1"
+      ],
+      "answer": 0,
+      "explanation": "Ở <code>t=1</code> (H↔F): Sw1 học H, F và Sw2 học <code>(H,7,1), (F,6,1)</code>. Ở <code>t=2</code> (J↔H): Sw1 đã biết H ở cổng 11 nên <strong>lọc nội bộ không đẩy sang Sw2</strong> $\\implies$ Sw2 giữ nguyên 2 dòng <code>(H,7,1), (F,6,1)</code>! Ở <code>t=3</code> (K↔B): B trả lời qua Sw2 nên Sw2 đã học <code>B</code> $\\implies$ tại <code>t=4</code> (A→B), Sw2 chuyển tiếp riêng cho B."
+    },
+    {
+      "id": "Q102",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C33",
+      "topic": "Truy vết MAC/IP qua Router",
+      "prompt": "Cho sơ đồ mạng như hình (ở giữa là Router). <strong>Máy B gửi gói tin cho máy D</strong>. Tại điểm đo <strong>(4)</strong> (sau khi qua Router sang nhánh D), địa chỉ <code>MAC nguồn, MAC đích, IP nguồn, IP đích</code> lần lượt là:",
+      "image": "assets/img/ck22-mac-ip-q33.png",
+      "options": [
+        "4E-F4-1B-21-48-93, 76-F1-BA-D9-11-D9, 128.119.115.137, 128.119.115.120",
+        "4E-F4-1B-21-48-93, 76-F1-BA-D9-11-D9, 128.119.78.250, 128.119.115.120",
+        "1C-7E-9D-91-F5-6F, 76-F1-BA-D9-11-D9, 128.119.78.250, 128.119.115.120",
+        "1C-7E-9D-91-F5-6F, 4E-F4-1B-21-48-93, 128.119.78.250, 128.119.115.137"
+      ],
+      "answer": 1,
+      "explanation": "Qua Router: <strong>IP giữ nguyên</strong> (<code>IP(B)=128.119.78.250</code> → <code>IP(D)=128.119.115.120</code>); <strong>MAC đổi theo chặng</strong> nên tại (4), MAC nguồn là cổng ra phía phải Router (<code>4E-F4-1B-21-48-93</code>) và MAC đích là D (<code>76-F1-BA-D9-11-D9</code>)."
+    },
+    {
+      "id": "Q103",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C34",
+      "topic": "Thay Router bằng Switch",
+      "prompt": "Vẫn sơ đồ mạng trên, nếu <strong>thay Router duy nhất ở giữa bằng một Switch</strong> (giả sử các máy cùng subnet), khi máy B gửi cho máy D thì tại điểm <strong>(4)</strong>, cặp <code>MAC nguồn, MAC đích, IP nguồn, IP đích</code> là:",
+      "image": "assets/img/ck22-mac-ip-q33.png",
+      "options": [
+        "1C-7E-9D-91-F5-6F, 76-F1-BA-D9-11-D9, 128.119.78.250, 128.119.115.120",
+        "4E-F4-1B-21-48-93, 76-F1-BA-D9-11-D9, 128.119.78.250, 128.119.115.120",
+        "4E-F4-1B-21-48-93, 76-F1-BA-D9-11-D9, 128.119.115.137, 128.119.115.120",
+        "1C-7E-9D-91-F5-6F, 4E-F4-1B-21-48-93, 128.119.78.250, 128.119.115.137"
+      ],
+      "answer": 0,
+      "explanation": "Switch tầng 2 <strong>không thay đổi cả địa chỉ IP lẫn địa chỉ MAC</strong> $\\implies$ giữ nguyên <code>MAC(B) → MAC(D)</code> và <code>IP(B) → IP(D)</code>!"
+    },
+    {
+      "id": "Q104",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK22 C39–40 / CK-DE2 C37–38",
+      "topic": "Chiều đi & Chiều phản hồi qua Router R",
+      "prompt": "Cho sơ đồ <code>A — R — B</code> chuẩn giáo trình như hình dưới. Khi <strong>A gửi cho B</strong>, MAC nguồn trên chặng <code>R → B</code> là gì? Và khi <strong>B gửi phản hồi về A</strong>, MAC nguồn mà <strong>Host A nhận được</strong> là gì?",
+      "image": "assets/img/ck22-arb-q39.png",
+      "options": [
+        "Chặng R→B: 74-29-9C-E8-FF-55; Phản hồi tới A: 49-BD-D2-C7-56-2A",
+        "Chặng R→B: 1A-23-F9-CD-06-9B; Phản hồi tới A: E6-E9-00-17-BB-4B",
+        "Chặng R→B: E6-E9-00-17-BB-4B; Phản hồi tới A: 1A-23-F9-CD-06-9B",
+        "Chặng R→B: 1A-23-F9-CD-06-9B; Phản hồi tới A: 49-BD-D2-C7-56-2A"
+      ],
+      "answer": 1,
+      "explanation": "Chiều A→B, cổng ra phía B của Router là <code>1A-23-F9-CD-06-9B</code>. Chiều phản hồi B→A, frame đi từ cổng trái của Router (<code>E6-E9-00-17-BB-4B</code>) vào A nên MAC nguồn A nhận được là <code>E6-E9-00-17-BB-4B</code> (T5 tr.48–53)."
+    },
+    {
+      "id": "Q105",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "real",
+      "sourceRef": "CK-DE1 C38",
+      "topic": "MAC nguồn/đích cùng LAN qua Switch",
+      "prompt": "Cho sơ đồ mạng như hình dưới. Máy <strong>C gửi một gói tin đến máy D</strong> (cùng nằm phía bên phải Router, nối qua hai Switch). Địa chỉ MAC nguồn và MAC đích tại vị trí <strong>(5)</strong> là:",
+      "image": "assets/img/ckde1-mac-ip-q38.png",
+      "options": [
+        "MAC nguồn: CA-BF-A0-D2-B2-DD, MAC đích: F5-D7-B4-A1-CE-27",
+        "MAC nguồn: F5-D7-B4-A1-CE-27, MAC đích: F3-F3-D3-50-F9-8E",
+        "MAC nguồn: CA-BF-A0-D2-B2-DD, MAC đích: F3-F3-D3-50-F9-8E",
+        "Đáp án khác"
+      ],
+      "answer": 2,
+      "explanation": "C (<code>128.119.80.231</code>) và D (<code>128.119.80.180</code>) nằm trong cùng mạng LAN nối qua Switch (không đi qua Router) $\\implies$ <code>MAC nguồn = MAC(C)</code> (<code>CA-BF-A0-D2-B2-DD</code>) và <code>MAC đích = MAC(D)</code> (<code>F3-F3-D3-50-F9-8E</code>)."
+    },
+    {
+      "id": "Q106",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (Giới hạn 24/12 — 5.3 + BS)",
+      "topic": "Trọng tâm CSMA/CA (Wi-Fi 802.11)",
+      "prompt": "Vì sao mạng không dây <strong>Wi-Fi (IEEE 802.11)</strong> dùng <strong>CSMA/CA (Collision Avoidance)</strong> thay vì CSMA/CD như Ethernet có dây?",
+      "options": [
+        "Vì Wi-Fi không thể phát hiện đụng độ tin cậy trong lúc đang phát (tín hiệu phát mạnh át tín hiệu thu và có bài toán nút ẩn — hidden terminal), nên ưu tiên tránh đụng độ trước khi gửi (chờ DIFS + backoff, xác nhận ACK, tùy chọn RTS/CTS)",
+        "Vì Wi-Fi chia kênh tĩnh theo khe thời gian như TDMA",
+        "Vì Wi-Fi không sử dụng địa chỉ MAC 48 bit",
+        "Vì CSMA/CA luôn cho hiệu suất 100% không bao giờ mất gói"
+      ],
+      "answer": 0,
+      "explanation": "Môi trường vô tuyến khó vừa phát vừa nghe để phát hiện xung đột (và có hidden terminal/fading), nên 802.11 dùng CSMA/CA để cố tránh đụng độ trước và dùng ACK tầng liên kết xác nhận (T5 tr.29, 39 + BS IEEE 802.11)."
+    },
+    {
+      "id": "Q107",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.75–80)",
+      "topic": "VLAN & Chuẩn 802.1Q",
+      "prompt": "Phát biểu nào sau đây là <strong>ĐÚNG</strong> về <strong>VLAN (Virtual LAN)</strong> và cổng <strong>Trunk 802.1Q</strong>?",
+      "options": [
+        "Các cổng thuộc các VLAN khác nhau trên cùng một Switch vật lý vẫn dùng chung một miền quảng bá",
+        "VLAN tách miền quảng bá ở tầng 2; giao tiếp giữa hai VLAN khác nhau cần định tuyến tầng 3 (Router); cổng Trunk dùng thẻ 802.1Q (4 byte, TPID 0x8100, VLAN ID 12 bit) để phân biệt lưu lượng nhiều VLAN giữa các Switch",
+        "Chuẩn 802.1Q không cần tính lại CRC sau khi chèn thẻ VLAN",
+        "VLAN chỉ có thể tạo bằng cách nối thêm nhiều Hub vật lý"
+      ],
+      "answer": 1,
+      "explanation": "VLAN cách ly lưu lượng broadcast theo từng nhóm cổng logic; liên VLAN cần Router; Trunk port chèn/gỡ thẻ 802.1Q 4 byte và phải tính lại CRC (T5 tr.77–80 / LMS5_4 tr.27–32)."
+    },
+    {
+      "id": "Q108",
+      "chapterId": "ch5",
+      "type": "mcq",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (BS — Domain)",
+      "topic": "Đếm Broadcast & Collision Domain",
+      "prompt": "Xét mạng gồm 2 Router nối trực tiếp <code>R1 — R2</code>. Nhánh trái <code>R1</code> nối <code>Switch 1</code> gắn 3 PC; nhánh phải <code>R2</code> nối <code>Hub 1</code> gắn 2 PC. Số <strong>Broadcast Domain (BD)</strong> và <strong>Collision Domain (CD)</strong> lần lượt là:",
+      "options": [
+        "3 BD và 6 CD",
+        "3 BD và 5 CD",
+        "2 BD và 6 CD",
+        "3 BD và 7 CD"
+      ],
+      "answer": 0,
+      "explanation": "<strong>BD:</strong> nhánh trái R1 (1) + dây R1–R2 (1) + nhánh phải R2 (1) = <strong>3 BD</strong>. <strong>CD:</strong> 3 dây Sw1–PC (3) + dây Sw1–R1 (1) + dây R1–R2 (1) + cả cụm R2–Hub1–2PC (1) = <strong>6 CD</strong>."
+    },
+    {
+      "id": "Q109",
+      "chapterId": "ch1",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.48–50)",
+      "topic": "Độ trễ truyền & lan truyền",
+      "prompt": "Tăng tốc độ truyền $R$ của liên kết từ $10\\text{ Mbps}$ lên $100\\text{ Mbps}$ (giữ nguyên khoảng cách $d$ và tốc độ lan truyền $s$) sẽ làm giảm cả trễ truyền $d_{\\text{trans}}$ lẫn trễ lan truyền $d_{\\text{prop}}$.",
+      "answer": false,
+      "explanation": "<strong>SAI.</strong> Tăng $R$ làm giảm $d_{\\text{trans}} = L/R$, nhưng hoàn toàn <em>không làm thay đổi</em> trễ lan truyền $d_{\\text{prop}} = d/s$."
+    },
+    {
+      "id": "Q110",
+      "chapterId": "ch1",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.64–67)",
+      "topic": "Đóng gói qua các tầng",
+      "prompt": "Khi một host gửi dữ liệu xuống mạng, dữ liệu đi qua các tầng theo thứ tự <code>Message → Segment → Datagram → Frame → Bit</code>.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> Đúng quy trình đóng gói (encapsulation) từ Application xuống Physical (T1 tr.64–66)."
+    },
+    {
+      "id": "Q111",
+      "chapterId": "ch2",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.19, 31–47)",
+      "topic": "Phân biệt Cookie & Cache",
+      "prompt": "HTTP <code>304 Not Modified</code> có nghĩa là trình duyệt không gửi bất kỳ thông điệp nào qua mạng khi hiển thị trang từ cache.",
+      "answer": false,
+      "explanation": "<strong>SAI.</strong> Để nhận được mã <code>304</code>, trình duyệt vẫn phải gửi HTTP Request (kèm <code>If-Modified-Since</code>) qua mạng và nhận HTTP Response header; chỉ bỏ qua phần <em>body</em> của đối tượng."
+    },
+    {
+      "id": "Q112",
+      "chapterId": "ch2",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.53–60)",
+      "topic": "Vai trò SMTP",
+      "prompt": "Trong hệ thống Email chuẩn, SMTP chỉ dùng để gửi/chuyển thư lên và giữa các Mail Server, không dùng để người nhận kéo (pull) thư từ hộp thư về đọc.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> SMTP là giao thức đẩy (push); việc lấy thư về đọc dùng POP3, IMAP hoặc HTTP (webmail) (T2 tr.54–60)."
+    },
+    {
+      "id": "Q113",
+      "chapterId": "ch3",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.24–34)",
+      "topic": "UDP Checksum & Tin cậy",
+      "prompt": "Vì UDP có trường Checksum 16-bit trong header nên UDP cung cấp dịch vụ truyền dữ liệu tin cậy và tự động phát lại gói hỏng.",
+      "answer": false,
+      "explanation": "<strong>SAI.</strong> UDP Checksum chỉ <em>phát hiện lỗi</em> (không sửa lỗi, không ACK, không tự phát lại). UDP là giao thức không tin cậy (T3 tr.25, 30–34)."
+    },
+    {
+      "id": "Q114",
+      "chapterId": "ch3",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.88–89)",
+      "topic": "Vai trò rwnd và cwnd",
+      "prompt": "Cơ chế điều khiển luồng (<code>rwnd</code>) nhằm tránh làm tràn bộ đệm của bên nhận, còn điều khiển tắc nghẽn (<code>cwnd</code>) nhằm tránh làm quá tải mạng lõi.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> Hai cơ chế có mục tiêu khác nhau và bên gửi luôn tuân theo giới hạn $\\min(\\text{rwnd}, \\text{cwnd})$."
+    },
+    {
+      "id": "Q115",
+      "chapterId": "ch3",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.98–102)",
+      "topic": "TCP Reno Slow Start",
+      "prompt": "Trong giai đoạn Slow Start của TCP Reno, giá trị <code>cwnd</code> tăng tuyến tính thêm $1\\text{ MSS}$ sau mỗi RTT.",
+      "answer": false,
+      "explanation": "<strong>SAI.</strong> Slow Start tăng theo <strong>cấp số nhân</strong> (nhân đôi <code>cwnd</code> mỗi RTT); tăng tuyến tính $+1\\text{ MSS}$ mỗi RTT là đặc trưng của <strong>Congestion Avoidance</strong> (T3 tr.98–100)."
+    },
+    {
+      "id": "Q116",
+      "chapterId": "ch3",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.71–72)",
+      "topic": "Selective Repeat vs Go-Back-N",
+      "prompt": "Khi một gói trong cửa sổ bị timeout, Go-Back-N phát lại toàn bộ các gói chưa ACK tính từ gói đó trở đi, còn Selective Repeat chỉ phát lại duy nhất gói bị timeout.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> Đây là khác biệt cốt lõi nhất giữa GBN (ACK tích lũy, 1 timer) và SR (ACK riêng, timer riêng) (T3 tr.67–72)."
+    },
+    {
+      "id": "Q117",
+      "chapterId": "ch4",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.61–63)",
+      "topic": "Tầng của DHCP",
+      "prompt": "Giao thức DHCP hoạt động ở tầng Mạng (Network layer) và chịu trách nhiệm cấp địa chỉ MAC cho card mạng.",
+      "answer": false,
+      "explanation": "<strong>SAI ở cả hai vế!</strong> DHCP là giao thức tầng <strong>Ứng dụng</strong> (chạy trên UDP 67/68) và chỉ cấp IP, Subnet Mask, Default Gateway, DNS — <em>không</em> cấp MAC."
+    },
+    {
+      "id": "Q118",
+      "chapterId": "ch4",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.50–51)",
+      "topic": "Tổng hợp mảnh IP",
+      "prompt": "Các mảnh (fragments) của một IPv4 datagram chỉ được tổng hợp lại (reassembly) tại host đích cuối cùng, không tổng hợp tại các router trung gian.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> Vì các mảnh có thể đi theo nhiều đường khác nhau nên chỉ host đích mới tái lắp ghép lại datagram gốc (T4 tr.50)."
+    },
+    {
+      "id": "Q119",
+      "chapterId": "ch4",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.77–78)",
+      "topic": "IPv6 Header",
+      "prompt": "Trong IPv6, router trung gian không thực hiện phân mảnh gói tin và header IPv6 không có trường header checksum để tăng tốc chuyển tiếp.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> IPv6 dùng header cố định 40 byte, bỏ checksum và bỏ phân mảnh tại router (T4 tr.77–78)."
+    },
+    {
+      "id": "Q120",
+      "chapterId": "ch4",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.125–129)",
+      "topic": "RIP và OSPF",
+      "prompt": "Giao thức định tuyến RIP sử dụng thuật toán Link-State (Dijkstra), còn OSPF sử dụng thuật toán Distance Vector với metric là số hop.",
+      "answer": false,
+      "explanation": "<strong>SAI (bị đảo ngược).</strong> <strong>RIP</strong> dùng Distance Vector (metric = số hop, max 15); <strong>OSPF</strong> dùng Link-State (Dijkstra, metric = chi phí cạnh) (T4 tr.125–129)."
+    },
+    {
+      "id": "Q121",
+      "chapterId": "ch5",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.48–53)",
+      "topic": "MAC/IP qua Router",
+      "prompt": "Khi một gói tin đi qua Router (không có NAT), địa chỉ IP nguồn và IP đích giữ nguyên từ đầu đến cuối, còn địa chỉ MAC nguồn và MAC đích thay đổi ở từng chặng.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> Đây là quy tắc vàng của đóng gói tầng 2–3 khi định tuyến qua router (T5 tr.48–53)."
+    },
+    {
+      "id": "Q122",
+      "chapterId": "ch5",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.66–68)",
+      "topic": "Switch tự học",
+      "prompt": "Khi nhận được một frame, Switch tự học bằng cách lưu cặp <code>(địa chỉ MAC đích, cổng nhận vào)</code> vào bảng chuyển tiếp.",
+      "answer": false,
+      "explanation": "<strong>SAI.</strong> Switch luôn học từ <strong>địa chỉ MAC nguồn</strong> và cổng nhận vào; MAC đích chỉ dùng để tra bảng tìm cổng gửi đi (T5 tr.66–67)."
+    },
+    {
+      "id": "Q123",
+      "chapterId": "ch5",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (BS — Domain)",
+      "topic": "Switch và Broadcast Domain",
+      "prompt": "Mỗi cổng trên Ethernet Switch (không cấu hình VLAN) tạo thành một Collision Domain riêng, nhưng toàn bộ các cổng trên Switch đó vẫn nằm chung một Broadcast Domain.",
+      "answer": true,
+      "explanation": "<strong>ĐÚNG.</strong> Switch tách Collision Domain theo từng cổng nhưng chuyển tiếp (flood) gói broadcast ra mọi cổng trừ cổng vào; muốn tách Broadcast Domain phải dùng Router hoặc VLAN."
+    },
+    {
+      "id": "Q124",
+      "chapterId": "ch5",
+      "type": "tf",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.15–16)",
+      "topic": "Kiểm tra CRC",
+      "prompt": "Khi bên nhận kiểm tra CRC cho phần dư bằng 0 thì chắc chắn 100% khung dữ liệu không có bất kỳ tổ hợp bit lỗi nào xảy ra.",
+      "answer": false,
+      "explanation": "<strong>SAI.</strong> Không có phương pháp phát hiện lỗi nào đảm bảo 100% cho mọi tổ hợp lỗi (T5 tr.12); CRC với $G$ dài $r+1$ bit chỉ đảm bảo phát hiện mọi cụm lỗi dài $< r+1$ bit (còn lỗi đúng là bội số của $G$ vẫn có thể lọt)."
+    },
+    {
+      "id": "Q125",
+      "chapterId": "ch1",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.62–66)",
+      "topic": "Đơn vị dữ liệu tầng 2",
+      "prompt": "Đơn vị dữ liệu (PDU) của tầng Liên kết (Link Layer) trong mô hình Internet 5 tầng gọi bằng thuật ngữ tiếng Anh là gì?",
+      "expectedAnswer": "Frame",
+      "acceptedAnswers": [
+        "frame",
+        "frames"
+      ],
+      "placeholder": "VD: Packet...",
+      "explanation": "Application: Message, Transport: Segment, Network: Datagram/Packet, <strong>Link: Frame</strong>, Physical: Bit (T1 tr.62–66; T5 tr.5)."
+    },
+    {
+      "id": "Q126",
+      "chapterId": "ch1",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.48)",
+      "topic": "Thuật ngữ độ trễ",
+      "prompt": "Khoảng thời gian cần thiết để đẩy toàn bộ $L$ bit của gói tin lên đường truyền tốc độ $R$ (tính bằng $L/R$) gọi bằng tiếng Anh là <code>____ delay</code> (điền 1 từ).",
+      "expectedAnswer": "Transmission",
+      "acceptedAnswers": [
+        "transmission",
+        "transmission delay"
+      ],
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "explanation": "<strong>Transmission delay</strong> ($d_{\\text{trans}} = L/R$) — khác với Propagation delay ($d_{\\text{prop}} = d/s$) (T1 tr.48)."
+    },
+    {
+      "id": "Q127",
+      "chapterId": "ch2",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.47)",
+      "topic": "Mã trạng thái HTTP Cache",
+      "prompt": "Trong Conditional GET, nếu tài nguyên trên server chưa thay đổi kể từ mốc <code>If-Modified-Since</code>, server trả về mã trạng thái HTTP nào (điền số 3 chữ số)?",
+      "expectedAnswer": "304",
+      "acceptedAnswers": [
+        "304",
+        "304 not modified"
+      ],
+      "placeholder": "VD: 200",
+      "explanation": "Mã <strong>304</strong> (Not Modified) cho phép client dùng lại bản lưu trong cache mà không gửi lại body (T2 tr.47)."
+    },
+    {
+      "id": "Q128",
+      "chapterId": "ch2",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.60 + RFC 9051)",
+      "topic": "Cổng mặc định IMAP",
+      "prompt": "Số hiệu cổng (port) TCP mặc định của giao thức truy xuất và quản lý thư trên server <strong>IMAP</strong> là bao nhiêu?",
+      "expectedAnswer": "143",
+      "acceptedAnswers": [
+        "143",
+        "tcp 143",
+        "port 143"
+      ],
+      "placeholder": "Nhập số cổng...",
+      "explanation": "SMTP = 25, POP3 = 110, <strong>IMAP = 143</strong>, DNS = 53, HTTP = 80, HTTPS = 443."
+    },
+    {
+      "id": "Q129",
+      "chapterId": "ch2",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.74)",
+      "topic": "Bản ghi DNS Mail",
+      "prompt": "Loại bản ghi tài nguyên DNS (Type) nào dùng để ánh xạ tên miền sang tên máy chủ nhận thư (mail server)?",
+      "expectedAnswer": "MX",
+      "acceptedAnswers": [
+        "mx",
+        "mx record"
+      ],
+      "placeholder": "VD: A, NS...",
+      "explanation": "Bản ghi <strong>MX</strong> (Mail Exchanger) trỏ tên miền tới tên mail server (sau đó tra tiếp bản ghi A để ra IP của mail server) (T2 tr.74)."
+    },
+    {
+      "id": "Q130",
+      "chapterId": "ch3",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.28)",
+      "topic": "Kích thước UDP Header",
+      "prompt": "Phần header cố định của một UDP datagram dài đúng bao nhiêu <strong>byte</strong> (chỉ điền số)?",
+      "expectedAnswer": "8",
+      "acceptedAnswers": [
+        "8",
+        "8 byte",
+        "8 bytes",
+        "8b"
+      ],
+      "placeholder": "Nhập số byte...",
+      "explanation": "UDP header gồm 4 trường 16-bit (Source port, Dest port, Length, Checksum) $= 64\\text{ bit} = \\mathbf{8\\text{ byte}}$ (T3 tr.28)."
+    },
+    {
+      "id": "Q131",
+      "chapterId": "ch3",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.98)",
+      "topic": "Giai đoạn khởi đầu TCP Reno",
+      "prompt": "Khi kết nối TCP mới bắt đầu (<code>cwnd = 1 MSS</code>) hoặc ngay sau sự kiện Timeout, TCP Reno tăng gấp đôi <code>cwnd</code> mỗi RTT. Giai đoạn này có tên tiếng Anh là gì?",
+      "expectedAnswer": "Slow Start",
+      "acceptedAnswers": [
+        "slow start",
+        "slowstart",
+        "slow-start"
+      ],
+      "placeholder": "Nhập tên tiếng Anh...",
+      "explanation": "<strong>Slow Start</strong> khởi tạo <code>cwnd = 1 MSS</code> và nhân đôi sau mỗi RTT đến khi đạt <code>ssthresh</code> (T3 tr.98)."
+    },
+    {
+      "id": "Q132",
+      "chapterId": "ch3",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.84, 100)",
+      "topic": "Kích hoạt Fast Recovery",
+      "prompt": "Trong TCP Reno, bên gửi cần nhận đủ bao nhiêu <strong>duplicate ACK</strong> (ACK trùng lặp) để kích hoạt Fast Retransmit / chuyển sang Fast Recovery (chỉ điền số)?",
+      "expectedAnswer": "3",
+      "acceptedAnswers": [
+        "3",
+        "3 ack",
+        "3 duplicate acks",
+        "3 duplicate ack"
+      ],
+      "placeholder": "Nhập số...",
+      "explanation": "Nhận đủ <strong>3 duplicate ACKs</strong> sau ACK gốc báo hiệu mất 1 segment nhưng mạng vẫn thông, kích hoạt phát lại nhanh và Fast Recovery (T3 tr.84, 101)."
+    },
+    {
+      "id": "Q133",
+      "chapterId": "ch4",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.57)",
+      "topic": "Số host tối đa /24",
+      "prompt": "Một mạng con có prefix <code>/24</code> (Subnet Mask <code>255.255.255.0</code>) cấp phát được tối đa bao nhiêu địa chỉ IP hợp lệ cho <strong>host</strong>?",
+      "expectedAnswer": "254",
+      "acceptedAnswers": [
+        "254",
+        "254 host",
+        "254 hosts"
+      ],
+      "placeholder": "Nhập số host...",
+      "explanation": "Có $h = 32 - 24 = 8$ bit host $\\implies 2^8 - 2 = \\mathbf{254}$ host hợp lệ (trừ Network ID và Broadcast)."
+    },
+    {
+      "id": "Q134",
+      "chapterId": "ch4",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.77–78)",
+      "topic": "Độ dài địa chỉ & Header IPv6",
+      "prompt": "Một địa chỉ IPv6 dài bao nhiêu <strong>bit</strong> (chỉ điền số)?",
+      "expectedAnswer": "128",
+      "acceptedAnswers": [
+        "128",
+        "128 bit",
+        "128 bits"
+      ],
+      "placeholder": "Nhập số bit...",
+      "explanation": "IPv6 dài <strong>128 bit</strong> (= 16 byte), gấp 4 lần chiều dài bit của IPv4 (32 bit), với header cố định 40 byte (T4 tr.77–78)."
+    },
+    {
+      "id": "Q135",
+      "chapterId": "ch4",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.125)",
+      "topic": "Số hop tối đa RIP",
+      "prompt": "Trong giao thức định tuyến <strong>RIP</strong> (Distance Vector), giá trị số hop lớn nhất còn coi là đến được (trước khi <code>16</code> được xem là vô cực) là bao nhiêu?",
+      "expectedAnswer": "15",
+      "acceptedAnswers": [
+        "15",
+        "15 hop",
+        "15 hops"
+      ],
+      "placeholder": "Nhập số hop...",
+      "explanation": "RIP giới hạn tối đa <strong>15 hops</strong>; khoảng cách <code>16 hops</code> đại diện cho vô cực ($\\infty$) (T4 tr.125, 128)."
+    },
+    {
+      "id": "Q136",
+      "chapterId": "ch4",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.59)",
+      "topic": "Giao thức cấp IP động",
+      "prompt": "Tên viết tắt tiếng Anh của giao thức tầng Ứng dụng giúp tự động cấp địa chỉ IP, Subnet Mask, Default Gateway và DNS cho host khi tham gia mạng là gì?",
+      "expectedAnswer": "DHCP",
+      "acceptedAnswers": [
+        "dhcp",
+        "dynamic host configuration protocol"
+      ],
+      "placeholder": "VD: DNS, NAT...",
+      "explanation": "<strong>DHCP</strong> (Dynamic Host Configuration Protocol) chạy qua 4 bước Discover → Offer → Request → ACK trên UDP 67/68 (T4 tr.59–62)."
+    },
+    {
+      "id": "Q137",
+      "chapterId": "ch5",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.41)",
+      "topic": "Độ dài địa chỉ MAC",
+      "prompt": "Một địa chỉ MAC chuẩn trong mạng LAN Ethernet có độ dài bao nhiêu <strong>bit</strong> (chỉ điền số)?",
+      "expectedAnswer": "48",
+      "acceptedAnswers": [
+        "48",
+        "48 bit",
+        "48 bits"
+      ],
+      "placeholder": "Nhập số bit...",
+      "explanation": "Địa chỉ MAC dài <strong>48 bit</strong> (= 6 byte = 12 ký tự hệ thập lục phân) (T5 tr.41)."
+    },
+    {
+      "id": "Q138",
+      "chapterId": "ch5",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.39)",
+      "topic": "Giao thức đa truy cập Wi-Fi",
+      "prompt": "Trong mạng LAN không dây Wi-Fi (IEEE 802.11), giao thức đa truy cập tránh xung đột được sử dụng có tên viết tắt là gì?",
+      "expectedAnswer": "CSMA/CA",
+      "acceptedAnswers": [
+        "csma/ca",
+        "csmaca",
+        "csma ca",
+        "carrier sense multiple access with collision avoidance"
+      ],
+      "placeholder": "VD: CSMA/...",
+      "explanation": "Ethernet có dây dùng <code>CSMA/CD</code> (Collision Detection); Wi-Fi 802.11 dùng <strong>CSMA/CA</strong> (Collision Avoidance) (T5 tr.39)."
+    },
+    {
+      "id": "Q139",
+      "chapterId": "ch5",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.44)",
+      "topic": "Giao thức phân giải IP → MAC",
+      "prompt": "Tên viết tắt tiếng Anh của giao thức dùng để tìm địa chỉ MAC khi đã biết địa chỉ IP của một máy trong cùng mạng LAN là gì?",
+      "expectedAnswer": "ARP",
+      "acceptedAnswers": [
+        "arp",
+        "address resolution protocol"
+      ],
+      "placeholder": "Nhập 3 chữ cái...",
+      "explanation": "<strong>ARP</strong> (Address Resolution Protocol) gửi broadcast Request và nhận unicast Reply trong cùng LAN (T5 tr.44–46)."
+    },
+    {
+      "id": "Q140",
+      "chapterId": "ch5",
+      "type": "fill",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.79–80)",
+      "topic": "Chuẩn gắn thẻ VLAN",
+      "prompt": "Chuẩn IEEE nào được dùng để thêm/xóa thẻ 4 byte (chứa VLAN ID 12-bit) cho các Ethernet frame đi qua cổng Trunk giữa các Switch?",
+      "expectedAnswer": "802.1Q",
+      "acceptedAnswers": [
+        "802.1q",
+        "ieee 802.1q",
+        "8021q"
+      ],
+      "placeholder": "VD: 802.3...",
+      "explanation": "Chuẩn <strong>IEEE 802.1Q</strong> gắn thẻ 4 byte (TPID <code>0x8100</code> + 12-bit VLAN ID + 3-bit ưu tiên) trên cổng Trunk (T5 tr.79–80)."
+    },
+    {
+      "id": "Q141",
+      "chapterId": "ch1",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.48–52)",
+      "topic": "Độ trễ nhiều link (store-and-forward)",
+      "prompt": "Một gói tin dài $L = 1500\\text{ byte}$ đi từ A đến B qua 2 router (gồm 3 liên kết nối tiếp) theo cơ chế store-and-forward:<br>• Link 1: $R_1 = 6\\text{ Mbps},\\; d_{\\text{prop},1} = 1\\text{ ms}$<br>• Link 2: $R_2 = 3\\text{ Mbps},\\; d_{\\text{prop},2} = 2\\text{ ms}$<br>• Link 3: $R_3 = 12\\text{ Mbps},\\; d_{\\text{prop},3} = 3\\text{ ms}$<br>Bỏ qua trễ xử lý và hàng đợi. Tính tổng thời gian (đơn vị <strong>ms</strong>) từ khi bit đầu rời A đến khi bit cuối tới B.",
+      "expectedAnswer": "13",
+      "acceptedAnswers": [
+        "13",
+        "13 ms",
+        "13ms",
+        "13.0",
+        "13,0"
+      ],
+      "unit": "ms",
+      "placeholder": "Nhập kết quả (ms)...",
+      "steps": [
+        "Bước 1 — Đổi đơn vị kích thước gói: $L = 1500 \\times 8 = 12000\\text{ bit}$.",
+        "Bước 2 — Tính trễ truyền trên từng link: $d_{t1} = \\frac{12000}{6\\times 10^6} = 2\\text{ ms}$; $d_{t2} = \\frac{12000}{3\\times 10^6} = 4\\text{ ms}$; $d_{t3} = \\frac{12000}{12\\times 10^6} = 1\\text{ ms}$.",
+        "Bước 3 — Cộng đủ trễ truyền và trễ lan truyền cả 3 link: $d_{\\text{e2e}} = (2 + 4 + 1) + (1 + 2 + 3) = \\mathbf{13\\text{ ms}}$."
+      ]
+    },
+    {
+      "id": "Q142",
+      "chapterId": "ch1",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T1 tr.55–56)",
+      "topic": "Thông lượng chia sẻ đường lõi",
+      "prompt": "Có 4 kết nối tải dữ liệu đồng thời chia sẻ công bằng một đường lõi chung $R = 20\\text{ Mbps}$. Mỗi kết nối có tốc độ truy cập server $R_s = 10\\text{ Mbps}$ và tốc độ truy cập client $R_c = 3\\text{ Mbps}$ (không có nút thắt nào khác). Tính thông lượng tối đa của mỗi kết nối (đơn vị <strong>Mbps</strong>).",
+      "expectedAnswer": "3",
+      "acceptedAnswers": [
+        "3",
+        "3 mbps",
+        "3mbps"
+      ],
+      "unit": "Mbps",
+      "placeholder": "Nhập kết quả (Mbps)...",
+      "steps": [
+        "Bước 1 — Phần băng thông mỗi kết nối nhận được trên đường lõi chia sẻ: $R / n = 20 / 4 = 5\\text{ Mbps}$.",
+        "Bước 2 — Áp dụng công thức nút thắt cổ chai: $T = \\min(R_s,\\; R_c,\\; R/n) = \\min(10,\\; 3,\\; 5) = \\mathbf{3\\text{ Mbps}}$."
+      ]
+    },
+    {
+      "id": "Q143",
+      "chapterId": "ch2",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T2 tr.22–24)",
+      "topic": "HTTP Persistent nhiều object",
+      "prompt": "Trình duyệt tải một trang web gồm <strong>1 file HTML và 4 ảnh</strong> (tổng 5 object cùng server, chưa cache) qua <strong>1 kết nối TCP mới, HTTP Persistent không pipelining</strong>. Biết $\\text{RTT} = 20\\text{ ms}$ và thời gian truyền mỗi object đều là $5\\text{ ms}$ (bỏ qua DNS, TLS, header). Tính tổng thời gian tải xong toàn bộ trang (đơn vị <strong>ms</strong>).",
+      "expectedAnswer": "145",
+      "acceptedAnswers": [
+        "145",
+        "145 ms",
+        "145ms"
+      ],
+      "unit": "ms",
+      "placeholder": "Nhập kết quả (ms)...",
+      "steps": [
+        "Bước 1 — Xác định số RTT: 1 RTT bắt tay mở TCP + 5 RTT gửi lần lượt 5 GET (1 HTML + 4 ảnh) $= 6\\text{ RTT} = 6 \\times 20 = 120\\text{ ms}$.",
+        "Bước 2 — Tổng thời gian truyền 5 object: $5 \\times 5 = 25\\text{ ms}$.",
+        "Bước 3 — Tổng thời gian: $T = 120 + 25 = \\mathbf{145\\text{ ms}}$."
+      ]
+    },
+    {
+      "id": "Q144",
+      "chapterId": "ch3",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3-TCP-2023 tr.10–11 + RFC 6298)",
+      "topic": "EstimatedRTT, DevRTT & TimeoutInterval",
+      "prompt": "Cho $\\text{EstimatedRTT}_{\\text{cũ}} = 100\\text{ ms}$, $\\text{DevRTT}_{\\text{cũ}} = 10\\text{ ms}$, $\\alpha = 0{,}125$, $\\beta = 0{,}25$. Nhận được mẫu đo mới $\\text{SampleRTT} = 120\\text{ ms}$. Quy ước tính DevRTT theo $E_{\\text{cũ}}$ (chuẩn RFC 6298). Tính <strong><code>TimeoutInterval</code> mới</strong> (đơn vị <strong>ms</strong>).",
+      "expectedAnswer": "152.5",
+      "acceptedAnswers": [
+        "152.5",
+        "152,5",
+        "152.5 ms",
+        "152,5 ms",
+        "152.5ms"
+      ],
+      "unit": "ms",
+      "placeholder": "VD: 120.5",
+      "steps": [
+        "Bước 1 — Cập nhật DevRTT (dùng $E_{\\text{cũ}} = 100$): $D_{\\text{mới}} = (1 - 0{,}25)\\times 10 + 0{,}25\\times |120 - 100| = 7{,}5 + 5 = 12{,}5\\text{ ms}$.",
+        "Bước 2 — Cập nhật EstimatedRTT: $E_{\\text{mới}} = (1 - 0{,}125)\\times 100 + 0{,}125\\times 120 = 87{,}5 + 15 = 102{,}5\\text{ ms}$.",
+        "Bước 3 — Tính TimeoutInterval: $\\text{Timeout} = E_{\\text{mới}} + 4\\times D_{\\text{mới}} = 102{,}5 + 4\\times 12{,}5 = \\mathbf{152{,}5\\text{ ms}}$."
+      ]
+    },
+    {
+      "id": "Q145",
+      "chapterId": "ch3",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.88, 97)",
+      "topic": "Ngân sách gửi TCP theo min(cwnd, rwnd)",
+      "prompt": "Một bên gửi TCP đang có <code>cwnd = 18 MSS</code>, <code>rwnd = 12 MSS</code> (với <code>MSS = 1000 byte</code>) và hiện đã gửi <code>4000 byte</code> chưa được ACK. Bên gửi còn được phát thêm tối đa bao nhiêu <strong>byte</strong> dữ liệu mới ngay lúc này?",
+      "expectedAnswer": "8000",
+      "acceptedAnswers": [
+        "8000",
+        "8000 byte",
+        "8000 bytes",
+        "8000b"
+      ],
+      "unit": "byte",
+      "placeholder": "Nhập số byte...",
+      "steps": [
+        "Bước 1 — Cửa sổ gửi hiệu dụng: $W_{\\text{eff}} = \\min(\\text{cwnd}, \\text{rwnd}) = \\min(18, 12)\\text{ MSS} = 12 \\times 1000 = 12000\\text{ byte}$.",
+        "Bước 2 — Trừ lượng dữ liệu đã gửi chưa ACK: $12000 - 4000 = \\mathbf{8000\\text{ byte}}$."
+      ]
+    },
+    {
+      "id": "Q146",
+      "chapterId": "ch3",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T3 tr.98–102)",
+      "topic": "TCP Reno — Đếm segment gửi ở RTT thứ mấy",
+      "prompt": "Một kết nối TCP Reno bắt đầu tại <code>t = 1</code> với <code>ssthresh = 8</code> (không mất gói trong 10 RTT đầu), nên giá trị <code>cwnd</code> từ <code>t = 1..10</code> là: <code>1, 2, 4, 8, 9, 10, 11, 12, 13, 14</code>. Hỏi <strong>Segment thứ 40</strong> được gửi tại <strong>RTT thứ mấy</strong> (chỉ điền số)?",
+      "expectedAnswer": "7",
+      "acceptedAnswers": [
+        "7",
+        "rtt 7",
+        "rtt7"
+      ],
+      "unit": "RTT",
+      "placeholder": "Nhập số thứ tự RTT...",
+      "steps": [
+        "Bước 1 — Cộng dồn số segment gửi qua từng RTT: <code>t=1</code>: 1 | <code>t=2</code>: 3 | <code>t=3</code>: 7 | <code>t=4</code>: 15 | <code>t=5</code>: 24 | <code>t=6</code>: 34 | <code>t=7</code>: 45.",
+        "Bước 2 — Vì $34 < 40 \\le 45$, các segment từ 35 đến 45 (gồm segment thứ 40) được gửi tại <strong>RTT 7</strong>."
+      ]
+    },
+    {
+      "id": "Q147",
+      "chapterId": "ch4",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.54–57)",
+      "topic": "Tìm địa chỉ Broadcast Subnet",
+      "prompt": "Cho địa chỉ IP <code>198.51.100.173</code> với Subnet Mask <code>255.255.255.224</code> (<code>/27</code>). Hãy xác định <strong>địa chỉ Broadcast</strong> của mạng con chứa IP này.",
+      "expectedAnswer": "198.51.100.191",
+      "acceptedAnswers": [
+        "198.51.100.191",
+        "198.51.100.191/27"
+      ],
+      "placeholder": "VD: 198.51.100.xxx",
+      "steps": [
+        "Bước 1 — Octet biến thiên là octet 4 (<code>224</code>) $\\implies$ bước nhảy $\\Delta = 256 - 224 = 32$.",
+        "Bước 2 — Tìm bội của 32 gần 173 nhất không vượt quá nó: $5 \\times 32 = 160 \\implies$ Network ID = <code>198.51.100.160</code>.",
+        "Bước 3 — Địa chỉ Broadcast: $160 + 32 - 1 = 191 \\implies$ <strong><code>198.51.100.191</code></strong>."
+      ]
+    },
+    {
+      "id": "Q148",
+      "chapterId": "ch4",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.54–57)",
+      "topic": "Thiết kế khối IP tổng (VLSM)",
+      "prompt": "Một doanh nghiệp có 3 Router nối nối tiếp (2 đường liên kết giữa các router) và 3 mạng LAN cần lần lượt <strong>260 host</strong>, <strong>260 host</strong> và <strong>120 host</strong> (chưa tính cổng router). Cần một khối IP tổng có <strong>prefix dài nhất (nhỏ nhất nhưng đủ)</strong> là <code>/x</code>. Giá trị <strong><code>/x</code></strong> là bao nhiêu (VD: <code>/20</code>)?",
+      "expectedAnswer": "/21",
+      "acceptedAnswers": [
+        "/21",
+        "21"
+      ],
+      "placeholder": "VD: /22",
+      "steps": [
+        "Bước 1 — Tính số địa chỉ từng subnet (cộng 1 cổng router cho mỗi LAN): LAN 1 ($261$ IP $\\to$ <code>/23</code> = 512), LAN 2 ($261$ IP $\\to$ <code>/23</code> = 512), LAN 3 ($121$ IP $\\to$ <code>/25</code> = 128), 2 link router–router ($2 \\times 4 = 8$).",
+        "Bước 2 — Tổng tối thiểu $= 512 + 512 + 128 + 8 = 1160$ địa chỉ.",
+        "Bước 3 — Vì $2^{10} = 1024 < 1160 < 2048 = 2^{11} \\implies$ cần 11 bit host $\\implies$ prefix $32 - 11 = \\mathbf{/21}$."
+      ]
+    },
+    {
+      "id": "Q149",
+      "chapterId": "ch4",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.50–51)",
+      "topic": "Phân mảnh IPv4 xuôi (bẫy chia hết cho 8)",
+      "prompt": "Một IP Datagram dài <strong>4500 byte</strong> (IP header 20 byte) đi qua liên kết có <strong>MTU = 1400 byte</strong>. Hãy tính <strong>Total Length (byte) của mảnh cuối cùng</strong>.",
+      "expectedAnswer": "372",
+      "acceptedAnswers": [
+        "372",
+        "372 byte",
+        "372 bytes",
+        "372b"
+      ],
+      "unit": "byte",
+      "placeholder": "Nhập Total Length mảnh cuối...",
+      "steps": [
+        "Bước 1 — Payload gốc $= 4500 - 20 = 4480\\text{ byte}$.",
+        "Bước 2 — Payload tối đa mỗi mảnh đầu/giữa (bắt buộc chia hết cho 8): $P_{\\max} = \\lfloor (1400 - 20)/8 \\rfloor \\times 8 = \\lfloor 1380/8 \\rfloor \\times 8 = 172 \\times 8 = 1376\\text{ byte}$.",
+        "Bước 3 — Số mảnh: $3 \\times 1376 = 4128 < 4480 \\implies$ cần 4 mảnh. Payload mảnh 4 $= 4480 - 4128 = 352\\text{ byte}$.",
+        "Bước 4 — Total Length mảnh cuối (cộng 20B IP header) $= 352 + 20 = \\mathbf{372\\text{ byte}}$."
+      ]
+    },
+    {
+      "id": "Q150",
+      "chapterId": "ch4",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.50–51)",
+      "topic": "Phân mảnh IPv4 ngược",
+      "prompt": "Một IP Datagram gốc (header 20 byte) bị phân mảnh qua router. Mảnh thứ <strong>4</strong> (mảnh cuối, <code>MF = 0</code>) có <code>Total Length = 840 byte</code> và <code>Fragment Offset = 555</code>. Hãy tính tổng kích thước phần <strong>Payload của IP Datagram gốc</strong> (đơn vị <strong>byte</strong>).",
+      "expectedAnswer": "5260",
+      "acceptedAnswers": [
+        "5260",
+        "5260 byte",
+        "5260 bytes",
+        "5260b"
+      ],
+      "unit": "byte",
+      "placeholder": "Nhập tổng payload gốc...",
+      "steps": [
+        "Bước 1 — Tổng payload của 3 mảnh đứng trước mảnh 4: $B_{\\text{trước}} = 555 \\times 8 = 4440\\text{ byte}$ (suy ra mỗi mảnh trước 1480 B, $\\text{MTU} = 1500\\text{ B}$).",
+        "Bước 2 — Payload của mảnh thứ 4: $P_4 = 840 - 20 = 820\\text{ byte}$.",
+        "Bước 3 — Tổng Payload gốc $= 4440 + 820 = \\mathbf{5260\\text{ byte}}$."
+      ]
+    },
+    {
+      "id": "Q151",
+      "chapterId": "ch4",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T4 tr.91–95)",
+      "topic": "Thuật toán Dijkstra — Tính chi phí ngắn nhất",
+      "prompt": "Cho đồ thị vô hướng 6 router <code>{u, v, w, x, y, z}</code> với các cạnh: <code>(u,v)=4, (u,w)=2, (u,x)=6, (v,w)=5, (v,y)=2, (w,x)=2, (w,y)=7, (x,y)=4, (x,z)=6, (y,z)=3</code>. Chạy Dijkstra từ <code>u</code>, tính <strong>chi phí đường đi ngắn nhất từ <code>u</code> đến <code>z</code></strong>.",
+      "expectedAnswer": "9",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "placeholder": "Nhập tổng chi phí...",
+      "steps": [
+        "Bước 0 ($N'=\\{u\\}$): $D(v)=4(u),\\; D(w)=2(u),\\; D(x)=6(u),\\; D(y)=\\infty,\\; D(z)=\\infty$.",
+        "Bước 1 (chọn $w=2$): cập nhật $D(x)=\\min(6, 2+2)=4(w),\\; D(y)=2+7=9(w)$.",
+        "Bước 2 (chọn $v=4$): cập nhật $D(y)=\\min(9, 4+2)=6(v)$.",
+        "Bước 3 (chọn $x=4$): cập nhật $D(z)=4+6=10(x)$.",
+        "Bước 4 (chọn $y=6$): cập nhật $D(z)=\\min(10, 6+3)=\\mathbf{9}(y)$. Tuyến ngắn nhất: $u \\to v \\to y \\to z$ (chi phí 9, link đầu tiên <code>(u,v)</code>)."
+      ]
+    },
+    {
+      "id": "Q152",
+      "chapterId": "ch5",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.15–16)",
+      "topic": "Tính mã kiểm tra CRC (XOR)",
+      "prompt": "Cho chuỗi dữ liệu $D = \\texttt{11010110}$ và bộ sinh $G = \\texttt{1011}$. Hãy thực hiện phép chia modulo 2 (XOR) để tìm chuỗi 3 bit phần dư <strong>CRC ($R$)</strong>.",
+      "expectedAnswer": "111",
+      "acceptedAnswers": [
+        "111"
+      ],
+      "placeholder": "Nhập chuỗi 3 bit...",
+      "steps": [
+        "Bước 1 — $G$ dài 4 bit $\\implies r = 3$. Ghép 3 bit 0 vào cuối $D$: $D\\cdot 2^3 = \\texttt{11010110000}$.",
+        "Bước 2 — Chia XOR từng bước với <code>1011</code>: <code>1101⊕1011=0110</code> → <code>1100⊕1011=0111</code> → <code>1111⊕1011=0100</code> → <code>1001⊕1011=0010</code> → hạ 0: <code>0100</code> (XOR 0) → <code>1000⊕1011=0011</code> → hạ 0: <code>0110</code> (XOR 0) → <code>1100⊕1011=0111</code>.",
+        "Bước 3 — 3 bit dư cuối cùng là $R = \\mathbf{\\texttt{111}}$ (khung gửi <code>11010110111</code>)."
+      ]
+    },
+    {
+      "id": "Q153",
+      "chapterId": "ch5",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.13)",
+      "topic": "Xác định tọa độ bit lỗi Parity 2D",
+      "prompt": "Cho ma trận dữ liệu 4×5 dùng <strong>Even Parity 2 chiều</strong> như bảng bên dưới (tối đa 1 bit lỗi). Hãy nhập tọa độ bit lỗi theo dạng <code>Hàng X, Cột Y</code> (VD: <code>1, 3</code>):",
+      "table": {
+        "headers": [
+          "Hàng",
+          "C1 C2 C3 C4 C5",
+          "Parity hàng"
+        ],
+        "rows": [
+          [
+            "Hàng 1",
+            "1 1 0 0 1",
+            "1"
+          ],
+          [
+            "Hàng 2",
+            "0 1 1 1 1",
+            "1"
+          ],
+          [
+            "Hàng 3",
+            "1 0 1 1 0",
+            "1"
+          ],
+          [
+            "Hàng 4",
+            "0 0 0 1 1",
+            "0"
+          ],
+          [
+            "Parity cột",
+            "0 0 0 0 1",
+            "1"
+          ]
+        ]
+      },
+      "expectedAnswer": "Hàng 2, Cột 4",
+      "acceptedAnswers": [
+        "hang 2 cot 4",
+        "hàng 2 cột 4",
+        "hàng 2, cột 4",
+        "2 4",
+        "2,4",
+        "2, 4",
+        "h2c4",
+        "(2,4)"
+      ],
+      "placeholder": "VD: 1, 3 hoặc Hàng 1, Cột 3",
+      "steps": [
+        "Bước 1 — Đếm bit 1 từng hàng (gồm parity cuối): H1=4, <strong>H2=5 (lẻ!)</strong>, H3=4, H4=2 $\\implies$ Hàng lỗi = <strong>2</strong>.",
+        "Bước 2 — Đếm bit 1 từng cột (gồm parity cuối): C1=2, C2=2, C3=2, <strong>C4=3 (lẻ!)</strong>, C5=4 $\\implies$ Cột lỗi = <strong>4</strong>.",
+        "Bước 3 — Tọa độ bit lỗi là <strong>Hàng 2, Cột 4</strong> (sửa bit <code>1 → 0</code>)."
+      ]
+    },
+    {
+      "id": "Q154",
+      "chapterId": "ch5",
+      "type": "calc",
+      "sourceKind": "custom",
+      "sourceRef": "Tự soạn (T5 tr.32–33)",
+      "topic": "Hiệu suất CSMA/CD",
+      "prompt": "Một mạng LAN Ethernet chạy CSMA/CD có độ trễ lan truyền tối đa $t_{\\text{prop}} = 2\\,\\mu\\text{s}$ và thời gian truyền frame lớn nhất $t_{\\text{trans}} = 40\\,\\mu\\text{s}$. Tính hiệu suất cực đại của CSMA/CD (nhập dưới dạng phần trăm làm tròn đến số nguyên, VD: <code>75%</code>).",
+      "expectedAnswer": "80%",
+      "acceptedAnswers": [
+        "80%",
+        "80",
+        "0.8",
+        "0,8"
+      ],
+      "unit": "%",
+      "placeholder": "VD: 75%",
+      "steps": [
+        "Bước 1 — Áp dụng công thức hiệu suất CSMA/CD (T5 tr.33): $\\eta = \\dfrac{1}{1 + 5\\,t_{\\text{prop}}/t_{\\text{trans}}}$.",
+        "Bước 2 — Thay số: $5 \\times 2 / 40 = 10 / 40 = 0{,}25 \\implies \\eta = \\dfrac{1}{1 + 0{,}25} = \\dfrac{1}{1{,}25} = 0{,}8 = \\mathbf{80\\%}$."
+      ]
+    }
+  ]
+}

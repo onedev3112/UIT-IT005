@@ -1,0 +1,26 @@
+{
+  "name": "IT005 — Ôn thi Cuối kỳ Nhập môn Mạng máy tính (UIT)",
+  "short_name": "IT005 UIT",
+  "description": "Web App PWA ôn thi cuối kỳ môn Nhập môn Mạng máy tính (IT005 - UIT): 13 video bài giảng đồng bộ lý thuyết, 154 câu hỏi 4 dạng và thi thử chuẩn 40 câu / 75 phút.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "lang": "vi",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

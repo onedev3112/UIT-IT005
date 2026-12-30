@@ -1,0 +1,644 @@
+{
+  "meta": {
+    "courseCode": "IT005",
+    "courseName": "Nhập môn Mạng máy tính (UIT)",
+    "subtitle": "Hệ thống ôn thi Cuối kỳ chuẩn giới hạn & cấu trúc đề UIT",
+    "playlistUrl": "https://youtube.com/playlist?list=PLR_lAgRntVcPuIvmWH2ygocb0zJJTkA-n",
+    "playlistTitle": "Nhập môn mạng máy tính (IT005 - UIT)",
+    "examFormat": {
+      "totalQuestions": 40,
+      "durationMinutes": 75,
+      "distribution": {
+        "ch1": 2,
+        "ch2": 4,
+        "ch3": 6,
+        "ch4": 17,
+        "ch5": 11
+      },
+      "note": "Cấu trúc đề thi cuối kỳ chuẩn UIT: 40 câu trắc nghiệm / 75 phút (Ch1–3: 10–15 câu; Ch4–5: 25–30 câu)."
+    },
+    "scopeSummary": {
+      "included": [
+        "Chương 1: 1.4 Hiệu năng (trễ, mất gói, thông lượng) & 1.5 Mô hình phân tầng (5 tầng Internet, đóng/mở gói).",
+        "Chương 2: 2.1 Nguyên lý ứng dụng, 2.2 Web/HTTP, 2.3 E-mail/SMTP/POP3/IMAP, 2.4 DNS.",
+        "Chương 3 (Thi hết): 3.1 Dịch vụ vận chuyển, 3.2 Mux/Demux, 3.3 UDP & Checksum, 3.4 RDT khái quát + GBN/SR, 3.5 TCP (Seq/ACK, RTT/DevRTT, Flow control, Handshake/FIN), 3.6 TCP Điều khiển tắc nghẽn (Reno).",
+        "Chương 4: 4.1–4.2 Tổng quan, Router (Routing vs Forwarding, LPM), 4.3 IP (IPv4, Private/Public, Classful, Subnet/CIDR, NAT, DHCP, IPv6 cơ bản, Phân mảnh), 4.4 Routing (Dijkstra, DV/Bellman-Ford, OSPF/RIP), 4.5 ICMP.",
+        "Chương 5: 5.2 Phát hiện/sửa lỗi (Parity 2D, Checksum, CRC), 5.3 Đa truy cập (phân biệt 3 nhóm, trọng tâm CSMA/CD & CSMA/CA, ALOHA), 5.4 LAN (MAC, ARP, Ethernet, Switch tự học, truy vết MAC/IP, Domain, VLAN)."
+      ],
+      "excluded": [
+        "Ch1: 1.1–1.3 (không ôn riêng).",
+        "Ch2: 2.5 Socket programming (bỏ phần lập trình mã socket).",
+        "Ch3: Không bắt thuộc FSM chi tiết của rdt; loại QUIC / HTTP3.",
+        "Ch4: Loại Virtual Circuit (VC), Switching fabric/WFQ chi tiết, SDN/OpenFlow, SNMP/NETCONF/YANG, Broadcast/Multicast routing, BGP chi tiết.",
+        "Ch5: Loại 5.5 (chỉ đọc thêm), DOCSIS và các câu cáp/đầu nối vật lý cũ (10BASE-T, RJ-45, cáp chéo/thẳng, 7 tầng OSI)."
+      ]
+    },
+    "sourceCodes": {
+      "T1": "[BHT CNPM] NMMMT_Chương1_Giới thiệu.pdf (69 tr.)",
+      "T2": "[BHT CNPM] NMMMT_Chương 2 _Tầng ứng dụng.pdf (105 tr.)",
+      "T3": "[BHT CNPM] NMMMT_Chương 3_Tầng vận chuyển.pdf (109 tr.)",
+      "T3-TCP-2023": "Chapter_3_2023_3.6 TCP_1st.pdf (16 tr.)",
+      "T4": "Chương 4 - Tầng Network.pdf / [BHT CNPM] Chương 4 (172 tr.)",
+      "LMS4_SUBNET": "LMS/IT005 - Chương 4 - Chia mạng con (sx).pdf (14 tr.)",
+      "LMS4_SUBNET_BT": "LMS/IT005 - Chương 4 - Ví dụ và bài tập Chia mạng con (sx).pdf (12 tr.)",
+      "T5": "[BHT CNPM] NMMMT_Chương 5_Tầng liên kết.pdf (90 tr.) & bản đầy đủ 119 tr.",
+      "LMS5_1": "LMS/5.1 - Tang Lien ket - Gioi thieu.pdf (9 tr.)",
+      "LMS5_2": "LMS/5.2 - Tang Lien ket - Phat hien va sua loi.pdf (6 tr.)",
+      "LMS5_3": "LMS/5.3 - Tang Lien ket - Giao thuc da truy cap.pdf (19 tr.)",
+      "LMS5_4": "LMS/5.4 - Tang Lien ket - Mang LAN.pdf (33 tr.)",
+      "BS": "Nguồn chuẩn bổ sung làm rõ (RFC / Kurose & Ross / lệnh thực hành Windows-Linux)"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "number": 1,
+      "short": "Ch1",
+      "title": "Chương 1: Hiệu năng & Chồng giao thức",
+      "scopeTag": "1.4 – 1.5 (Giao thoa GK)",
+      "weight": "2–3 câu trong đề 40 câu",
+      "color": "#0ea5e9",
+      "description": "Độ trễ 4 thành phần, mất gói, thông lượng nút thắt cổ chai, store-and-forward và mô hình 5 tầng Internet."
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "short": "Ch2",
+      "title": "Chương 2: Tầng Ứng dụng",
+      "scopeTag": "2.1 – 2.4 (Bỏ 2.5 code socket)",
+      "weight": "4–5 câu trong đề 40 câu",
+      "color": "#8b5cf6",
+      "description": "Client–Server/P2P, HTTP (request/response, status code, cookie, cache, RTT), Mail (SMTP/POP3/IMAP) và DNS."
+    },
+    {
+      "id": "ch3",
+      "number": 3,
+      "short": "Ch3",
+      "title": "Chương 3: Tầng Vận chuyển & Tắc nghẽn TCP",
+      "scopeTag": "3.1 – 3.6 Thi hết (Trọng tâm 3.6)",
+      "weight": "6–8 câu trong đề 40 câu",
+      "color": "#f59e0b",
+      "description": "Mux/Demux, UDP/Checksum, khái quát RDT & GBN/SR, TCP Seq/ACK/RTT/rwnd/Handshake và TCP Reno Congestion Control."
+    },
+    {
+      "id": "ch4",
+      "number": 4,
+      "short": "Ch4",
+      "title": "Chương 4: Tầng Mạng (Network Layer)",
+      "scopeTag": "4.1 – 4.5 (TRỌNG TÂM CK)",
+      "weight": "15–18 câu trong đề 40 câu",
+      "color": "#2563eb",
+      "description": "Router & LPM, IPv4, Subnetting/CIDR/VLSM, Phân mảnh IP, NAT, DHCP, IPv6 cơ bản, Dijkstra, Bellman-Ford, OSPF/RIP & ICMP."
+    },
+    {
+      "id": "ch5",
+      "number": 5,
+      "short": "Ch5",
+      "title": "Chương 5: Tầng Liên kết & Mạng LAN",
+      "scopeTag": "5.2 – 5.4 (TRỌNG TÂM CK)",
+      "weight": "10–12 câu trong đề 40 câu",
+      "color": "#10b981",
+      "description": "Parity 2D, CRC (XOR), Đa truy cập (CSMA/CD, CSMA/CA, ALOHA), MAC, ARP, Ethernet, Switch tự học, truy vết MAC/IP, Domain & VLAN."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L01",
+      "order": 1,
+      "chapterId": "ch1",
+      "title": "Buổi 1: Hiệu năng mạng (Độ trễ, Thông lượng) & Mô hình 5 tầng",
+      "videoId": "PeuTbkeCagU",
+      "duration": "126:17",
+      "videoTitle": "Buổi 1. Giới thiệu - Nhập môn mạng máy tính (IT005 - UIT).",
+      "priority": "Giao thoa GK",
+      "bigPicture": "Để dữ liệu đi từ máy bạn tới máy chủ Google, gói tin phải qua nhiều chặng (link) và bị chậm do 4 nguyên nhân chính. Đồng thời, cả hệ thống Internet được chia thành 5 tầng độc lập để mỗi tầng lo đúng một nhiệm vụ đóng gói/mở gói.",
+      "corePoints": [
+        "<strong>4 loại độ trễ tại một nút (Nodal Delay):</strong> Trễ xử lý ($d_{\\text{proc}}$: kiểm tra header, chọn cổng ra), trễ hàng đợi ($d_{\\text{queue}}$: chờ trong bộ đệm khi cổng ra bận), trễ truyền ($d_{\\text{trans}}$: thời gian đẩy hết $L$ bit lên đường truyền tốc độ $R$), trễ lan truyền ($d_{\\text{prop}}$: thời gian tín hiệu chạy hết quãng đường $d$ với tốc độ $s$).",
+        "<strong>Store-and-forward & Mất gói (Packet Loss):</strong> Router phải nhận <em>đủ toàn bộ gói</em> rồi mới bắt đầu phát sang liên kết kế tiếp. Khi cường độ lưu lượng $\\rho = La/R$ tiến gần hoặc vượt 1, hàng đợi hữu hạn bị đầy và gói đến mới bị loại bỏ (drop).",
+        "<strong>Thông lượng (Throughput):</strong> Là tốc độ truyền dữ liệu hữu ích thực tế từ đầu đến cuối; bị giới hạn bởi liên kết chậm nhất trên đường đi (nút thắt cổ chai — bottleneck link).",
+        "<strong>Chồng giao thức Internet 5 tầng & PDU:</strong> Application (<em>Message</em>) $\\rightarrow$ Transport (<em>Segment</em>) $\\rightarrow$ Network (<em>Datagram/Packet</em>) $\\rightarrow$ Link (<em>Frame</em>) $\\rightarrow$ Physical (<em>Bit</em>).",
+        "<strong>Tầng xử lý theo thiết bị:</strong> Host xử lý đủ 5 tầng; <strong>Switch</strong> tầng 2 xử lý đến Link (Frame); <strong>Router</strong> tầng 3 xử lý đến Network (Datagram)."
+      ],
+      "formulas": [
+        {
+          "name": "Đổi đơn vị chuẩn",
+          "expr": "$1\\text{ byte} = 8\\text{ bit},\\; 1\\text{ Mbps} = 10^6\\text{ bit/s},\\; 1\\text{ km} = 1000\\text{ m},\\; 1\\text{ s} = 1000\\text{ ms}$",
+          "note": "Phân biệt bps (bit/s) với B/s (byte/s)."
+        },
+        {
+          "name": "Trễ truyền & Trễ lan truyền",
+          "expr": "$d_{\\text{trans}} = \\dfrac{L}{R}, \\quad d_{\\text{prop}} = \\dfrac{d}{s}$",
+          "note": "$L$ tính theo bit, $R$ theo bit/s, $d$ theo m, $s$ theo m/s."
+        },
+        {
+          "name": "Một gói qua nhiều link (store-and-forward)",
+          "expr": "$d_{\\text{e2e}} = \\sum \\dfrac{L}{R_i} + \\sum \\dfrac{d_i}{s_i}$",
+          "note": "Khi bỏ qua $d_{\\text{proc}}$ và $d_{\\text{queue}}$. Với $n$ chặng giống nhau: $n(L/R + d/s)$."
+        },
+        {
+          "name": "Thông lượng đường nối tiếp",
+          "expr": "$T = \\min(R_1, R_2, \\dots, R_n)$",
+          "note": "Nếu $k$ luồng chia đều một liên kết chung $R$, phần mỗi luồng là $R/k$."
+        }
+      ],
+      "sources": [
+        "T1 tr.46–56 (1.4 Hiệu năng: độ trễ, cường độ lưu lượng, thông lượng)",
+        "T1 tr.58–67 (1.5 Mô hình 5 tầng Internet, đóng gói/mở gói, thiết bị)"
+      ],
+      "traps": [
+        "<strong>Bẫy đổi đơn vị:</strong> Quên nhân 8 khi đề cho kích thước theo Byte/MB nhưng tốc độ theo Mbps. (Chú ý: đề gốc CK-DE2 C19 bị lỗi tác giả quên nhân 8 nên đã loại khỏi bộ chấm tự động.)",
+        "<strong>Bẫy 'bit đầu tiên' vs 'toàn bộ gói' qua 1 router (store-and-forward):</strong> Với 1 router (2 link) bỏ $d_{\\text{prop}}$, bit cuối đến router mất $L/R$; ngay lúc đó router đẩy bit đầu sang B $\\Rightarrow$ <em>bit đầu tiên</em> đến B chỉ mất $1 \\times L/R$, còn <em>toàn bộ gói</em> đến B mất $2 \\times L/R$ (CK-DE1 C31).",
+        "<strong>Lỗi dịch ở CK22 C28:</strong> Ghi 'trễ hai chiều (end-to-end)' thực chất là trễ một chiều đầu–cuối ($10\\text{ Mb}/4\\text{ Mbps} = 2{,}5\\text{ s}$).",
+        "<strong>Phạm vi:</strong> Mục 1.1–1.3 không cần ôn riêng theo giới hạn cuối kỳ; chỉ cần nhớ 1.4 và 1.5."
+      ]
+    },
+    {
+      "id": "L02",
+      "order": 2,
+      "chapterId": "ch2",
+      "title": "Buổi 2.1: Nguyên lý ứng dụng mạng & Chọn dịch vụ TCP/UDP",
+      "videoId": "kGgsLH568qI",
+      "duration": "11:24",
+      "videoTitle": "Session 2.1. Application Layer - Part 1.1 | IT005 - UIT.",
+      "priority": "Giao thoa GK",
+      "bigPicture": "Ứng dụng mạng thực chất là các tiến trình (process) chạy trên hai host giao tiếp với nhau qua cánh cửa gọi là socket. Để gửi đúng ứng dụng trên đúng máy, ta cần cặp địa chỉ IP + số hiệu cổng (port).",
+      "corePoints": [
+        "<strong>Kiến trúc Client–Server vs P2P:</strong> Trong Client–Server, Server luôn bật, có IP cố định và phục vụ yêu cầu; Client khởi tạo liên lạc, không giao tiếp trực tiếp với nhau. Trong P2P (Peer-to-Peer), các peer vừa yêu cầu vừa cung cấp tài nguyên (tính tự mở rộng — self-scalability).",
+        "<strong>Host, Process và Socket:</strong> Host là máy đầu cuối; Process là chương trình đang chạy; <strong>Socket</strong> là giao diện giữa tầng Ứng dụng và tầng Vận chuyển.",
+        "<strong>Định danh tiến trình:</strong> Địa chỉ <strong>IP (32-bit)</strong> định danh host + <strong>Số cổng (Port, 16-bit)</strong> định danh đúng tiến trình/dịch vụ trên host đó.",
+        "<strong>4 nhu cầu của ứng dụng:</strong> Mất mát dữ liệu (Data loss), Độ nhạy thời gian (Timing — như Audio/Video thời gian thực, game), Thông lượng (Throughput), Bảo mật (Security).",
+        "<strong>Chọn dịch vụ vận chuyển:</strong> <strong>TCP</strong> (tin cậy, kiểm soát luồng/tắc nghẽn, hướng kết nối — nhưng <em>không</em> bảo đảm độ trễ, thông lượng tối thiểu hay tự mã hóa); <strong>UDP</strong> (không kết nối, ít overhead, không bảo đảm tin cậy). Bảo mật web dùng thêm <strong>TLS</strong>."
+      ],
+      "formulas": [
+        {
+          "name": "Bảng cổng mặc định hay ra thi",
+          "expr": "$\\text{HTTP}: \\text{TCP } 80,\\; \\text{HTTPS}: \\text{TCP } 443,\\; \\text{FTP}: \\text{TCP } 21/20,\\; \\text{Telnet}: \\text{TCP } 23$",
+          "note": "Cổng dịch vụ phía server; client dùng cổng nguồn tạm thời."
+        }
+      ],
+      "sources": [
+        "T2 tr.3–15 (2.1 Nguyên lý ứng dụng mạng, Client–Server/P2P, Socket, nhu cầu dịch vụ)",
+        "BS: Bảng cổng dịch vụ chuẩn IANA (HTTPS 443, IMAP 143)"
+      ],
+      "traps": [
+        "<strong>TCP tin cậy $\\neq$ TCP tự mã hóa:</strong> TCP chỉ bảo đảm dữ liệu đến đủ và đúng thứ tự; muốn mã hóa phải dùng TLS (HTTPS).",
+        "<strong>Bẫy cổng Telnet:</strong> Telnet dùng <strong>TCP port 23</strong> (không phải UDP — CK05 C5).",
+        "<strong>Phạm vi:</strong> Bỏ hẳn mục 2.5 lập trình mã socket (không cần học code Python/Java socket)."
+      ]
+    },
+    {
+      "id": "L03",
+      "order": 3,
+      "chapterId": "ch2",
+      "title": "Buổi 2.2: Web & HTTP — Thông điệp, Cookie, Cache & RTT",
+      "videoId": "1rAfkpMF3TE",
+      "duration": "127:00",
+      "videoTitle": "Buổi 2.2. Tầng ứng dụng - Phần 1.2 | Application Layer - Part 1.2 | IT005 - UIT.",
+      "priority": "Giao thoa GK",
+      "bigPicture": "HTTP là giao thức không trạng thái (stateless) hoạt động theo mô hình Request/Response trên nền TCP. Để giải quyết việc nhớ phiên người dùng ta có Cookie; để giảm độ trễ và băng thông ta có Web Cache và Conditional GET (mã 304).",
+      "corePoints": [
+        "<strong>Web, Object & URL:</strong> Một trang web gồm 1 file HTML cơ sở + các object tham chiếu (ảnh, CSS, JS). URL có dạng <code>scheme://host[:port]/path</code>; nếu ghi rõ <code>:5000</code> thì truy cập cổng không mặc định do server chỉ định (CK-DE2 C8).",
+        "<strong>HTTP Request & Response:</strong> Request gồm dòng yêu cầu (<code>GET /path HTTP/1.1</code>), các header (<code>Host</code>, <code>User-Agent</code>, <code>Connection</code>, <code>Authorization</code>, <code>If-Modified-Since</code>), dòng trống và body. Response gồm dòng trạng thái (<code>HTTP/1.1 200 OK</code>), header (<code>Content-Length</code> chỉ đo byte <em>body</em>, <code>Last-Modified</code>, <code>Set-Cookie</code>) và body.",
+        "<strong>Các mã trạng thái trọng tâm:</strong> <code>200 OK</code> (thành công), <code>301 Moved Permanently</code> (chuyển URL vĩnh viễn xem <code>Location</code>), <code>304 Not Modified</code> (bản cache còn hợp lệ, <em>không gửi lại body</em>), <code>400 Bad Request</code>, <code>404 Not Found</code>, <code>502 Bad Gateway</code>, <code>505 HTTP Version Not Supported</code>.",
+        "<strong>Non-persistent vs Persistent HTTP:</strong> Non-persistent truyền tối đa 1 object / 1 kết nối TCP (HTTP/1.0 mặc định). Persistent tái sử dụng 1 TCP cho nhiều object cùng server (HTTP/1.1 mặc định).",
+        "<strong>Cookie vs Web Cache (Proxy):</strong> <strong>Cookie</strong> duy trì trạng thái phiên (giỏ hàng, đăng nhập) qua <code>Set-Cookie</code> (server gửi) và <code>Cookie</code> (client gửi lại). <strong>Web Cache</strong> lưu bản sao nội dung để giảm độ trễ và lưu lượng ra Internet (proxy vừa là server với browser, vừa là client với origin)."
+      ],
+      "formulas": [
+        {
+          "name": "1 object qua TCP mới (bỏ TLS/DNS/header)",
+          "expr": "$T = 2\\,\\text{RTT} + t_{\\text{object}}$",
+          "note": "1 RTT mở TCP + 1 RTT gửi GET/nhận byte đầu + thời gian truyền object."
+        },
+        {
+          "name": "Persistent tuần tự (1 HTML + m object, 1 TCP mới)",
+          "expr": "$T = (m + 2)\\,\\text{RTT} + \\sum t_i$",
+          "note": "1 RTT mở TCP + (m+1) RTT yêu cầu tuần tự + tổng thời gian truyền."
+        }
+      ],
+      "sources": [
+        "T2 tr.17–34, 41–47, 51 (2.2 Web/HTTP, Persistent/Non-persistent, Cookie, Cache, Conditional GET)",
+        "BS: RFC 9110/9112 (HTTP/1.1 mặc định persistent, mã 304 và 502)"
+      ],
+      "traps": [
+        "<strong>Bẫy đếm số lần xem web thành công (CK-DE2 C36):</strong> Với chuỗi mã <code>200, 304, 404, 502</code>, kết quả là <strong>2 lần thành công</strong> (cả <code>200</code> và <code>304</code> đều giúp trình duyệt hiển thị được trang — 304 dùng bản cache!).",
+        "<strong>Bẫy Cookie vs Cache:</strong> Chức năng <em>Thêm hàng vào giỏ</em> dùng <strong>Cookies</strong> (CK-DE2 C9), không phải Cache.",
+        "<strong>Lỗi slide T2 tr.27:</strong> Ghi nhầm chữ POST trong mô tả PUT; đúng là PUT dùng để tạo/thay thế tài nguyên tại URL chỉ định."
+      ]
+    },
+    {
+      "id": "L04",
+      "order": 4,
+      "chapterId": "ch2",
+      "title": "Buổi 3: E-mail (SMTP, POP3, IMAP) & Hệ thống tên miền DNS",
+      "videoId": "VbtiC5MtYFE",
+      "duration": "122:24",
+      "videoTitle": "Buổi 3. Tầng ứng dụng - Phần 2 | Application Layer - Part 2 | IT005 - UIT.",
+      "priority": "Giao thoa GK",
+      "bigPicture": "Email hoạt động theo kiểu đẩy đi bằng SMTP và lấy về bằng POP3/IMAP/HTTP. Trong khi đó DNS là danh bạ phân cấp toàn cầu giúp đổi tên miền dễ nhớ sang địa chỉ IP mà máy tính cần để gửi gói tin.",
+      "corePoints": [
+        "<strong>Kiến trúc E-mail:</strong> Gồm User Agent (soạn/đọc), Mail Server (chứa <em>Mailbox</em> lưu thư đến và <em>Message Queue</em> giữ thư chờ gửi). Đường đi chuẩn: <code>UA gửi --(SMTP)--> Server gửi --(SMTP)--> Server nhận --(POP3/IMAP/HTTP)--> UA nhận</code>.",
+        "<strong>SMTP vs POP3 vs IMAP:</strong> <strong>SMTP</strong> (TCP 25) là giao thức <em>đẩy (push)</em> dùng để gửi/chuyển thư, không dùng lấy thư đọc. <strong>POP3</strong> (TCP 110) tải thư về quản lý cục bộ; <strong>IMAP</strong> (TCP 143 — <em>Internet Message Access Protocol</em>) quản lý thư, thư mục, trạng thái trực tiếp trên server (hợp đồng bộ nhiều thiết bị).",
+        "<strong>DNS (Domain Name System):</strong> Cơ sở dữ liệu phân tán, phân cấp ở tầng <strong>Ứng dụng</strong>, thường chạy trên <strong>UDP port 53</strong> (có hỗ trợ TCP 53). Phân cấp: <code>Root → TLD (.com, .edu, .vn) → Authoritative</code>; host thường hỏi <strong>Local DNS Resolver</strong> trước.",
+        "<strong>Truy vấn Recursive (đệ quy) vs Iterative (lặp):</strong> Recursive là server được hỏi tự đi hỏi hộ đến kết quả cuối; Iterative là server trả về địa chỉ server cấp dưới (referral) để bên hỏi tự hỏi tiếp. Thực tế thường kết hợp: host→local là recursive, local→Root/TLD/Auth là iterative.",
+        "<strong>Bản ghi tài nguyên DNS — RR <code>(name, value, type, ttl)</code>:</strong> <code>Type=A</code> (name=hostname, value=IPv4); <code>Type=NS</code> (name=domain, value=tên authoritative DNS); <code>Type=CNAME</code> (name=bí danh, value=tên chính tắc); <code>Type=MX</code> (name=domain, value=tên mail server)."
+      ],
+      "formulas": [
+        {
+          "name": "Cổng Mail & DNS trọng tâm",
+          "expr": "$\\text{SMTP}: \\text{TCP } 25,\\; \\text{POP3}: \\text{TCP } 110,\\; \\text{IMAP}: \\text{TCP } 143,\\; \\text{DNS}: \\text{UDP/TCP } 53$",
+          "note": "DNS trong câu hỏi ứng dụng dùng UDP luôn là đáp án chuẩn (CK05 C35)."
+        }
+      ],
+      "sources": [
+        "T2 tr.53–60 (2.3 E-mail, SMTP, POP3, IMAP)",
+        "T2 tr.62–77 (2.4 DNS phân cấp, iterative/recursive, cache/TTL, bản ghi RR)"
+      ],
+      "traps": [
+        "<strong>Bẫy bản ghi DNS Type=A (CK-DE2 C17):</strong> Khi <code>Type = A</code>, trường <code>Name</code> là <strong>tên host (hostname)</strong> và <code>Value</code> là địa chỉ IPv4 (đừng nhầm Name là bí danh của CNAME hay tên mail server của MX).",
+        "<strong>Lỗi slide T2 tr.60:</strong> Ghi tên IMAP là 'Internet Mail Access Protocol'; tên chuẩn RFC 9051 là <strong>Internet Message Access Protocol</strong>.",
+        "<strong>Bẫy DNS Cache TTL:</strong> Đọc cache <em>không</em> reset TTL; khi authoritative đổi IP mà cache chưa hết TTL, local resolver vẫn có thể trả IP cũ."
+      ]
+    },
+    {
+      "id": "L05",
+      "order": 5,
+      "chapterId": "ch3",
+      "title": "Buổi 4: Tầng Vận chuyển (P1) — Mux/Demux, UDP, Checksum & RDT / GBN / SR",
+      "videoId": "plXVU4DQw2k",
+      "duration": "168:07",
+      "videoTitle": "Buổi 4. Tầng vận chuyển (Phần 1) | Transport Layer_Part 1 | IT005 - UIT.",
+      "priority": "Quan trọng",
+      "bigPicture": "Tầng Vận chuyển tạo cầu nối logic trực tiếp giữa hai tiến trình (process-to-process) trên nền tầng Mạng không tin cậy. Phần này giải thích cách phân luồng đúng socket bằng số port, cơ chế gọn nhẹ của UDP và hành trình xây dựng truyền tin cậy từ rdt 1.0 → 3.0 rồi tăng tốc bằng GBN/SR.",
+      "corePoints": [
+        "<strong>Vai trò tầng Transport (3.1):</strong> Truyền thông logic giữa các <strong>tiến trình (process-to-process)</strong>, chỉ chạy tại hệ thống đầu cuối (end systems); chia dữ liệu ứng dụng thành các <strong>segment</strong>.",
+        "<strong>Multiplexing & Demultiplexing (3.2):</strong> Dùng số cổng nguồn/đích để gom ở bên gửi và giao đúng socket ở bên nhận. <strong>UDP socket</strong> xác định theo cặp 2 thông tin <code>(IP đích, port đích)</code>; <strong>TCP socket</strong> xác định theo <strong>bộ 4</strong> <code>(IP nguồn, port nguồn, IP đích, port đích)</code>.",
+        "<strong>UDP & Checksum (3.3):</strong> Không thiết lập kết nối, không tin cậy, không kiểm soát luồng/tắc nghẽn. Header cố định <strong>8 byte</strong> (4 trường 16-bit: Source port, Dest port, Length, Checksum). <code>Length = 8 + payload</code>. Checksum bù 1 chỉ <em>phát hiện lỗi</em> tại bên nhận, không sửa lỗi.",
+        "<strong>Khái quát các phiên bản RDT (3.4):</strong> <code>rdt1.0</code> (kênh hoàn hảo) $\\rightarrow$ <code>rdt2.0</code> (lỗi bit: thêm Checksum + ACK/NAK) $\\rightarrow$ <code>rdt2.1</code> (ACK/NAK hỏng: thêm Seq 0/1 chống trùng) $\\rightarrow$ <code>rdt2.2</code> (bỏ NAK, chỉ dùng ACK có số) $\\rightarrow$ <code>rdt3.0</code> (mất gói/ACK: thêm <strong>Timer</strong>, hết hạn timeout thì gửi lại).",
+        "<strong>Pipelining — Go-Back-N (GBN) vs Selective Repeat (SR):</strong> Cả hai gửi nhiều gói chưa ACK. <strong>GBN</strong> dùng ACK tích lũy, 1 timer cho gói cũ nhất; timeout gửi lại <em>toàn bộ</em> các gói từ gói mất trở đi. <strong>SR</strong> dùng ACK riêng từng gói, buffer gói sai thứ tự, timer riêng; timeout <em>chỉ gửi lại đúng gói bị mất</em> (CK05 C14)."
+      ],
+      "formulas": [
+        {
+          "name": "Độ dài trường Length trong UDP",
+          "expr": "$\\text{UDP Length} = 8 + \\text{Payload}\\;(\\text{byte}) \\implies \\text{Length}_{\\min} = 8\\text{ byte}$",
+          "note": "Bản thân trường Length rộng 16 bit (2 byte)."
+        },
+        {
+          "name": "Giới hạn cửa sổ GBN & SR (k bit Seq)",
+          "expr": "$W_{\\text{GBN}} \\le 2^k - 1, \\qquad W_{\\text{SR}} \\le 2^{k-1}$",
+          "note": "Phần bổ sung chuẩn (ví dụ $k=3 \\Rightarrow W_{\\text{GBN}} \\le 7,\\; W_{\\text{SR}} \\le 4$)."
+        }
+      ],
+      "sources": [
+        "T3 tr.5–22 (3.1–3.2 Dịch vụ vận chuyển, Mux/Demux UDP & TCP)",
+        "T3 tr.24–34 (3.3 UDP header, Length, Checksum)",
+        "T3 tr.36–73 (3.4 RDT 1.0–3.0, Pipelining, GBN & SR)"
+      ],
+      "traps": [
+        "<strong>Bẫy đảo chiều Port ở Demux (CK05 C20):</strong> Khi P1 (port 6428) gửi cho P4 (port 5775) thì <code>Src = 6428, Dst = 5775</code>; chiều ngược lại P4→P1 mới có <code>Dst = 6428</code>.",
+        "<strong>Bẫy mục 3.4 theo giới hạn thi:</strong> Chỉ cần nắm vấn đề & cơ chế từng bản rdt, GBN và SR — <em>không cần học thuộc sơ đồ FSM chi tiết</em>.",
+        "<strong>Bẫy UDP Checksum:</strong> Có checksum không có nghĩa là truyền tin cậy; UDP vẫn hoạt động theo kiểu không đảm bảo (best-effort)."
+      ]
+    },
+    {
+      "id": "L06",
+      "order": 6,
+      "chapterId": "ch3",
+      "title": "Buổi 5: Tầng Vận chuyển (P2) — TCP Cơ sở & Điều khiển tắc nghẽn TCP Reno",
+      "videoId": "BbGWrWkwP5g",
+      "duration": "128:55",
+      "videoTitle": "Buổi 5. Tầng vận chuyển (Phần 2) | Transport Layer_Part 2 | IT005 - UIT.",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "TCP cung cấp luồng byte tin cậy hai chiều với 3 trụ cột: đếm byte bằng Seq/ACK, bảo vệ bộ đệm bên nhận bằng Flow Control (rwnd), và bảo vệ cả mạng Internet bằng Congestion Control (cwnd). Biểu đồ TCP Reno là dạng bài gần như chắc chắn xuất hiện trong đề cuối kỳ!",
+      "corePoints": [
+        "<strong>TCP cơ sở — Seq, ACK & Handshake (3.5):</strong> TCP header tối thiểu <strong>20 byte</strong>; <code>MSS</code> là payload tối đa (không gồm header). <code>Seq</code> là số thứ tự byte đầu tiên của segment; <code>ACK = n</code> nghĩa là đã nhận liên tục đến byte $n-1$ và <em>đang hy vọng nhận byte thứ $n$</em> (CK-DE1 C10). Bắt tay 3 bước: Client gửi <code>SYN=1, Seq=x</code> $\\rightarrow$ Server trả <code>SYN=1, ACK=1, Seq=y, ACKnum=x+1</code> $\\rightarrow$ Client gửi <code>ACK=1, ACKnum=y+1</code>.",
+        "<strong>Điều khiển luồng (Flow Control — <code>rwnd</code>):</strong> Bên nhận quảng bá dung lượng bộ đệm còn trống <code>rwnd</code> để bên gửi không làm tràn bộ đệm bên nhận. Nếu <code>rwnd = 1000 B</code> và mỗi segment dài <code>100 B</code> thì gửi cùng lúc tối đa 10 segments (CK05 C17).",
+        "<strong>Ước lượng RTT & Timeout:</strong> Cập nhật <code>EstimatedRTT</code> và <code>DevRTT</code> bằng EWMA; bỏ qua mẫu đo từ segment phải truyền lại.",
+        "<strong>Điều khiển tắc nghẽn TCP Reno (3.6 — TRỌNG TÂM CK):</strong> Tắc nghẽn xảy ra khi quá nhiều nguồn gửi quá nhanh vượt khả năng xử lý của mạng (CK05 C4). Bên gửi duy trì cửa sổ <strong><code>cwnd</code></strong> và ngưỡng <strong><code>ssthresh</code></strong>.",
+        "<strong>3 giai đoạn TCP Reno:</strong> (1) <strong>Slow Start</strong>: bắt đầu <code>cwnd = 1 MSS</code>, <em>nhân đôi mỗi RTT</em> đến khi <code>cwnd >= ssthresh</code>; (2) <strong>Congestion Avoidance</strong>: tăng tuyến tính <em>+1 MSS mỗi RTT</em>; (3) <strong>Fast Recovery</strong>: vào khi nhận <strong>3 duplicate ACKs</strong> (<code>ssthresh = cwnd/2</code>, <code>cwnd = ssthresh + 3</code> theo T3 tr.100/102). Khi <strong>Timeout</strong>: <code>ssthresh = cwnd/2</code>, <code>cwnd = 1 MSS</code>, quay về Slow Start."
+      ],
+      "formulas": [
+        {
+          "name": "Cửa sổ gửi hiệu dụng TCP",
+          "expr": "$\\text{LastByteSent} - \\text{LastByteAcked} \\le \\min(\\text{cwnd}, \\text{rwnd})$",
+          "note": "Luôn lấy giá trị nhỏ hơn giữa cwnd và rwnd (T3 tr.88–89, 97–98 + BS)."
+        },
+        {
+          "name": "Ước lượng RTT, DevRTT & Timeout",
+          "expr": "$E_{\\text{mới}} = (1-\\alpha)E_{\\text{cũ}} + \\alpha\\cdot\\text{SampleRTT},\\quad D_{\\text{mới}} = (1-\\beta)D_{\\text{cũ}} + \\beta|\\text{SampleRTT}-E|,\\quad \\text{Timeout} = E_{\\text{mới}} + 4\\cdot D_{\\text{mới}}$",
+          "note": "Thường $\\alpha = 0{,}125$, $\\beta = 0{,}25$ (T3-TCP-2023 tr.10–11; RFC 6298 dùng $E_{\\text{cũ}}$ khi tính $D_{\\text{mới}}$)."
+        },
+        {
+          "name": "Quy tắc TCP Reno khi mất gói",
+          "expr": "$\\text{3 dup ACKs}:\\; \\text{ssthresh}=\\lfloor\\text{cwnd}/2\\rfloor,\\; \\text{cwnd}=\\text{ssthresh}+3 \\quad|\\quad \\text{Timeout}:\\; \\text{cwnd}=1$",
+          "note": "Trên đồ thị: rơi về 1 là Timeout; tụt xuống khoảng nửa đỉnh là 3 dup ACKs."
+        },
+        {
+          "name": "Đếm segment thứ N ở RTT nào",
+          "expr": "$\\text{Tổng}(t) = \\sum_{i=1}^{t} \\text{cwnd}(i) \\implies \\text{Tổng}(t-1) < N \\le \\text{Tổng}(t)$",
+          "note": "Cộng dồn chiều cao cwnd từng round từ t=1 (CK-DE2 C28)."
+        }
+      ],
+      "sources": [
+        "T3 tr.75–94 (3.5 TCP cơ sở, Seq/ACK, Fast retransmit, Flow control, Handshake/FIN)",
+        "T3-TCP-2023 tr.9–11 (EstimatedRTT, DevRTT, TimeoutInterval)",
+        "T3 tr.96–102 (3.6 TCP Điều khiển tắc nghẽn: AIMD, Slow Start, CA, FR, FSM)",
+        "BS: Ràng buộc min(cwnd, rwnd) theo Kurose & Ross"
+      ],
+      "traps": [
+        "<strong>Bẫy FSM TCP (CK22 C37):</strong> Từ Congestion Avoidance khi nhận <code>new ACK</code> thì <em>vẫn ở Congestion Avoidance</em> (không chuyển sang Fast Recovery!).",
+        "<strong>Bẫy đọc mốc 3 dup ACKs trên đồ thị:</strong> Cả CK-DE1 C28 (<code>t = 26</code>) và CK-DE2 C26 (<code>t = 13</code>) đều vẽ điểm thứ <code>t</code> (đếm từ 1) là mốc <em>đỉnh ngay trước khi tụt</em>, còn nhãn trục hoành thường hơi lệch phải vạch lưới — hãy đếm từng chấm từ <code>t = 1</code> và đối chiếu 4 lựa chọn.",
+        "<strong>Lỗi slide T3 tr.88–89 & tr.78:</strong> Tr.88–89 ghi nhầm bên gửi quảng bá <code>rwnd</code> (đúng là bên nhận); tr.78 ghi 9000B nhưng chú thích 0..9999. Ngoài ra, <strong>QUIC/HTTP3 (tr.104–108)</strong> nằm ngoài giới hạn thi."
+      ]
+    },
+    {
+      "id": "L07",
+      "order": 7,
+      "chapterId": "ch4",
+      "title": "Buổi 6: Tầng Mạng (P1) — Router, Longest Prefix Matching & Phân mảnh IPv4",
+      "videoId": "BbBTvFd3lTQ",
+      "duration": "126:02",
+      "videoTitle": "Buổi 6. Tầng mạng (Phần 1) | Network Layer (Part 1) | IT005 - UIT.",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "Tầng Mạng đưa gói tin (datagram) đi xuyên qua nhiều router từ máy nguồn tới máy đích. Hai việc cốt lõi của Router là chuyển tiếp tại chỗ (Forwarding bằng khớp tiền tố dài nhất) và cắt nhỏ gói tin quá khổ (Phân mảnh IPv4) khi gặp đường truyền có MTU nhỏ hơn.",
+      "corePoints": [
+        "<strong>Forwarding (Data Plane) vs Routing (Control Plane) (4.1):</strong> <strong>Forwarding</strong> là thao tác cục bộ tại mỗi router (phần cứng, cỡ nanosecond) đẩy gói từ cổng vào sang cổng ra theo bảng chuyển tiếp. <strong>Routing</strong> là tính toán toàn mạng (phần mềm, cỡ millisecond) tìm tuyến đường từ nguồn đến đích.",
+        "<strong>Mô hình dịch vụ Internet:</strong> <strong>Best-effort</strong> (nỗ lực tốt nhất) — không bảo đảm băng thông, không bảo đảm mất mát, thứ tự hay thời gian.",
+        "<strong>Longest Prefix Matching — LPM (4.2):</strong> Khi tra bảng chuyển tiếp bằng địa chỉ IP đích nhị phân, nếu khớp nhiều dòng tiền tố cùng lúc, Router <em>luôn chọn dòng có tiền tố dài nhất (nhiều bit cố định nhất)</em>. Dòng <code>Còn lại / 0.0.0.0/0</code> là tuyến mặc định (default route).",
+        "<strong>IPv4 Header chuẩn (20 byte — 4.3):</strong> Chứa <code>Source IP</code> (32b), <code>Destination IP</code> (32b), <code>TTL</code> (giảm 1 mỗi router), <code>Upper layer</code> (TCP/UDP/ICMP), <code>Header checksum</code> và bộ ba phân mảnh: <code>16-bit ID</code>, <code>Flag (MF)</code>, <code>Fragment Offset</code> (đơn vị 8 byte).",
+        "<strong>Phân mảnh IPv4 (Fragmentation):</strong> Xảy ra khi kích thước IP datagram <strong>lớn hơn MTU</strong> đường truyền; chỉ <strong>tổng hợp lại tại host đích</strong> (không tại router). Mọi mảnh trừ mảnh cuối có <code>MF = 1</code> và payload <em>bắt buộc chia hết cho 8</em>; mảnh cuối có <code>MF = 0</code>."
+      ],
+      "formulas": [
+        {
+          "name": "Payload tối đa mỗi mảnh (xuôi)",
+          "expr": "$P_{\\max} = \\left\\lfloor \\dfrac{\\text{MTU} - H_{\\text{IP}}}{8} \\right\\rfloor \\times 8,\\quad \\text{Offset}_i = \\dfrac{\\sum P_{\\text{trước}}}{8}$",
+          "note": "$H_{\\text{IP}} = 20\\text{ byte}$ chuẩn. Bắt buộc làm tròn xuống bội số của 8!"
+        },
+        {
+          "name": "Phân mảnh ngược (từ mảnh cuối thứ m, MF=0)",
+          "expr": "$P_{\\text{trước}} = \\dfrac{\\text{Offset}_m \\times 8}{m - 1},\\quad \\text{MTU} = P_{\\text{trước}} + 20,\\quad P_{\\text{gốc}} = \\text{Offset}_m \\times 8 + (\\text{Length}_m - 20)$",
+          "note": "Cực hay ra thi ở CK22 C29–30 và CK-DE2 C32–33!"
+        }
+      ],
+      "sources": [
+        "T4 tr.4–12 (4.1 Tổng quan tầng mạng, Data/Control plane, Best-effort)",
+        "T4 tr.23–30 (4.2 Kiến trúc router, bảng chuyển tiếp, Longest Prefix Matching)",
+        "T4 tr.48–51 (4.3 Định dạng IPv4 datagram, Phân mảnh & Tổng hợp IP)"
+      ],
+      "traps": [
+        "<strong>Bẫy chia hết cho 8 ở phân mảnh xuôi (CK-DE1 C27):</strong> Với <code>MTU = 2000 B</code>, $2000 - 20 = 1980$ <em>không chia hết cho 8</em> $\\Rightarrow P_{\\max} = 1976\\text{ B}$! Do đó gói 6000 B (payload 5980 B) tách thành <strong>4 mảnh</strong> ($3 \\times 1976 = 5928 < 5980$), nên mảnh 3 vẫn có <code>MF = 1</code>.",
+        "<strong>Bẫy lấy nhầm Length mảnh cuối làm MTU (CK22 C29, CK-DE2 C32):</strong> Mảnh 3 có <code>length=1260, offset=370, flag=0</code> $\\Rightarrow$ 2 mảnh trước chứa $370 \\times 8 = 2960\\text{ B} \\Rightarrow$ mỗi mảnh trước 1480 B $\\Rightarrow \\text{MTU} = 1500\\text{ B}$ (không phải 1260!).",
+        "<strong>Lỗi slide T4 tr.49:</strong> Ghi chú thích trường <code>head. len (IHL)</code> là 'byte' — đúng là đơn vị từ 32-bit (4 byte). Phần Virtual Circuit (tr.13–21) và Switching fabric/WFQ (tr.31–46) nằm ngoài phạm vi thi chính."
+      ]
+    },
+    {
+      "id": "L08",
+      "order": 8,
+      "chapterId": "ch4",
+      "title": "Buổi 7 (Lý thuyết): Địa chỉ IPv4, Phân lớp, Private/Public & Chia Subnet / CIDR",
+      "videoId": "whw3SHiu8rM",
+      "duration": "140:47",
+      "videoTitle": "Buổi 7. Tầng mạng (Phần 2) | Phần bài học | Network Layer (Part 2) | IT005 - UIT.",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "Đây là chuyên đề chiếm NHIỀU CÂU NHẤT trong mọi đề thi cuối kỳ IT005 (~25% tổng đề!). Chỉ cần nắm vững cách đổi nhanh Block Size ($\\Delta = 256 - M$), tìm Network ID, Broadcast, dải Host và đếm bit mượn là bạn nắm chắc phần lớn điểm Chương 4.",
+      "corePoints": [
+        "<strong>Lưu ý khi xem video Buổi 7:</strong> Phần bảng trắng trong video hơi khó nhìn — hãy kết hợp đọc ngay tóm tắt, công thức Block Size bên dưới và 2 PDF <code>LMS4_SUBNET</code> trong repo.",
+        "<strong>Địa chỉ IPv4 & Subnet:</strong> Dài <strong>32 bit</strong> (4 octet), gắn cho từng interface của host/router (Switch tầng 2 không cần IP). Subnet là tập các interface liên lạc trực tiếp không qua router, chung phần prefix mạng.",
+        "<strong>Phân lớp truyền thống (Classful):</strong> <strong>Lớp A</strong> (bit đầu <code>0</code>, octet 1: <code>1–126</code>, <code>/8</code>; <code>127.0.0.0/8</code> là Loopback); <strong>Lớp B</strong> (<code>10</code>, <code>128–191</code>, <code>/16</code>); <strong>Lớp C</strong> (<code>110</code>, <code>192–223</code>, <code>/24</code>); <strong>Lớp D</strong> (<code>1110</code>, <code>224–239</code>, Multicast); <strong>Lớp E</strong> (<code>1111</code>, <code>240–255</code>).",
+        "<strong>3 dải Private IP (RFC 1918 — không định tuyến trực tiếp trên Internet):</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> (<code>172.16.x.x</code> – <code>172.31.x.x</code>), và <code>192.168.0.0/16</code>.",
+        "<strong>CIDR & Chia Subnet:</strong> Ký hiệu <code>a.b.c.d/x</code> với $x$ bit mạng và $h = 32 - x$ bit host. Địa chỉ mạng có phần host toàn 0; Broadcast có phần host toàn 1; số host dùng được là $2^h - 2$. Hai IP cùng subnet $\\iff$ có cùng Network ID."
+      ],
+      "formulas": [
+        {
+          "name": "Số subnet (quy ước LMS/CIDR) & Số host",
+          "expr": "$\\text{Số subnet} = 2^{s}, \\qquad \\text{Số host hợp lệ} = 2^h - 2 \\quad (h = 32 - x \\ge 2)$",
+          "note": "LMS4_SUBNET tr.10 dùng $2^s$ subnet. Trừ 2 host cho Network ID và Broadcast."
+        },
+        {
+          "name": "Phương pháp Bước nhảy (Block Size)",
+          "expr": "$\\Delta = 256 - M_{\\text{biến thiên}}, \\quad \\text{NetOctet} = \\lfloor O / \\Delta \\rfloor \\times \\Delta, \\quad \\text{BcastOctet} = \\text{NetOctet} + \\Delta - 1$",
+          "note": "Octet biến thiên: /17–/24 ở octet 3; /25–/32 ở octet 4."
+        },
+        {
+          "name": "Bảng đổi nhanh Octet Mask ↔ Bước nhảy",
+          "expr": "$128\\,(\\Delta 128),\\; 192\\,(\\Delta 64),\\; 224\\,(\\Delta 32),\\; 240\\,(\\Delta 16),\\; 248\\,(\\Delta 8),\\; 252\\,(\\Delta 4),\\; 254\\,(\\Delta 2)$",
+          "note": "Tương ứng mượn 1, 2, 3, 4, 5, 6, 7 bit trong octet đó."
+        }
+      ],
+      "sources": [
+        "T4 tr.52–57, 65–71 (4.3 Địa chỉ IPv4, Subnet, CIDR, Route aggregation, Private IP)",
+        "LMS4_SUBNET tr.4–14 & LMS4_SUBNET_BT tr.4–12 (Phân lớp, mượn bit, ví dụ & bài tập chia subnet)",
+        "BS: RFC 791/1122/1878/1918 (Classful, Loopback, Private IP, CIDR)"
+      ],
+      "traps": [
+        "<strong>Bẫy địa chỉ kết thúc <code>.0</code> vẫn là Host hợp lệ (CK-DE1 C17):</strong> Với prefix $< /24$ như <code>143.169.64.0/19</code> (dải <code>.64.0</code> – <code>.95.255</code>), địa chỉ <code>143.169.95.0</code> có 13 bit host là <code>11111 00000000</code> (không toàn 0/1) $\\Rightarrow$ <strong>hoàn toàn hợp lệ cho host!</strong>",
+        "<strong>Bẫy 255 thiết bị không vừa <code>/24</code> (CK-DE2 C13–14):</strong> Mạng <code>/24</code> chỉ cấp được tối đa $2^8 - 2 = 254$ host $\\Rightarrow$ cần 255 thiết bị phải nâng lên ít nhất <code>/23</code> (hoặc <code>/16</code> như <code>172.16.0.0/16</code>).",
+        "<strong>Bẫy <code>172.32.0.0</code> là Public IP:</strong> Private lớp B dừng ở <code>172.31.255.255</code>.",
+        "<strong>Bẫy quy ước cũ 'usable subnets' $2^s - 2$:</strong> Môn học (LMS4_SUBNET tr.10) chuẩn hóa dùng $2^s$ (CK-DE1 C13 ra 16). Riêng CK05 C13 không có đáp án 16 mà có 14 ($2^4-2$) nên cần nhận diện ngữ cảnh đề cũ."
+      ],
+      "images": [
+        {
+          "src": "assets/img/ch4-mindmap.png",
+          "caption": "Sơ đồ ôn tập Chương 4 — Tầng Mạng (LMS)"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "order": 9,
+      "chapterId": "ch4",
+      "title": "Buổi 7 (Thực hành): Thực hành Subnet/VLSM, DHCP, NAT & IPv6 cơ bản",
+      "videoId": "pA5qOfNfJOk",
+      "duration": "66:25",
+      "videoTitle": "Buổi 7. Tầng mạng (Phần 2) | Phần thực hành | Network Layer (Part 2) | IT005 - UIT.",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "Ba cơ chế xoay quanh việc cấp và tiết kiệm địa chỉ IP: DHCP tự động cấp cấu hình mạng khi máy vừa cắm dây; NAT giúp cả mạng gia đình dùng chung 1 IP public; và IPv6 (128 bit) giải quyết triệt để bài toán cạn kiệt IPv4.",
+      "corePoints": [
+        "<strong>DHCP (Dynamic Host Configuration Protocol):</strong> Giao thức tầng <strong>Ứng dụng</strong> (chạy trên <strong>UDP port 67 server / 68 client</strong>) giúp cấp cấu hình động qua 4 bước <strong>DORA</strong>: <code>Discover</code> (broadcast) $\\rightarrow$ <code>Offer</code> $\\rightarrow$ <code>Request</code> $\\rightarrow$ <code>ACK</code>.",
+        "<strong>4 thông tin DHCP cung cấp:</strong> (1) Địa chỉ IP, (2) Subnet Mask, (3) Default Gateway (IP first-hop router), (4) Tên & IP của DNS Server. <em>DHCP KHÔNG cấp địa chỉ MAC!</em>",
+        "<strong>NAT (Network Address Translation):</strong> Router NAT thay <code>(IP nguồn LAN, port LAN)</code> thành <code>(IP WAN, port WAN mới)</code> ở chiều đi và lưu vào <strong>NAT translation table</strong>. Chiều về, router tra cột WAN theo <code>(IP đích WAN, port đích WAN)</code> để đổi đích lại về đúng <code>(IP LAN, port LAN)</code>.",
+        "<strong>IPv6 cơ bản (trọng tâm giới hạn 24/12):</strong> Ra đời vì cạn kiệt không gian 32-bit IPv4 và cần tăng tốc chuyển tiếp. Địa chỉ dài <strong>128 bit = 16 byte</strong>, biểu diễn bằng 8 nhóm 16-bit hệ Hex cách nhau bằng dấu <code>:</code> (quy tắc rút gọn: bỏ số 0 đầu mỗi nhóm; thay 1 chuỗi dài nhất các nhóm toàn 0 bằng <code>::</code> tối đa 1 lần).",
+        "<strong>Header IPv6 cố định 40 byte:</strong> So với IPv4, IPv6 <strong>bỏ 3 thứ</strong>: (1) không có <code>header checksum</code>, (2) không phân mảnh tại router trung gian, (3) không có trường <code>options</code> cố định (chuyển sang <code>Next Header</code>)."
+      ],
+      "formulas": [
+        {
+          "name": "Đếm số IP cần trên sơ đồ mạng",
+          "expr": "$\\text{Tổng IP} = \\text{Số Host/PC/Server} + \\text{Số cổng Router đang nối mạng}$",
+          "note": "Không cộng Switch/Hub (tầng 1–2 không cần IP để chuyển tiếp frame — CK-DE2 C39)."
+        },
+        {
+          "name": "Quy tắc rút gọn IPv6 (bổ sung chuẩn RFC 5952)",
+          "expr": "$\\texttt{2001:0db8:0000:0000:0000:0000:0000:0001} \\equiv \\texttt{2001:db8::1}$",
+          "note": "Chỉ được dùng dấu :: tối đa MỘT lần trong cùng một địa chỉ."
+        }
+      ],
+      "sources": [
+        "T4 tr.58–64 (DHCP 4 bước DORA, cổng UDP 67/68, 4 thông tin cấp phát)",
+        "T4 tr.70–74 (NAT bảng chuyển đổi WAN–LAN, ưu/nhược điểm & tranh cãi phân tầng)",
+        "T4 tr.77–78 (IPv6 động lực, 128-bit, header cố định 40B, 3 điểm lược bỏ)",
+        "BS: RFC 4291 / RFC 5952 (Cấu trúc biểu diễn & quy tắc rút gọn địa chỉ IPv6)"
+      ],
+      "traps": [
+        "<strong>Bẫy tầng của DHCP (CK22 C24, CK-DE1 C9):</strong> Dù học ở Chương 4 nhưng DHCP thuộc tầng <strong>Application</strong> (đóng gói trong UDP $\\rightarrow$ IP $\\rightarrow$ Ethernet), <em>không</em> phải tầng Network!",
+        "<strong>Bẫy học tủ đáp án bảng NAT:</strong> Đề CK22 C9 và CK-DE1 C18 dùng cùng 1 hình vẽ nhưng đổi IP trong dòng <code>5002</code> (<code>10.0.0.1</code> vs <code>10.0.0.3</code>) — luôn tra trực tiếp từng dòng bảng trên đề.",
+        "<strong>Lỗi dịch slide T4 tr.69:</strong> Ghi 'NAT giúp cạn kiệt IPv4' — đúng phải là giúp <em>giảm bớt / trì hoãn sự cạn kiệt</em> không gian IPv4."
+      ]
+    },
+    {
+      "id": "L10",
+      "order": 10,
+      "chapterId": "ch4",
+      "title": "Buổi 8: Thuật toán định tuyến (Dijkstra, Bellman-Ford, OSPF/RIP), ICMP & Lệnh mạng",
+      "videoId": "_MxOTqbrt1Q",
+      "duration": "201:19",
+      "videoTitle": "Buổi 8. Tầng mạng (P3) và Thực hành lab Networking Concepts and Static Routing | IT005 - UIT.",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "Để tạo bảng chuyển tiếp trên các router, mạng dùng 2 họ thuật toán định tuyến: Link-State (biết cả bản đồ như Google Maps — dùng Dijkstra / OSPF) và Distance Vector (hỏi thăm hàng xóm kế bên — dùng Bellman-Ford / RIP). Kèm theo đó là ICMP đứng sau lệnh ping/tracert và các lệnh xem bảng định tuyến thực hành.",
+      "corePoints": [
+        "<strong>Link-State — Thuật toán Dijkstra (4.4):</strong> Thông tin <em>toàn cục</em> (mọi router biết đủ đồ thị và chi phí cạnh nhờ Link-State Broadcast). Bắt đầu từ $N'=\\{u\\}$, mỗi bước chọn đỉnh $w \\notin N'$ có $D(w)$ nhỏ nhất, thêm vào $N'$ rồi cập nhật các láng giềng $v \\notin N'$. Độ phức tạp $O(n^2)$ (tối ưu $O(n\\log n)$), thông điệp $O(n^2)$.",
+        "<strong>Distance Vector — Bellman-Ford (4.4):</strong> <em>Phi tập trung</em>, mỗi nút chỉ biết chi phí đến láng giềng trực tiếp và trao đổi vector khoảng cách với láng giềng. Hội tụ: <em>tin tốt đi nhanh, tin xấu đi chậm</em> (bài toán <strong>đếm đến vô cực — count-to-infinity</strong>, hạn chế vòng lặp 2 nút bằng <em>poison reverse</em>).",
+        "<strong>So sánh OSPF vs RIP (Intra-AS):</strong> <strong>OSPF</strong> chạy <em>Link-State (Dijkstra)</em>, chạy trực tiếp trên IP, tính theo <strong>chi phí/trọng số cạnh</strong> (băng thông, độ trễ), có xác thực, hỗ trợ phân cấp (area/backbone). <strong>RIP</strong> chạy <em>Distance Vector</em>, metric là <strong>số hop</strong> (mỗi link = 1, max 15 hop, 16 = $\\infty$), quảng bá mỗi 30s, timeout 180s.",
+        "<strong>ICMP (4.5):</strong> Báo lỗi và điều khiển tầng mạng (đóng gói trong IP datagram). <code>ping</code> dùng <code>Type 8/0</code> (Echo Request/Reply); <code>tracert/traceroute</code> tăng dần <code>TTL = 1, 2, 3...</code> nhận <code>Type 11 Code 0</code> (TTL expired) từ các router và dừng khi nhận <code>Type 3 Code 3</code> (Port unreachable) từ đích.",
+        "<strong>Lệnh mạng thực hành:</strong> <code>ipconfig</code>/<code>ifconfig</code> (xem IP, Mask, Gateway, MAC), <code>ping</code> (kiểm tra kết nối), <code>tracert</code> (liệt kê router dọc đường), <code>arp -a</code> (bảng ánh xạ IP–MAC), <code>route print</code> / <code>route add</code> (xem/thêm tuyến định tuyến tĩnh)."
+      ],
+      "formulas": [
+        {
+          "name": "Cập nhật Dijkstra (Link-State)",
+          "expr": "$D(v) = \\min\\big(D(v),\\; D(w) + c_{w,v}\\big) \\quad (v \\notin N')$",
+          "note": "Cột Link trong bảng forwarding tại u là CẠNH ĐẦU TIÊN rời khỏi u (u, x)."
+        },
+        {
+          "name": "Phương trình Bellman-Ford (Distance Vector)",
+          "expr": "$D_x(y) = \\min_{v} \\big\\{ c_{x,v} + D_v(y) \\big\\}$",
+          "note": "Lấy min qua mọi láng giềng trực tiếp v của x."
+        }
+      ],
+      "sources": [
+        "T4 tr.75–76 (4.5 ICMP, bảng mã loại thông điệp, Ping & Traceroute)",
+        "T4 tr.88–118 (4.4 Link-State Dijkstra, Distance Vector Bellman-Ford, so sánh LS & DV)",
+        "T4 tr.120–130 (AS, RIP hop count & OSPF link-state)",
+        "BS: Tài liệu lệnh thực hành Windows/Linux (ipconfig, ping, tracert, arp, route print)"
+      ],
+      "traps": [
+        "<strong>Bẫy ghi bảng forwarding Dijkstra (CK-DE1 C34, CK-DE2 C25):</strong> Cột <code>Link</code> tại nút <code>u</code> phải là <strong>bước nhảy đầu tiên xuất phát từ u</strong> (VD <code>(u, x)</code>), <em>không phải</em> nút tiền nhiệm <code>p(v)</code> của đích cuối!",
+        "<strong>Bẫy OSPF vs RIP trên cùng một đồ thị (CK22 C17–18):</strong> OSPF cộng tổng trọng số cạnh; RIP coi mọi cạnh đều là 1 và chọn đường <strong>ít hop nhất</strong>.",
+        "<strong>Lỗi slide T4 tr.94 & tr.113–114:</strong> Tr.94 bảng forwarding in lặp chữ <code>x</code> (dòng cuối đúng là <code>z → (u, x)</code>); tr.113 đảo kết quả <code>Dc(d)</code> và <code>Dc(e)</code>. Phần SDN/OpenFlow, SNMP/NETCONF, Broadcast/Multicast routing nằm ngoài phạm vi thi."
+      ]
+    },
+    {
+      "id": "L11",
+      "order": 11,
+      "chapterId": "ch5",
+      "title": "Buổi 9 (Lý thuyết): Tầng Liên kết — Phát hiện lỗi (Parity 2D, CRC), Đa truy cập (CSMA/CD, CSMA/CA) & LAN",
+      "videoId": "Esao4TJtimA",
+      "duration": "175:54",
+      "videoTitle": "Buổi 9. Tầng mạng (P4) và Tầng liên kết | Phần bài học | (IT005 - UIT).",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "Tầng Liên kết lo đưa frame qua TỪNG CHẶNG vật lý kề nhau: kiểm tra bit có bị nhiễu không (Parity 2D, CRC), chia sẻ dây/sóng chung sao cho đỡ đụng độ (CSMA/CD cho Ethernet, CSMA/CA cho Wi-Fi), và định danh nút cục bộ bằng địa chỉ MAC + giao thức ARP + Switch/VLAN.",
+      "corePoints": [
+        "<strong>Phát hiện & sửa lỗi (5.2):</strong> <strong>Parity 1D</strong> chỉ phát hiện lỗi số lẻ bit; <strong>Parity 2D (hai chiều)</strong> vừa <em>phát hiện vừa sửa được 1 bit lỗi đơn</em> nhờ giao điểm hàng lỗi và cột lỗi; <strong>Checksum</strong> chỉ phát hiện lỗi; <strong>CRC</strong> (chia modulo 2 / XOR) phát hiện rất mạnh (dùng trong Ethernet/Wi-Fi), phát hiện mọi cụm lỗi dài $< r + 1$ bit — khi Ethernet phát hiện lỗi CRC thì <strong>hủy bỏ frame</strong>.",
+        "<strong>3 nhóm Đa truy cập (5.3):</strong> (1) <em>Phân hoạch kênh</em> (TDMA thời gian, FDMA tần số, CDMA mã — công bằng khi tải cao, lãng phí khi rảnh); (2) <em>Truy cập ngẫu nhiên</em> (Pure ALOHA 18%, Slotted ALOHA 37%, CSMA, CSMA/CD, CSMA/CA — truyền hết tốc độ $R$, có thể đụng độ); (3) <em>Luân phiên</em> (Polling, Token passing — có điểm lỗi duy nhất).",
+        "<strong>Trọng tâm CSMA/CD vs CSMA/CA (5.3):</strong> <strong>CSMA/CD</strong> (<em>Collision Detection</em> — dùng trong <strong>Ethernet có dây</strong>): nghe kênh trước khi gửi $\\rightarrow$ đang gửi nếu thấy đụng độ thì <em>hủy ngay</em>, phát tín hiệu tắc nghẽn (jam), chờ ngẫu nhiên theo <strong>Binary Exponential Backoff</strong> rồi nghe lại. <strong>CSMA/CA</strong> (<em>Collision Avoidance</em> — dùng trong <strong>Wi-Fi 802.11</strong>, bổ sung chuẩn): môi trường không dây khó phát hiện đụng độ khi đang phát (và có bài toán hidden terminal) nên cố <em>tránh đụng độ trước khi gửi</em> (chờ khoảng DIFS + backoff ngẫu nhiên, nhận ACK xác nhận, tùy chọn RTS/CTS).",
+        "<strong>Địa chỉ MAC & ARP (5.4):</strong> MAC dài <strong>48 bit = 6 byte</strong> (12 ký tự Hex), gắn cứng trong ROM của NIC, dùng cục bộ trong cùng LAN. <strong>ARP</strong> phân giải <strong>IP $\\rightarrow$ MAC</strong> cùng LAN: <code>ARP Request</code> gửi <strong>broadcast</strong> (MAC đích <code>FF-FF-FF-FF-FF-FF</code>), <code>ARP Reply</code> gửi <strong>unicast</strong>.",
+        "<strong>Ethernet 802.3, Switch tự học & VLAN (5.4):</strong> Ethernet là dịch vụ <em>không kết nối, không tin cậy</em>. Switch tầng 2 <strong>chỉ học từ MAC nguồn + cổng vào</strong>; tra MAC đích: chưa biết thì <em>flood</em> (trừ cổng nhận vào), biết rồi thì đẩy riêng cổng đích (hoặc lọc bỏ nếu cùng nhánh). <strong>VLAN</strong> chia 1 switch vật lý thành nhiều miền quảng bá logic độc lập; liên VLAN cần Router; qua <strong>Trunk port</strong> dùng thẻ <strong>IEEE 802.1Q</strong> (4 byte: TPID <code>0x8100</code> + 12-bit VLAN ID + 3-bit ưu tiên)."
+      ],
+      "formulas": [
+        {
+          "name": "Mã kiểm tra CRC (G dài r+1 bit)",
+          "expr": "$R = \\text{remainder}_{\\text{mod }2}\\!\\left[\\dfrac{D \\cdot 2^r}{G}\\right],\\quad \\langle D, R \\rangle = D \\cdot 2^r \\oplus R$",
+          "note": "Bên gửi thêm đúng r bit 0 vào cuối D rồi chia XOR. Bên nhận KHÔNG thêm 0, chia thẳng cho G: dư 0 = không phát hiện lỗi."
+        },
+        {
+          "name": "Hiệu suất ALOHA & CSMA/CD",
+          "expr": "$\\eta_{\\text{Slotted ALOHA}} = \\dfrac{1}{e} \\approx 37\\%,\\quad \\eta_{\\text{Pure ALOHA}} = \\dfrac{1}{2e} \\approx 18\\%,\\quad \\eta_{\\text{CSMA/CD}} = \\dfrac{1}{1 + 5\\,t_{\\text{prop}}/t_{\\text{trans}}}$",
+          "note": "Pure ALOHA thấp bằng nửa Slotted ALOHA vì không đồng bộ khe thời gian."
+        },
+        {
+          "name": "CSMA/CD Binary Exponential Backoff",
+          "expr": "$K \\in \\{0, 1, \\dots, 2^m - 1\\}, \\quad t_{\\text{đợi}} = K \\times 512 \\text{ bit-time}$",
+          "note": "Sau lần đụng độ thứ m (T5 tr.32 / LMS5_3 tr.14)."
+        }
+      ],
+      "sources": [
+        "LMS5_1 tr.4–9; LMS5_2 tr.2–6; LMS5_3 tr.2–19; LMS5_4 tr.2–32",
+        "T5 tr.12–16 (Parity 2D, Checksum, CRC), tr.18–39 (Đa truy cập), tr.41–47 & 55–80 (bản 90 tr.; VLAN tương ứng tr.79–84 ở bản 119 tr.)",
+        "BS: Cơ chế CSMA/CA (802.11 DIFS/ACK/RTS-CTS) bổ sung từ chuẩn IEEE 802.11 & Kurose–Ross"
+      ],
+      "traps": [
+        "<strong>Bẫy đếm số bit $r$ trong CRC (CK22 C25):</strong> Nếu $G$ có độ dài $k$ bit thì $r = k - 1$ (VD $G = 10011$ dài 5 bit $\\Rightarrow r = 4$ bit CRC, phát hiện cụm lỗi $< 5$ bit). Đừng quên bước thêm $r$ bit 0 ở bên gửi và <em>không</em> thêm 0 ở bên nhận!",
+        "<strong>Bẫy Switch học nhầm MAC đích:</strong> Switch <strong>CHỈ học (MAC nguồn, cổng vào)</strong> — không bao giờ học từ MAC đích.",
+        "<strong>Lỗi slide T5:</strong> Tr.15 dịch dễ hiểu nhầm CRC phát hiện mọi lỗi $r$ bit (đúng là cụm lỗi liên tiếp $< r+1$ bit); tr.69 đảo tiêu đề bảng Switch <code>Cổng | MAC</code>; tr.79–80 ghi 'frame 802.1' thay vì <code>802.3</code>."
+      ],
+      "images": [
+        {
+          "src": "assets/img/ch5-mindmap.png",
+          "caption": "Sơ đồ ôn tập Chương 5 — Tầng Liên kết và LAN (LMS)"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "order": 12,
+      "chapterId": "ch5",
+      "title": "Buổi 9 (Thực hành): Truy vết MAC/IP qua Router vs Switch, Switch 2 tầng & Đếm Domain",
+      "videoId": "SaL8BgE0k9o",
+      "duration": "04:29",
+      "videoTitle": "Buổi 9. Tầng mạng (P4) | Phần thực hành | (IT005 - UIT).",
+      "priority": "TRỌNG TÂM CK",
+      "bigPicture": "Ba dạng bài hình vẽ ăn điểm chắc chắn của Chương 5: (1) Xác định cặp IP và MAC tại từng điểm đo khi gói tin đi qua Router hay qua Switch; (2) Theo dõi bảng MAC khi có 2 Switch nối tiếp; (3) Đếm số vùng đụng độ (Collision Domain) và vùng quảng bá (Broadcast Domain).",
+      "corePoints": [
+        "<strong>Quy tắc vàng Truy vết IP và MAC (5.4):</strong> Khi đi qua <strong>Switch</strong> (tầng 2), cả IP và MAC đều <em>giữ nguyên</em>. Khi đi qua <strong>Router</strong> (tầng 3, không NAT): <strong>IP nguồn & IP đích GIỮ NGUYÊN</strong> là IP host nguồn đầu tiên và host đích cuối cùng suốt hành trình; còn <strong>MAC nguồn & MAC đích ĐỔI Ở TỪNG CHẶNG</strong> (MAC nguồn = cổng vừa phát frame, MAC đích = cổng nhận kế tiếp trên đoạn đó).",
+        "<strong>Chiều phản hồi (B $\\rightarrow$ A qua Router R):</strong> Khi A nhận gói phản hồi từ B, <code>IP nguồn = IP(B)</code>, nhưng <strong><code>MAC nguồn = MAC cổng phía A của Router R</code></strong> (không phải MAC của B — CK-DE2 C38!).",
+        "<strong>Mô phỏng 2 Switch nối tiếp (S1 — S2):</strong> Nếu S1 đã biết MAC đích nằm trên một cổng cục bộ của chính S1, S1 chuyển tiếp nội bộ và <strong>KHÔNG đẩy frame sang S2</strong> $\\Rightarrow$ bảng MAC của S2 không cập nhật gì (CK-DE2 C21).",
+        "<strong>Đếm Collision Domain (CD) & Broadcast Domain (BD) (bổ sung chuẩn tầng 1–3):</strong> <strong>Hub/Repeater</strong> (L1) không tách CD, không tách BD. <strong>Switch/Bridge</strong> (L2) tách <em>CD trên từng cổng</em>, nhưng gom chung thành 1 BD (trừ khi chia VLAN). <strong>Router</strong> (L3) tách <em>cả CD lẫn BD</em> trên từng cổng (mỗi nhánh LAN nối vào 1 cổng Router = 1 BD; mỗi dây nối giữa 2 Router = 1 BD và 1 CD)."
+      ],
+      "formulas": [
+        {
+          "name": "Công thức nhanh địa chỉ trên từng chặng A — R — B",
+          "expr": "$\\text{Chặng } A\\to R:\\; \\text{IP}(A\\to B),\\; \\text{MAC}(A\\to R_{\\text{trái}}) \\quad|\\quad \\text{Chặng } R\\to B:\\; \\text{IP}(A\\to B),\\; \\text{MAC}(R_{\\text{phải}}\\to B)$",
+          "note": "Thay Router R bằng Switch $\\Rightarrow$ mọi chặng đều giữ MAC(A → B)."
+        }
+      ],
+      "sources": [
+        "T5 tr.48–53 & LMS5_4 tr.8–13 (Định tuyến đến nút khác mạng con: IP và MAC qua Router R)",
+        "T5 tr.65–73 & LMS5_4 tr.19–25 (Switch tự học, lọc/chuyển tiếp, nhiều Switch, Switch vs Router)",
+        "BS: Quy tắc đếm Collision Domain & Broadcast Domain (Hub/Bridge/Switch/Router)"
+      ],
+      "traps": [
+        "<strong>Bẫy đọc nhầm cổng Router (CK22 C39–40):</strong> Router có 2 cổng với 2 MAC khác nhau! Khi A gửi B, A đặt MAC đích là <em>cổng phía A</em>; khi Router chuyển tiếp cho B, Router đặt MAC nguồn là <em>cổng phía B</em>.",
+        "<strong>Bẫy lỗi đề CK-DE1 C39:</strong> Đề in nhầm 'A gửi D tại vị trí (3)' trong khi vị trí (3) nằm trên nhánh B — câu này đã bị loại khỏi bộ chấm tự động.",
+        "<strong>Lỗi dịch slide T5 tr.50:</strong> Ghi 'datagram bị loại bỏ' ở Router R — nguyên bản là 'datagram extracted' (tách datagram khỏi frame để đưa lên tầng IP)."
+      ]
+    },
+    {
+      "id": "L13",
+      "order": 13,
+      "chapterId": "ch5",
+      "title": "Buổi 10: Tổng ôn Cuối kỳ — Chiến thuật 40 câu / 75 phút & 10 Bẫy dễ mất điểm nhất",
+      "videoId": "uaH7XXoCAWY",
+      "duration": "112:57",
+      "videoTitle": "Buổi 10. Ôn tập | IT005 - UIT.",
+      "priority": "Tổng ôn",
+      "bigPicture": "Đề thi cuối kỳ UIT gồm 40 câu trong 75 phút (~1,8 phút/câu), trong đó Ch4–5 chiếm 25–30 câu và Ch1–3 chiếm 10–15 câu. Chiến thuật đạt điểm cao là quét nhanh các câu lý thuyết chắc ăn trước, rồi xử lý theo quy trình chuẩn các cụm bài tính toán (Subnet, TCP Reno, Dijkstra, Phân mảnh, CRC/Parity 2D, MAC/IP).",
+      "corePoints": [
+        "<strong>Phân bổ thời gian 75 phút chuẩn:</strong> 20 phút đầu quét gọn ~20 câu lý thuyết/nhận diện (DHCP, ARP, CSMA/CD–CA, cổng dịch vụ, HTTP/DNS, TCP/UDP); 40 phút giữa xử lý ~20 câu tính toán & đọc hình (Subnet, TCP Reno, Dijkstra, Phân mảnh, CRC, Parity 2D, Switch 2 tầng, MAC/IP); 15 phút cuối kiểm lại câu đánh dấu và dò bẫy.",
+        "<strong>Checklist 5 bẫy hay dính nhất ở Ch1–3:</strong> (1) Đổi Byte $\\leftrightarrow$ bit ($\\times 8$); (2) Mã <code>304</code> vẫn tính là xem trang thành công; (3) TCP <code>ACK=n</code> là byte kế tiếp đang chờ; (4) Lượng gửi tối đa $= \\min(\\text{cwnd}, \\text{rwnd})$; (5) Đồ thị TCP Reno: rơi về 1 là Timeout, tụt nửa đỉnh là 3 dup ACKs.",
+        "<strong>Checklist 5 bẫy hay dính nhất ở Ch4–5:</strong> (1) <code>/24</code> chỉ chứa 254 host ($< 255$) và địa chỉ <code>.0</code> vẫn hợp lệ cho host với prefix $< /24$; (2) DHCP thuộc tầng Application và không cấp MAC; (3) Phân mảnh IP phải làm tròn payload xuống bội số của 8; (4) Bảng forwarding Dijkstra ghi cạnh đầu rời khỏi <code>u</code>; (5) Switch chỉ học MAC nguồn và lọc frame nội bộ không đẩy sang Switch kia.",
+        "<strong>Các câu đề gốc bị loại khỏi bộ chấm tự động do lỗi in/mơ hồ:</strong> <code>CK-DE1 C14</code> (in dính đáp án), <code>CK-DE1 C39</code> (nhầm đích D thay B), <code>CK-DE2 C19</code> (quên $\\times 8$), <code>CK-C1 C15/C33</code> (lỗi 5 octet & lặp), <code>CK05 C5</code> (2 đáp án đúng A & C), <code>CK05 C12</code> (4 hay 5 lớp TCP/IP), <code>CK05 C13</code> (quy ước cũ $2^s-2$), <code>CK05 C22</code> (hình lệch bảng chi phí), và các câu cáp vật lý cũ (<code>CK-C1 C11,25,35,37,39</code>; <code>CK05 C11</code>)."
+      ],
+      "formulas": [
+        {
+          "name": "4 công thức 'sống còn' cần nhớ ngay khi vào phòng thi",
+          "expr": "$\\Delta = 256 - M,\\quad P_{\\max} = \\lfloor(\\text{MTU}-20)/8\\rfloor\\cdot 8,\\quad R = \\text{rem}[D\\cdot 2^r / G],\\quad \\min(\\text{cwnd}, \\text{rwnd})$",
+          "note": "Kiểm tra lại toàn bộ bằng chế độ Thi thử 40 câu / 75 phút trong tab Luyện đề!"
+        }
+      ],
+      "sources": [
+        "IT005 - Giới hạn ôn tập cuối kỳ.jpg (xác nhận ngày 24/12/2026)",
+        "LO_TRINH_ON_NMMMT_CUOI_KY.md & TONG_HOP_KIEN_THUC_VA_BAY_DE_CUOI_KY.md"
+      ],
+      "traps": [
+        "<strong>Đừng học theo tỷ lệ đề CK-ThamKhao (CK05):</strong> CK05 có tới 23/40 câu thuộc Ch1–3, nhưng cấu trúc chuẩn đã chốt là <strong>25–30 câu Ch4–5 và 10–15 câu Ch1–3</strong>. Chế độ Thi thử chuẩn UIT trong app đã trộn đúng tỷ lệ chuẩn (12 câu Ch1–3 + 28 câu Ch4–5)."
+      ]
+    }
+  ]
+}

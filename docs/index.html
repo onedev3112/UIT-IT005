@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="description" content="Web App PWA ôn thi cuối kỳ IT005 — Nhập môn Mạng máy tính (UIT): Video bài giảng, lý thuyết chuẩn giới hạn, 154 câu hỏi 4 dạng và thi thử 40 câu / 75 phút." />
+  <title>IT005 — Ôn thi Cuối kỳ Nhập môn Mạng máy tính (UIT)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <!-- KaTeX CDN for crisp formula rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="brandHomeBtn" type="button" aria-label="Về trang Tổng quan">
+        <span class="brand-badge">IT005</span>
+        <span class="brand-text">
+          <strong>Mạng Máy Tính — UIT</strong>
+          <small>Ôn thi Cuối kỳ · Ch1–Ch5</small>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-tab="dashboard" type="button">📊 Tổng quan</button>
+        <button class="nav-tab" data-tab="lessons" type="button">🎬 Học theo bài</button>
+        <button class="nav-tab" data-tab="quiz" type="button">📝 Luyện đề &amp; Thi thử</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="openSyncBtn" type="button" title="Đồng bộ tiến độ (JSON / GitHub Gist)" aria-label="Đồng bộ tiến độ">
+          ☁️ <span class="hide-sm">Đồng bộ</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" id="appMain">
+    <!-- Loading state -->
+    <section id="view-loading" class="view-section active">
+      <div class="card empty-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Đang tải dữ liệu môn IT005...</p>
+      </div>
+    </section>
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-section" aria-label="Tổng quan tiến độ"></section>
+
+    <!-- 2. LESSONS VIEW -->
+    <section id="view-lessons" class="view-section" aria-label="Học theo bài">
+      <div class="lessons-layout">
+        <aside class="lessons-sidebar card" aria-label="Danh sách bài giảng">
+          <div class="sidebar-head">
+            <h2>13 Bài giảng (YouTube)</h2>
+            <div class="search-box">
+              <input
+                type="search"
+                id="lessonSearchInput"
+                placeholder="Tìm bài, công thức, bẫy đề (VD: subnet, CRC, Reno)..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Tìm kiếm bài học"
+              />
+            </div>
+            <div class="chip-row" id="lessonChapterFilter"></div>
+          </div>
+          <div class="lesson-list" id="lessonList"></div>
+        </aside>
+
+        <article class="lesson-detail" id="lessonDetail"></article>
+      </div>
+    </section>
+
+    <!-- 3. QUIZ & EXAM VIEW -->
+    <section id="view-quiz" class="view-section" aria-label="Luyện đề và Thi thử"></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Điều hướng di động">
+    <button class="bottom-tab active" data-tab="dashboard" type="button">
+      <span class="bt-ico">📊</span>
+      <span class="bt-lbl">Tổng quan</span>
+    </button>
+    <button class="bottom-tab" data-tab="lessons" type="button">
+      <span class="bt-ico">🎬</span>
+      <span class="bt-lbl">Học bài</span>
+    </button>
+    <button class="bottom-tab" data-tab="quiz" type="button">
+      <span class="bt-ico">📝</span>
+      <span class="bt-lbl">Luyện đề</span>
+    </button>
+    <button class="bottom-tab" id="mobileSyncBtn" type="button">
+      <span class="bt-ico">☁️</span>
+      <span class="bt-lbl">Đồng bộ</span>
+    </button>
+  </nav>
+
+  <!-- Sync Modal (JSON Export/Import + GitHub Gist Auto-Sync) -->
+  <div class="modal-backdrop" id="syncModal" hidden>
+    <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-header">
+        <h2 id="syncModalTitle">☁️ Đồng bộ tiến độ Laptop ↔ Điện thoại</h2>
+        <button class="icon-btn" id="closeSyncBtn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="syncModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="imgModal" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+      <button class="lightbox-close" id="closeImgBtn" type="button" aria-label="Đóng ảnh">✕</button>
+      <img id="lightboxImg" src="" alt="Hình phóng to" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script src="assets/js/sync.js"></script>
+  <script src="assets/js/lessons.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

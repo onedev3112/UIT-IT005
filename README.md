@@ -1,10 +1,40 @@
-# Nhập môn Mạng máy tính — UIT
+# Nhập môn Mạng máy tính — UIT (IT005)
 
-Tổng hợp tài liệu lý thuyết và đề thi giữa kỳ phục vụ ôn tập.
+Tổng hợp tài liệu lý thuyết, đề thi Giữa kỳ & Cuối kỳ, bộ lộ trình ôn tập và **Web App PWA ôn thi cuối kỳ** trong thư mục `docs/` (deploy miễn phí trên GitHub Pages).
 
-- **Lý thuyết/**: Tài liệu các chương.
-- **Giữa Kỳ/**: Đề thi, câu hỏi ôn tập và đáp án qua các năm.
-- **output/**: Kế hoạch và ghi chú ôn tập.
+## Web App Ôn thi Cuối kỳ (PWA — `docs/`)
+
+- **Link GitHub Pages (sau khi bật Pages):** `https://onedev3112.github.io/UIT-IT005/`
+- **Chạy thuần tĩnh:** HTML/CSS/JS + JSON + KaTeX + `manifest.json` + `sw.js` (không cần bước build, hỗ trợ cài **Add to Home Screen** trên điện thoại & giao diện Sáng / Tối).
+- **Nội dung bám chuẩn giới hạn cuối kỳ UIT (`Ch1–Ch5`):**
+  - **13 bài giảng video YouTube** (`youtube-nocookie.com/embed/...`) khớp 1-đối-1 với playlist bài giảng IT005, kèm *Bức tranh lớn*, kiến thức cốt lõi, công thức KaTeX, trích dẫn đúng mã nguồn & trang PDF (tính từ 1), khung *Bẫy đề thi & lỗi slide gốc*, tìm kiếm tiếng Việt trực tiếp không mất focus và đánh dấu đã xem.
+  - **Ngân hàng 154 câu hỏi (4 dạng):** `108` trắc nghiệm A–D, `16` Đúng/Sai, `16` điền từ/số ngắn (chấm thông minh không phân biệt hoa/thường/dấu) và `14` tự luận/tính toán (nháp tự do + chấm tự động kết quả chốt + lời giải từng bước + tự chấm Đúng/Sai), gồm 94 câu trích từ đề thi cuối kỳ UIT (đã lọc chương không thi, bỏ nét bút viết tay & loại câu đề lỗi in) + 60 câu bổ trợ.
+  - **2 chế độ luyện tập & thi thử:** Lọc theo chương/dạng/nguồn/chỉ câu từng sai và **Thi thử chuẩn UIT 40 câu / 75 phút** (Ch1: 2, Ch2: 4, Ch3: 6, Ch4: 17, Ch5: 11), tự gom câu sai và thống kê theo chương.
+  - **Đồng bộ Laptop ↔ Điện thoại:** Lưu `localStorage`, hỗ trợ **Xuất / Nhập file JSON** và **GitHub Gist Auto-Sync** (token chỉ lưu cục bộ trong trình duyệt máy bạn, không commit vào repo; gộp tiến độ thông minh không ghi đè mất bài).
+
+### Cách bật GitHub Pages (Deploy miễn phí)
+
+1. Mở repository trên GitHub → chọn tab **Settings** → mục **Pages** (cột trái).
+2. Tại **Build and deployment → Source**, chọn **Deploy from a branch**.
+3. Chọn Branch **`main`**, thư mục **`/docs`**, rồi bấm **Save**.
+4. Chờ 1–2 phút, truy cập `https://onedev3112.github.io/UIT-IT005/` (trên điện thoại chọn *Thêm vào màn hình chính / Add to Home Screen* để dùng như app).
+
+### Chạy thử cục bộ (Local Preview)
+
+```bash
+python -m http.server 8080 --directory docs
+```
+
+Sau đó mở `http://localhost:8080` trên trình duyệt. Kiểm tra lại dữ liệu JSON & tính toán bằng `python tmp/study_audit/verify_pwa.py`.
+
+---
+
+## Cấu trúc thư mục
+
+- **docs/**: Web App PWA ôn thi cuối kỳ (HTML/CSS/JS/JSON/ảnh sơ đồ).
+- **Lý thuyết/**: Slide PDF Chương 1–5 và tài liệu LMS (`Lý thuyết/LMS/`).
+- **Giữa Kỳ/** & **Cuối kỳ/**: Đề thi các năm và thông báo giới hạn ôn tập.
+- **output/**: Kế hoạch, tổng hợp lý thuyết, công thức và ngân hàng bài tập Markdown.
 
 Tiếp tục ôn từ [memory.md](memory.md). Quy tắc làm việc ở [AGENTS.md](AGENTS.md).
 Chi tiết câu trả lời và lịch sử học đã tách theo chương trong `memory/`; chỉ đọc phần cần dùng.
