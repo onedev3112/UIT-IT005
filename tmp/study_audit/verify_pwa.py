@@ -262,7 +262,8 @@ def main() -> int:
         for sp in sw_paths:
             if sp in ("./", "/"):
                 continue
-            rel = sp[2:] if sp.startswith("./") else sp
+            sp_clean = sp.split("?", 1)[0]
+            rel = sp_clean[2:] if sp_clean.startswith("./") else sp_clean
             if not (DOCS / rel).is_file():
                 errors.append(f"sw.js APP_SHELL asset missing on disk: {sp}")
         # Verify all images in docs/assets/img are cached in sw.js

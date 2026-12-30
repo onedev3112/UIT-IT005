@@ -1,18 +1,18 @@
-const CACHE_NAME = 'it005-uit-pwa-v2';
+const CACHE_NAME = 'it005-uit-pwa-v3';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './assets/css/app.css',
-  './assets/js/sync.js',
-  './assets/js/lessons.js',
-  './assets/js/slides.js',
-  './assets/js/visuals-ch123.js',
-  './assets/js/visuals-ch45.js',
-  './assets/js/visuals.js',
-  './assets/js/quiz.js',
-  './assets/js/app.js',
+  './assets/css/app.css?v=3',
+  './assets/js/sync.js?v=3',
+  './assets/js/lessons.js?v=3',
+  './assets/js/slides.js?v=3',
+  './assets/js/visuals-ch123.js?v=3',
+  './assets/js/visuals-ch45.js?v=3',
+  './assets/js/visuals.js?v=3',
+  './assets/js/quiz.js?v=3',
+  './assets/js/app.js?v=3',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './data/course.json',
@@ -72,8 +72,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML & JSON data so updates appear immediately when online
-  if (url.origin === self.location.origin && (url.pathname.endsWith('.json') || url.pathname.endsWith('.html') || url.pathname.endsWith('/'))) {
+  // Network-first for HTML, JS, CSS & JSON so app code + data stay 100% version-matched when online
+  const isAppCodeOrData =
+    url.origin === self.location.origin &&
+    (url.pathname.endsWith('.json') ||
+      url.pathname.endsWith('.html') ||
+      url.pathname.endsWith('.js') ||
+      url.pathname.endsWith('.css') ||
+      url.pathname.endsWith('/'));
+
+  if (isAppCodeOrData) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -88,7 +96,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets (CSS, JS, images, KaTeX CDN)
+  // Cache-first for heavy static media (images, PDFs, KaTeX/PDF.js CDN)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

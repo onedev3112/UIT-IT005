@@ -324,17 +324,33 @@
 
   function registerSW() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
   }
 
-  async function bootstrap() {
-    initTheme();
-    wireGlobalUI();
-    registerSW();
-    progress = window.IT005Sync.loadProgress();
-
+  async function clearCacheAndReload() {
     try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+    } catch (_) {}
+    location.reload();
+  }
+
+  async function bootstrap() {
+    registerSW();
+    try {
+      initTheme();
+      wireGlobalUI();
+      progress = window.IT005Sync.loadProgress();
+
       const [cRes, qRes, sRes] = await Promise.all([
         fetch('./data/course.json'),
         fetch('./data/questions.json'),
@@ -360,7 +376,9 @@
     } catch (err) {
       const loading = document.getElementById('view-loading');
       if (loading) {
-        loading.innerHTML = `<div class="card empty-card"><h3>Không tải được dữ liệu JSON</h3><p>${escapeHtml(err.message)}</p><p><small>Hãy chạy qua HTTP server (hoặc GitHub Pages) thay vì mở trực tiếp bằng file://</small></p></div>`;
+        loading.innerHTML = `<div class="card empty-card"><h3>Không tải được dữ liệu ứng dụng</h3><p>${escapeHtml(err.message || String(err))}</p><p><button type="button" class="btn btn-primary btn-sm" id="btnForceResetCache">🔄 Xóa cache cũ &amp; Tải lại</button></p></div>`;
+        const btn = document.getElementById('btnForceResetCache');
+        if (btn) btn.addEventListener('click', clearCacheAndReload);
       }
     }
   }

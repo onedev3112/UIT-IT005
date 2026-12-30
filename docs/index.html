@@ -17,7 +17,7 @@
   <!-- PDF.js CDN for cross-device inline Slide PDF viewer (Desktop + iOS/Android) -->
   <script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/app.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -140,16 +140,19 @@
     </div>
   </div>
 
+  <!-- Compatibility anchor for legacy v1 cached app.js so SW self-heals on refresh -->
+  <span id="mobileSyncBtn" hidden aria-hidden="true"></span>
+
   <!-- Toast container -->
   <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
-  <script src="assets/js/sync.js"></script>
-  <script src="assets/js/lessons.js"></script>
-  <script src="assets/js/slides.js"></script>
-  <script src="assets/js/visuals-ch123.js"></script>
-  <script src="assets/js/visuals-ch45.js"></script>
-  <script src="assets/js/visuals.js"></script>
-  <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/sync.js?v=3"></script>
+  <script src="assets/js/lessons.js?v=3"></script>
+  <script src="assets/js/slides.js?v=3"></script>
+  <script src="assets/js/visuals-ch123.js?v=3"></script>
+  <script src="assets/js/visuals-ch45.js?v=3"></script>
+  <script src="assets/js/visuals.js?v=3"></script>
+  <script src="assets/js/quiz.js?v=3"></script>
+  <script src="assets/js/app.js?v=3"></script>
 </body>
 </html>
